@@ -1,0 +1,241 @@
+{
+  "corte": "2026-09-30",
+  "decisoes": [
+    {
+      "tabela": "usuarios",
+      "acao": "corrigir",
+      "alvo": "cidade",
+      "motivo": "texto livre com 36 grafias para 13 cidades (ex.: Sampa, SP, S. Paulo, floripa, BH, BSB)",
+      "criterio": "minúsculas, sem acento, sem sufixo ' - UF' e dicionário de apelidos; valores sem correspondência ficam vazios (0 sem correspondência)",
+      "linhas_afetadas": 13601
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "marcar",
+      "alvo": "cidade x uf",
+      "motivo": "conferir se a UF corresponde à cidade normalizada",
+      "criterio": "cidade normalizada -> UF esperada diferente da UF informada",
+      "linhas_afetadas": 0
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "corrigir",
+      "alvo": "sexo",
+      "motivo": "6 grafias para 2 valores (F/Fem/feminino, M/Masc/masculino)",
+      "criterio": "dicionário de grafias; vazio vira 'nao_informado'",
+      "linhas_afetadas": 27972
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "corrigir",
+      "alvo": "sistema",
+      "motivo": "caixa diferente (ios, iOS, IOS, android, Android)",
+      "criterio": "minúsculas",
+      "linhas_afetadas": 16067
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "marcar",
+      "alvo": "data_nascimento (placeholder_1900)",
+      "motivo": "data 01/01/1900 repetida, idade de 126 anos: valor padrão de preenchimento",
+      "criterio": "idade_corte e data_nascimento_limpa ficam vazias; a linha é mantida e o status guarda o motivo",
+      "linhas_afetadas": 412
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "marcar",
+      "alvo": "data_nascimento (futuro)",
+      "motivo": "data posterior ao corte (nascimento no futuro)",
+      "criterio": "idade_corte e data_nascimento_limpa ficam vazias; a linha é mantida e o status guarda o motivo",
+      "linhas_afetadas": 194
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "manter vazio",
+      "alvo": "data_nascimento (vazio)",
+      "motivo": "não informada",
+      "criterio": "idade_corte e data_nascimento_limpa ficam vazias; a linha é mantida e o status guarda o motivo",
+      "linhas_afetadas": 3301
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "marcar",
+      "alvo": "data_cadastro",
+      "motivo": "cadastros depois de 30/09/2026 (a base deveria acabar no corte)",
+      "criterio": "data_cadastro >= 2026-10-01; a linha fica na tabela com o indicador e é excluída pela população da base única",
+      "linhas_afetadas": 119
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "marcar",
+      "alvo": "email",
+      "motivo": "mesmo e-mail em duas contas (959 e-mails); em 900 pares a data de nascimento também é igual",
+      "criterio": "e-mail normalizado aparece mais de uma vez; contas não são unificadas",
+      "linhas_afetadas": 1918
+    },
+    {
+      "tabela": "usuarios",
+      "acao": "gravar",
+      "alvo": "usuarios_limpo.parquet (sem e-mail)",
+      "motivo": "tabela tratada, local",
+      "criterio": "-",
+      "linhas_afetadas": 64948,
+      "linhas_antes": 64948,
+      "linhas_depois": 64948
+    },
+    {
+      "tabela": "onboarding",
+      "acao": "corrigir",
+      "alvo": "dias_por_semana",
+      "motivo": "texto livre com ~24 grafias ('3', '3x', '3 vezes', 'todos')",
+      "criterio": "primeiro dígito vira número de 1 a 7; 'todos' vira 7; vazio continua vazio; fora de 1-7: 0",
+      "linhas_afetadas": 57561
+    },
+    {
+      "tabela": "onboarding",
+      "acao": "marcar",
+      "alvo": "nivel",
+      "motivo": "vazio",
+      "criterio": "'nao_informado'",
+      "linhas_afetadas": 4513
+    },
+    {
+      "tabela": "onboarding",
+      "acao": "marcar",
+      "alvo": "objetivo_texto (vazio)",
+      "motivo": "campo opcional",
+      "criterio": "objetivo_status guarda o motivo; o texto original só é mantido quando válido",
+      "linhas_afetadas": 5467
+    },
+    {
+      "tabela": "onboarding",
+      "acao": "marcar",
+      "alvo": "objetivo_texto (lixo)",
+      "motivo": "vazio é permitido (opcional); lixo são respostas como 'nada', 'x', '.', 'kkkk', 'asdf', emoji",
+      "criterio": "objetivo_status guarda o motivo; o texto original só é mantido quando válido",
+      "linhas_afetadas": 13768
+    },
+    {
+      "tabela": "onboarding",
+      "acao": "corrigir",
+      "alvo": "como_conheceu",
+      "motivo": "texto livre com 571 grafias, erros de digitação e lixo",
+      "criterio": "categorias ['anuncio_online', 'busca_google', 'busca_loja_apps', 'empresa', 'indicacao_pessoal', 'influenciador', 'ja_conhecia', 'lixo', 'vazio', 'viu_pessoas_treinando']; erros de digitação aproximados por similaridade >= 0.75 com 17 frases-modelo; textos com '@' viram 'influenciador'",
+      "linhas_afetadas": 59343,
+      "distribuicao": {
+        "anuncio_online": 13854,
+        "lixo": 11515,
+        "influenciador": 7793,
+        "busca_google": 6077,
+        "viu_pessoas_treinando": 4807,
+        "vazio": 4586,
+        "indicacao_pessoal": 4498,
+        "empresa": 3995,
+        "busca_loja_apps": 3444,
+        "ja_conhecia": 3360
+      }
+    },
+    {
+      "tabela": "onboarding",
+      "acao": "marcar",
+      "alvo": "respondido_em",
+      "motivo": "respostas depois do corte",
+      "criterio": "respondido_em > 2026-09-30",
+      "linhas_afetadas": 0
+    },
+    {
+      "tabela": "onboarding",
+      "acao": "gravar",
+      "alvo": "onboarding_limpo.parquet",
+      "motivo": "tabela tratada, local",
+      "criterio": "-",
+      "linhas_afetadas": 63929,
+      "linhas_antes": 63929,
+      "linhas_depois": 63929
+    },
+    {
+      "tabela": "atividades",
+      "acao": "remover",
+      "alvo": "treinos duplicados",
+      "motivo": "mesmo usuário, mesmo início, tipo, duração, distância e ritmo; parte vem de origens diferentes (app e relógio)",
+      "criterio": "mantém a linha com frequência cardíaca (senão a de menor atividade_id) e remove as demais",
+      "linhas_afetadas": 868,
+      "linhas_antes": 1254475,
+      "linhas_depois": 1253607
+    },
+    {
+      "tabela": "atividades",
+      "acao": "corrigir",
+      "alvo": "tipo",
+      "motivo": "mesmo tipo em duas línguas (run/corrida, walk/caminhada, ride/pedal, strength/forca)",
+      "criterio": "dicionário de tradução; 11 grafias viram 7 tipos",
+      "linhas_afetadas": 376929
+    },
+    {
+      "tabela": "atividades",
+      "acao": "corrigir",
+      "alvo": "inicio (fuso)",
+      "motivo": "o dicionário diz só 'como veio da origem'; os treinos de relógio Garmin têm o horário 3 horas à frente de app e Apple Health (picos de manhã às 9-10h contra 6-7h), o que indica UTC; INFERÊNCIA, não está no dicionário",
+      "criterio": "origem = 'garmin': UTC para America/Sao_Paulo",
+      "linhas_afetadas": 207954
+    },
+    {
+      "tabela": "atividades",
+      "acao": "manter",
+      "alvo": "treinos depois do corte",
+      "motivo": "depois da conversão nenhum treino passa de 30/09/2026",
+      "criterio": "inicio_brt > 30/09/2026",
+      "linhas_afetadas": 0
+    },
+    {
+      "tabela": "atividades",
+      "acao": "marcar",
+      "alvo": "duracao_min = 0",
+      "motivo": "treino registrado sem duração (inclui corridas com distância e frequência cardíaca)",
+      "criterio": "duracao_min vira vazio e duracao_zero = true; o treino continua contando",
+      "linhas_afetadas": 3647
+    },
+    {
+      "tabela": "atividades",
+      "acao": "marcar",
+      "alvo": "duracao_min > 300",
+      "motivo": "duração acima de 5 horas, rara e plausível só em pedal/ultra",
+      "criterio": "duracao_longa = true; valor mantido",
+      "linhas_afetadas": 605
+    },
+    {
+      "tabela": "atividades",
+      "acao": "corrigir",
+      "alvo": "distancia_km",
+      "motivo": "distâncias de centenas e até milhares de km (ex.: corrida de 1.211 km em 47 minutos); em todas as linhas válidas a distância fica entre 0,9 e 1,1 vez duração/ritmo, e nas fora de faixa passa de 10 vezes (separação sem zona cinzenta)",
+      "criterio": "distância / (duração/ritmo) > 1,5, ou acima do limite por tipo quando não dá para calcular (caminhada 60 km, corrida 100, pedal 300); a distância é recalculada como duração/ritmo quando ambos existem (998 linhas), senão fica vazia",
+      "linhas_afetadas": 1003
+    },
+    {
+      "tabela": "atividades",
+      "acao": "corrigir",
+      "alvo": "treino_com",
+      "motivo": "texto vazio em vez de nulo em 1.240.338 linhas (sem companhia)",
+      "criterio": "'' vira vazio; só 14.137 treinos têm companhia, todas existentes em usuarios e nunca a própria conta",
+      "linhas_afetadas": 1240338
+    },
+    {
+      "tabela": "atividades",
+      "acao": "marcar",
+      "alvo": "gps_ok = false com distância",
+      "motivo": "o GPS diz que não registrou o percurso, mas há distância",
+      "criterio": "nada alterado; só contado",
+      "linhas_afetadas": 7430
+    },
+    {
+      "tabela": "atividades",
+      "acao": "gravar",
+      "alvo": "atividades_limpo.parquet",
+      "motivo": "tabela tratada, local",
+      "criterio": "-",
+      "linhas_afetadas": 1253607,
+      "linhas_antes": 1254475,
+      "linhas_depois": 1253607
+    }
+  ]
+}

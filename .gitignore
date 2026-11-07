@@ -25,3 +25,6 @@ documentos/exhibits-m2/Exhibits - Módulo 2-*.zip
 *.token
 *.key
 *.pem
+
+# Tabelas intermediarias e base tratada (local, fora do Git)
+dados_tratados/
