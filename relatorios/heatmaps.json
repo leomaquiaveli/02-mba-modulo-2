@@ -1,0 +1,289 @@
+{
+  "corte": "2026-09-30",
+  "auditoria": {
+    "2026-07-31": {
+      "imagens_no_zip": 12431,
+      "linhas_no_dicionario": 12426,
+      "user_id_repetido": 0,
+      "imagens_identicas_extras": 0,
+      "falhas_de_leitura": 5,
+      "tamanhos": [
+        [
+          192,
+          192
+        ]
+      ],
+      "segundos": 427.0
+    },
+    "2026-09-30": {
+      "imagens_no_zip": 13047,
+      "linhas_no_dicionario": 13047,
+      "user_id_repetido": 0,
+      "imagens_identicas_extras": 0,
+      "falhas_de_leitura": 0,
+      "tamanhos": [
+        [
+          192,
+          192
+        ]
+      ],
+      "segundos": 404.6
+    },
+    "imagens_sem_rota_detectada": 11
+  },
+  "cobertura": {
+    "2026-07-31": {
+      "imagens": 12426,
+      "imagens_de_pagante_na_data": 12426,
+      "imagens_de_cortesia": 0,
+      "imagens_de_nao_pagante_na_data": 0,
+      "imagens_sem_treino_ao_ar_livre_na_janela": 316,
+      "pagantes_com_treino_gps_sem_imagem": 509
+    },
+    "2026-09-30": {
+      "imagens": 13047,
+      "imagens_de_pagante_na_data": 13047,
+      "imagens_de_cortesia": 0,
+      "imagens_de_nao_pagante_na_data": 0,
+      "imagens_sem_treino_ao_ar_livre_na_janela": 349,
+      "pagantes_com_treino_gps_sem_imagem": 610
+    }
+  },
+  "validacao_tipo_de_treino": {
+    "distribuicao_rotulos_30_09": {
+      "caminhada": 5970,
+      "corrida": 4829,
+      "pedal": 1234,
+      "misto": 659
+    },
+    "com_misto": {
+      "n": 12692,
+      "acuracia": 0.708,
+      "acuracia_balanceada": 0.462,
+      "baseline_classe_majoritaria": 0.47,
+      "classes": [
+        "caminhada",
+        "corrida",
+        "misto",
+        "pedal"
+      ],
+      "matriz_confusao_linhas_reais": [
+        [
+          4740,
+          1225,
+          1,
+          4
+        ],
+        [
+          789,
+          3959,
+          0,
+          81
+        ],
+        [
+          160,
+          480,
+          0,
+          19
+        ],
+        [
+          90,
+          857,
+          0,
+          287
+        ]
+      ]
+    },
+    "so_tipo_dominante": {
+      "n": 12033,
+      "acuracia": 0.745,
+      "acuracia_balanceada": 0.613,
+      "baseline_classe_majoritaria": 0.496,
+      "classes": [
+        "caminhada",
+        "corrida",
+        "pedal"
+      ],
+      "matriz_confusao_linhas_reais": [
+        [
+          4725,
+          1241,
+          4
+        ],
+        [
+          788,
+          3960,
+          81
+        ],
+        [
+          90,
+          864,
+          280
+        ]
+      ]
+    },
+    "fora_da_amostra_31_07": {
+      "n": 1602,
+      "acuracia": 0.723,
+      "acuracia_balanceada": 0.588,
+      "baseline_classe_majoritaria": 0.46,
+      "classes": [
+        "caminhada",
+        "corrida",
+        "pedal"
+      ],
+      "matriz_confusao_linhas_reais": [
+        [
+          641,
+          96,
+          0
+        ],
+        [
+          201,
+          485,
+          16
+        ],
+        [
+          31,
+          99,
+          33
+        ]
+      ]
+    },
+    "importancia_das_variaveis": {
+      "rota_frac": 0.151,
+      "maior_volta_area": 0.128,
+      "pct_parque": 0.074,
+      "pct_rua": 0.066,
+      "pct_intenso": 0.065,
+      "borda_frac": 0.063,
+      "espessura": 0.062,
+      "area_caixa": 0.055,
+      "circularidade_max": 0.055,
+      "densidade_caixa": 0.048,
+      "voltas": 0.046,
+      "linearidade": 0.043,
+      "extensao": 0.043,
+      "pct_avenida": 0.033,
+      "maior_componente": 0.031,
+      "pct_agua": 0.016,
+      "pct_praia": 0.011,
+      "componentes": 0.009
+    },
+    "mediana_por_rotulo": {
+      "caminhada": {
+        "extensao": 0.604,
+        "borda_frac": 0.004,
+        "pct_parque": 0.196,
+        "pct_avenida": 0.015,
+        "pct_praia": 0.0,
+        "circularidade_max": 0.0,
+        "rota_frac": 0.019
+      },
+      "corrida": {
+        "extensao": 0.771,
+        "borda_frac": 0.008,
+        "pct_parque": 0.422,
+        "pct_avenida": 0.012,
+        "pct_praia": 0.0,
+        "circularidade_max": 0.922,
+        "rota_frac": 0.045
+      },
+      "misto": {
+        "extensao": 0.734,
+        "borda_frac": 0.007,
+        "pct_parque": 0.445,
+        "pct_avenida": 0.01,
+        "pct_praia": 0.0,
+        "circularidade_max": 0.909,
+        "rota_frac": 0.034
+      },
+      "pedal": {
+        "extensao": 0.94,
+        "borda_frac": 0.023,
+        "pct_parque": 0.342,
+        "pct_avenida": 0.013,
+        "pct_praia": 0.0,
+        "circularidade_max": 0.96,
+        "rota_frac": 0.058
+      }
+    }
+  },
+  "base_unica": {
+    "linhas_antes": 14753,
+    "linhas_depois": 14753,
+    "colunas": 125,
+    "com_imagem_30_09": 13047,
+    "sem_imagem_30_09": 1706,
+    "imagem_nas_duas_datas": 10546,
+    "tinha_em_jul_e_nao_tem_em_set": 688,
+    "ambiente_predominante_30_09": {
+      "rua": 7998,
+      "parque": 3678,
+      "misto": 1115,
+      "orla": 249,
+      "avenida": 1
+    },
+    "media_pct_sob_a_rota_30_09": {
+      "rua": 0.57,
+      "parque": 0.352,
+      "agua": 0.025,
+      "avenida": 0.02,
+      "praia": 0.033
+    },
+    "pct_assinantes_com_algum_trecho_30_09": {
+      "rua": 0.949,
+      "parque": 0.834,
+      "agua": 0.134,
+      "avenida": 0.085,
+      "praia": 0.148
+    }
+  },
+  "decisoes": [
+    {
+      "decisao": "marcar",
+      "alvo": "assinantes sem imagem",
+      "motivo": "sem treino ao ar livre na janela (regra do dicionário)",
+      "criterio": "hm_tem_imagem = false; variáveis hm_* ficam vazias, não zero",
+      "linhas_afetadas": 1706
+    },
+    {
+      "decisao": "inferir",
+      "alvo": "terreno sob a rota",
+      "motivo": "a rota cobre o mapa de fundo",
+      "criterio": "usa a classe do pixel de fundo mais próximo",
+      "linhas_afetadas": 25473
+    },
+    {
+      "decisao": "agrupar",
+      "alvo": "ambiente_predominante",
+      "motivo": "variável legível para personas",
+      "criterio": "parque, orla (água + praia), avenida ou rua com pelo menos 50% da rota; senão 'misto'",
+      "linhas_afetadas": 25473
+    },
+    {
+      "decisao": "remover",
+      "alvo": "arquivos PNG ilegíveis",
+      "motivo": "falha de leitura; sem eles, 31/07 tem as 12.426 imagens do dicionário",
+      "criterio": "exceção ao abrir ou analisar a imagem",
+      "linhas_afetadas": 5
+    },
+    {
+      "decisao": "marcar",
+      "alvo": "imagens sem rota",
+      "motivo": "mapa sem nenhum traço quente",
+      "criterio": "rota_px = 0; ambiente_predominante e pct_* ficam vazios",
+      "linhas_afetadas": 11
+    }
+  ],
+  "ressalvas": [
+    "A imagem não informa o tipo de treino; use atividades.parquet como fonte do tipo.",
+    "Há rotas desenhadas sobre a água; 'orla' soma água e praia (pct_agua e pct_praia ficam separados).",
+    "Parte das imagens não tem treino ao ar livre correspondente nos 90 dias em atividades.parquet (ver cobertura); causa não identificada.",
+    "Terreno sob a rota é inferido pelo pixel de fundo vizinho; não há gabarito, só conferência visual em amostra."
+  ],
+  "custo": {
+    "metodo_pixels_brl": 0.0,
+    "observacao": "processamento local; nenhuma API chamada"
+  }
+}
