@@ -1,0 +1,140 @@
+{
+  "modelo": "jev-1.14.0",
+  "data_imagens": "2026-09-30",
+  "ampliacao": 3,
+  "amostra": {
+    "planejada": 300,
+    "respondida": 300,
+    "por_estrato": {
+      "rua": 74,
+      "orla": 73,
+      "misto": 73,
+      "parque": 73,
+      "sem_rota": 6,
+      "avenida": 1
+    },
+    "populacao_por_estrato": {
+      "rua": 7998,
+      "parque": 3678,
+      "misto": 1115,
+      "orla": 249,
+      "sem_rota": 6,
+      "avenida": 1
+    }
+  },
+  "custo": {
+    "tokens_de_entrada": 981000,
+    "usd_estimado": 0.0412,
+    "usd_por_imagem": 0.000137,
+    "usd_estimado_todas_as_imagens_30_09": 1.79,
+    "base": "US$ 0.042 por milhão de tokens de entrada (documentação), não é fatura"
+  },
+  "ambiente_jev_x_pixels": {
+    "aviso": "concordância entre dois métodos; não há gabarito",
+    "concordancia_na_amostra": 0.667,
+    "concordancia_ponderada_pela_populacao": 0.799,
+    "por_estrato_dos_pixels": {
+      "avenida": 0.0,
+      "misto": 0.0,
+      "orla": 0.904,
+      "parque": 0.863,
+      "rua": 0.878,
+      "sem_rota": 1.0
+    },
+    "cruzamento_pixels_linha_jev_coluna": {
+      "avenida": {
+        "avenida": 0,
+        "orla": 0,
+        "parque": 0,
+        "rua": 0,
+        "sem_rota": 1
+      },
+      "misto": {
+        "avenida": 1,
+        "orla": 23,
+        "parque": 12,
+        "rua": 34,
+        "sem_rota": 3
+      },
+      "orla": {
+        "avenida": 0,
+        "orla": 66,
+        "parque": 1,
+        "rua": 4,
+        "sem_rota": 2
+      },
+      "parque": {
+        "avenida": 0,
+        "orla": 2,
+        "parque": 63,
+        "rua": 8,
+        "sem_rota": 0
+      },
+      "rua": {
+        "avenida": 2,
+        "orla": 4,
+        "parque": 1,
+        "rua": 65,
+        "sem_rota": 2
+      },
+      "sem_rota": {
+        "avenida": 0,
+        "orla": 0,
+        "parque": 0,
+        "rua": 0,
+        "sem_rota": 6
+      }
+    }
+  },
+  "atividade_x_registro": {
+    "n_com_gabarito": 268,
+    "acerto": {
+      "jev": {
+        "na_amostra": 0.381,
+        "ponderado": 0.364
+      },
+      "floresta_sobre_pixels": {
+        "na_amostra": 0.806,
+        "ponderado": 0.812
+      },
+      "chutar_caminhada": {
+        "na_amostra": 0.526,
+        "ponderado": 0.502
+      }
+    },
+    "recall_jev_por_tipo": {
+      "caminhada": 0.496,
+      "corrida": 0.196,
+      "pedal": 0.55
+    },
+    "respostas_jev": {
+      "pedal": 118,
+      "caminhada": 102,
+      "corrida": 48
+    },
+    "cruzamento_real_linha_jev_coluna": {
+      "caminhada": {
+        "caminhada": 70,
+        "corrida": 23,
+        "pedal": 48
+      },
+      "corrida": {
+        "caminhada": 27,
+        "corrida": 21,
+        "pedal": 59
+      },
+      "pedal": {
+        "caminhada": 5,
+        "corrida": 4,
+        "pedal": 11
+      }
+    },
+    "confianca_mediana_jev": 0.11
+  },
+  "ressalvas": [
+    "Suporte a imagem do Jev é declarado como não pronto para produção.",
+    "Ambiente não tem gabarito humano; a concordância não diz qual método acerta.",
+    "Os rótulos dos pixels usam inferência do terreno sob a rota.",
+    "Amostra estratificada de uma única data; a ponderação corrige a proporção dos ambientes, não a incerteza."
+  ]
+}
