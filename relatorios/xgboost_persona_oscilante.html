@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XGBoost e a persona Entusiasta Oscilante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Relatório técnico de uma coluna: resumo primeiro, depois método, tabelas e leitura. */
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --ink: #17262a;
+  --muted: #56676b;
+  --line: #d9e2e3;
+  --accent: #0f6b6e;
+  --accent-soft: #e2f0ef;
+  --good: #1d7a46;
+  --bad: #b23a2e;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101a1c; --surface: #162426; --ink: #e4eeee; --muted: #9db0b2; --line: #2a3d40;
+    --accent: #5cc3c0; --accent-soft: #1b3436; --good: #5fce8f; --bad: #f08a7c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101a1c; --surface: #162426; --ink: #e4eeee; --muted: #9db0b2; --line: #2a3d40;
+  --accent: #5cc3c0; --accent-soft: #1b3436; --good: #5fce8f; --bad: #f08a7c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+}
+main { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; display: grid; gap: 40px; }
+header { display: grid; gap: 10px; }
+.kicker { font-family: var(--font-mono); font-size: 13px; color: var(--accent); letter-spacing: .02em; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(28px, 4.5vw, 40px); }
+h2 { font-size: 24px; }
+h3 { font-size: 16px; margin: 0; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 18px; color: var(--muted); }
+section { display: grid; gap: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 2px; }
+.tile .v { font-family: var(--font-display); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 13px; color: var(--muted); }
+ol.steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 72ch; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 72ch; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.hl td { background: var(--accent-soft); font-weight: 600; }
+.note { font-size: 13px; color: var(--muted); }
+.cm { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; max-width: 460px; font-variant-numeric: tabular-nums; }
+.cm div { padding: 12px; border-radius: 6px; text-align: center; }
+.cm .h { font-size: 12px; color: var(--muted); padding: 6px; align-self: center; }
+.cm .ok { background: color-mix(in srgb, var(--good) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--good) 40%, transparent); }
+.cm .err { background: color-mix(in srgb, var(--bad) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); }
+.cm b { display: block; font-size: 22px; font-family: var(--font-display); }
+.cm span { font-size: 12px; color: var(--muted); }
+.bars { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.bar { display: grid; grid-template-columns: 210px 1fr 54px; gap: 12px; align-items: center; font-size: 14px; }
+.track { height: 14px; background: var(--line); border-radius: 3px; position: relative; overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
+.fill.base { background: var(--muted); }
+.bar .n { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.callout { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 16px 18px; display: grid; gap: 8px; }
+.callout p { max-width: none; }
+code { font-family: var(--font-mono); font-size: 13px; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 4px; }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr 48px; } .bar .t { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="kicker">Vitaliza · MBA Módulo 2 · Modelo de risco de saída</div>
+  <h1>XGBoost e a persona Entusiasta Oscilante</h1>
+  <p class="lede">Avaliação do modelo que prevê quem sai nos próximos 3 meses: AUC, precisão, recall, F1, matriz de confusão e os 10% de maior risco. Teste com 11.723 assinantes ativos em 30/06/2026, dos quais 2.391 saíram em jul–set (20,4%).</p>
+</header>
+
+<section aria-label="Resumo">
+  <div class="tiles">
+    <div class="tile"><span class="v">0,62</span><span class="l">AUC no teste (logística: 0,60)</span></div>
+    <div class="tile"><span class="v">34,4%</span><span class="l">saem entre os 10% de maior risco</span></div>
+    <div class="tile"><span class="v">1,69×</span><span class="l">lift do top 10% sobre a base (20,4%)</span></div>
+    <div class="tile"><span class="v">1,92×</span><span class="l">lift do top 10% dentro da persona Oscilante</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Como avaliamos</h2>
+  <ol class="steps">
+    <li><strong>Desenho out-of-time, sem dados futuros.</strong> Treino com o retrato de 31/03/2026 (features de jan–mar, rótulo = saiu em abr–jun). Teste com o retrato de 30/06/2026 (features de abr–jun, rótulo = saiu em jul–set, terminando no corte de 30/09). "Sair" é desligar a renovação, cancelar na web ou ter a assinatura expirada.</li>
+    <li><strong>AUC</strong> mede se o modelo põe quem sai acima de quem fica no ranking, sem depender de limiar.</li>
+    <li><strong>Precisão, recall, F1 e matriz de confusão</strong> exigem um limiar que transforma a probabilidade em "sai" ou "fica". Testamos três: <strong>0,50</strong> (padrão), <strong>0,23</strong> (o que maximiza o F1, escolhido só no treino, com validação cruzada de 5 dobras) e <strong>10% de maior risco</strong> (o critério de negócio: o time contata os 1.172 primeiros do ranking).</li>
+    <li>Para comparar, avaliamos também uma regressão logística e duas regras simples sem modelo: "Oscilante = sai" e "0 a 4 treinos = sai".</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Resultados no teste</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Regra</th><th>AUC</th><th>Precisão</th><th>Recall</th><th>F1</th><th>VN</th><th>FP</th><th>FN</th><th>VP</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>XGBoost, limiar 0,50</td><td>0,619</td><td>0,394</td><td>0,081</td><td>0,135</td><td>9.033</td><td>299</td><td>2.197</td><td>194</td></tr>
+        <tr><td>XGBoost, limiar 0,23 (máx. F1)</td><td>0,619</td><td>0,262</td><td>0,618</td><td>0,368</td><td>5.163</td><td>4.169</td><td>913</td><td>1.478</td></tr>
+        <tr class="hl"><td>XGBoost, 10% de maior risco</td><td>0,619</td><td>0,344</td><td>0,169</td><td>0,226</td><td>8.563</td><td>769</td><td>1.988</td><td>403</td></tr>
+        <tr><td>Logística, 10% de maior risco</td><td>0,599</td><td>0,316</td><td>0,155</td><td>0,208</td><td>8.530</td><td>802</td><td>2.021</td><td>370</td></tr>
+        <tr><td>Regra: Oscilante = sai</td><td>—</td><td>0,198</td><td>0,371</td><td>0,258</td><td>5.733</td><td>3.599</td><td>1.503</td><td>888</td></tr>
+        <tr><td>Regra: 0 a 4 treinos = sai</td><td>—</td><td>0,222</td><td>0,521</td><td>0,311</td><td>4.955</td><td>4.377</td><td>1.145</td><td>1.246</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">VN = ficou e o modelo disse que fica · FP = alarme falso · FN = saiu e o modelo não viu · VP = acerto de saída. As regras sem modelo não geram probabilidade, por isso não têm AUC.</p>
+</section>
+
+<section>
+  <h2>Matriz de confusão dos 10% de maior risco</h2>
+  <div class="cm" role="table" aria-label="Matriz de confusão do top 10%">
+    <div class="h"></div><div class="h">Previsto: fica</div><div class="h">Previsto: sai</div>
+    <div class="h">Real: ficou</div>
+    <div class="ok"><b>8.563</b><span>verdadeiro negativo</span></div>
+    <div class="err"><b>769</b><span>falso positivo</span></div>
+    <div class="h">Real: saiu</div>
+    <div class="err"><b>1.988</b><span>falso negativo</span></div>
+    <div class="ok"><b>403</b><span>verdadeiro positivo</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Taxa de saída: quem o modelo aponta e a base</h2>
+  <div class="bars" aria-label="Taxa de saída por grupo, escala de 0 a 40%">
+    <div class="bar"><span class="t">Base inteira do teste</span><div class="track"><div class="fill base" style="width:51%"></div></div><span class="n">20,4%</span></div>
+    <div class="bar"><span class="t">Persona Oscilante inteira</span><div class="track"><div class="fill base" style="width:49.5%"></div></div><span class="n">19,8%</span></div>
+    <div class="bar"><span class="t">Top 10% de risco (base)</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="n">34,4%</span></div>
+    <div class="bar"><span class="t">Top 10% de risco dentro da persona</span><div class="track"><div class="fill" style="width:95%"></div></div><span class="n">37,9%</span></div>
+    <p class="note">Escala de 0% a 40%.</p>
+  </div>
+  <ul>
+    <li>O top 10% tem 1.172 pessoas (score ≥ 0,42) e captura 16,9% de todas as saídas.</li>
+    <li>Composição do top 10%: 89% plano mensal; 54% Engajados, 43% Oscilantes e 4% Inertes.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Como ler os números</h2>
+  <ul>
+    <li><strong>O modelo é fraco, mas melhor que o acaso.</strong> AUC 0,62 é modesto, e a logística fica abaixo do XGBoost em todas as métricas.</li>
+    <li><strong>Precisão e recall andam em sentidos opostos.</strong> Com limiar 0,50 o modelo quase não aponta ninguém (493 pessoas): acerta 39% delas, mas encontra só 8% de quem sai. Com 0,23 encontra 62% de quem sai, ao custo de 4.169 alarmes falsos. O top 10% é o meio-termo que cabe no orçamento de contato: de cada 3 contatados, 1 ia sair.</li>
+    <li><strong>A persona não se define por risco.</strong> A regra "Oscilante = sai" tem precisão de 19,8%, igual à taxa da base.</li>
+    <li><strong>O modelo funciona bem dentro da persona.</strong> AUC de 0,63 entre os Oscilantes. Entre os 10% de maior risco dentro dela, 38% saem, quase o dobro dos 19,8% da persona inteira.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Por que a persona continua boa</h2>
+  <p>O teste A/B de agosto/2026 (14.120 assinantes sorteados) mediu o efeito causal da mensagem com um XGBoost de uplift (T-learner):</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Grupo</th><th>Perda no controle</th><th>Perda nos tratados</th><th>Uplift</th><th>IC 95%</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Entusiasta Oscilante</td><td>25,2%</td><td>21,2%</td><td>+4,0 p.p.</td><td>+1,3 a +6,7</td></tr>
+        <tr><td>Oscilante, plano mensal</td><td>18,2%</td><td>13,9%</td><td>+4,3 p.p.</td><td>+0,8 a +7,9</td></tr>
+        <tr><td>Engajado (5 ou mais treinos)</td><td>14,4%</td><td>11,3%</td><td>+3,2 p.p.</td><td>+1,2 a +5,1</td></tr>
+        <tr><td>Inerte com renovação ligada</td><td>9,8%</td><td>25,1%</td><td>−15,3 p.p.</td><td>−19,5 a −11,2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Uplift positivo quer dizer que a mensagem reduziu a perda. Desfecho: em 30/09/2026, assinatura encerrada ou com renovação desligada.</p>
+  <div class="callout">
+    <h3>Conclusão</h3>
+    <p>A persona diz <strong>quem contatar</strong>: o Oscilante concentra 37% das saídas e responde à mensagem (+4 p.p.). O XGBoost de risco diz <strong>quem contatar primeiro dentro dela</strong>. A política fica assim: filtrar os Oscilantes, ordená-los pelo score e priorizar o plano mensal. Os Inertes com renovação ligada ficam fora, porque o contato aumenta a saída deles.</p>
+    <p><strong>Ressalvas.</strong> Os Engajados também respondem (+3,2 p.p.), então "não acionar Garantidos" deve virar "sem cupom, mas com desafio". O uplift do Oscilante é parecido com o dos Engajados, não maior. A janela do desfecho do A/B é curta (51 dias, limitada pelo corte).</p>
+  </div>
+</section>
+
+<footer>
+  <span>Dados: data room da Vitaliza (exhibits M2), corte em 30/09/2026. Nenhuma informação posterior ao corte foi usada.</span>
+  <span>Código: <code>src/08_xgboost_persona_oscilante.py</code> e <code>src/09_xgboost_uplift_campanha.py</code>. Números: <code>relatorios/xgboost_persona.json</code> e <code>relatorios/xgboost_uplift_campanha.json</code>.</span>
+</footer>
+
+</main>
+</body>
+</html>

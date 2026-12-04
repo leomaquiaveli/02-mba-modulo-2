@@ -1,0 +1,340 @@
+{
+  "desenho": "treino 31/03/2026 (rótulo abr-jun) -> teste 30/06/2026 (rótulo jul-set)",
+  "linhas": [
+    {
+      "etapa": "eventos_assinatura (todas)",
+      "linhas": 275565,
+      "detalhe": ""
+    },
+    {
+      "etapa": "eventos_assinatura até o corte",
+      "linhas": 275565,
+      "detalhe": "removidos 0 posteriores a 30/09"
+    },
+    {
+      "etapa": "uso_mensal",
+      "linhas": 591662,
+      "detalhe": ""
+    },
+    {
+      "etapa": "assinaturas sem cortesia",
+      "linhas": 32583,
+      "detalhe": ""
+    },
+    {
+      "etapa": "ativas na data do retrato",
+      "linhas": 14237,
+      "detalhe": ""
+    },
+    {
+      "etapa": "  (perda já contratada: renovação desligada na data)",
+      "linhas": 2021,
+      "detalhe": "excluídos"
+    },
+    {
+      "etapa": "população: ativas com renovação ligada",
+      "linhas": 12216,
+      "detalhe": ""
+    },
+    {
+      "etapa": "  saíram na janela (rótulo = 1)",
+      "linhas": 3134,
+      "detalhe": "taxa 25.65%"
+    },
+    {
+      "etapa": "base final do retrato (após junções)",
+      "linhas": 12216,
+      "detalhe": "1 linha por assinante"
+    },
+    {
+      "etapa": "assinaturas sem cortesia",
+      "linhas": 32583,
+      "detalhe": ""
+    },
+    {
+      "etapa": "ativas na data do retrato",
+      "linhas": 14059,
+      "detalhe": ""
+    },
+    {
+      "etapa": "  (perda já contratada: renovação desligada na data)",
+      "linhas": 2336,
+      "detalhe": "excluídos"
+    },
+    {
+      "etapa": "população: ativas com renovação ligada",
+      "linhas": 11723,
+      "detalhe": ""
+    },
+    {
+      "etapa": "  saíram na janela (rótulo = 1)",
+      "linhas": 2391,
+      "detalhe": "taxa 20.40%"
+    },
+    {
+      "etapa": "base final do retrato (após junções)",
+      "linhas": 11723,
+      "detalhe": "1 linha por assinante"
+    }
+  ],
+  "metricas_teste": {
+    "xgboost_auc": 0.619006537589256,
+    "xgboost_lift10": 1.6859186825453243,
+    "logistica_auc": 0.5989920499487021,
+    "logistica_lift10": 1.5478657879448385,
+    "taxa_base_teste": 0.2039580312206773
+  },
+  "persona_teste": [
+    {
+      "persona": "Inerte (0)",
+      "n": 1136,
+      "saiu": 358,
+      "taxa_real": 0.31514084507042256,
+      "risco_medio_previsto": 0.190034881234169,
+      "pct_base": 0.09690352298899599,
+      "pct_do_top20_risco": 0.049466950959488276,
+      "pct_das_saidas": 0.14972814721873692
+    },
+    {
+      "persona": "Entusiasta Oscilante (1-4)",
+      "n": 4487,
+      "saiu": 888,
+      "taxa_real": 0.19790505905950523,
+      "risco_medio_previsto": 0.2591654360294342,
+      "pct_base": 0.3827518553271347,
+      "pct_do_top20_risco": 0.41407249466950957,
+      "pct_das_saidas": 0.3713927227101631
+    },
+    {
+      "persona": "Engajado (>=5)",
+      "n": 6100,
+      "saiu": 1145,
+      "taxa_real": 0.18770491803278688,
+      "risco_medio_previsto": 0.241234689950943,
+      "pct_base": 0.5203446216838693,
+      "pct_do_top20_risco": 0.5364605543710022,
+      "pct_das_saidas": 0.47887913007109995
+    }
+  ],
+  "importancia_gain_top10": {
+    "plano_anual": 39.13,
+    "n_carencias": 20.09,
+    "plano_mensal": 19.33,
+    "canal_app_store": 8.91,
+    "canal_aquisicao_influenciador": 8.56,
+    "tempo_de_casa_dias": 7.34,
+    "sistema_android": 7.23,
+    "pct_ar_livre_3m": 6.27,
+    "n_renovacoes": 6.08,
+    "sistema_ios": 5.92
+  },
+  "shap_medio_abs_top10": {
+    "plano_anual": 0.335999995470047,
+    "tempo_de_casa_dias": 0.26010000705718994,
+    "pct_ar_livre_3m": 0.11379999667406082,
+    "tendencia_atividades": 0.07970000058412552,
+    "atividades_ult_mes": 0.07620000094175339,
+    "sistema_android": 0.07450000196695328,
+    "idade": 0.0658000037074089,
+    "minutos_3m": 0.06539999693632126,
+    "atividades_ar_livre_3m": 0.06289999932050705,
+    "canal_aquisicao_influenciador": 0.061500001698732376
+  },
+  "efeito_treinos_ult_mes": [
+    {
+      "faixa": "0",
+      "n": 1136,
+      "taxa_real": 0.31514084507042256,
+      "risco_previsto": 0.190034881234169,
+      "shap_treinos_ult_mes": 0.12485715001821518,
+      "shap_bloco_uso": -0.06636456400156021
+    },
+    {
+      "faixa": "1-2",
+      "n": 2732,
+      "taxa_real": 0.19948755490483164,
+      "risco_previsto": 0.26567867398262024,
+      "shap_treinos_ult_mes": 0.0804237574338913,
+      "shap_bloco_uso": 0.004358562640845776
+    },
+    {
+      "faixa": "3-4",
+      "n": 1755,
+      "taxa_real": 0.19544159544159545,
+      "risco_previsto": 0.249026358127594,
+      "shap_treinos_ult_mes": 0.02488730661571026,
+      "shap_bloco_uso": -0.026848841458559036
+    },
+    {
+      "faixa": "5-8",
+      "n": 2413,
+      "taxa_real": 0.19063406547865727,
+      "risco_previsto": 0.23228543996810913,
+      "shap_treinos_ult_mes": -0.05121828243136406,
+      "shap_bloco_uso": -0.12428206950426102
+    },
+    {
+      "faixa": "9-15",
+      "n": 2532,
+      "taxa_real": 0.17417061611374407,
+      "risco_previsto": 0.24251949787139893,
+      "shap_treinos_ult_mes": -0.08097930252552032,
+      "shap_bloco_uso": -0.10665302723646164
+    },
+    {
+      "faixa": "16+",
+      "n": 1155,
+      "taxa_real": 0.21125541125541125,
+      "risco_previsto": 0.2571146488189697,
+      "shap_treinos_ult_mes": -0.12245108187198639,
+      "shap_bloco_uso": -0.036671847105026245
+    }
+  ],
+  "oscilante_quem_sai_vs_fica": {
+    "0": {
+      "atividades_ult_mes": 2.3,
+      "atividades_3m": 8.22,
+      "tendencia_atividades": 1.31,
+      "sessoes_app_3m": 13.08,
+      "tickets_90d": 0.1,
+      "tempo_de_casa_dias": 439.25
+    },
+    "1": {
+      "atividades_ult_mes": 2.28,
+      "atividades_3m": 8.26,
+      "tendencia_atividades": 2.19,
+      "sessoes_app_3m": 12.98,
+      "tickets_90d": 0.13,
+      "tempo_de_casa_dias": 273.3
+    }
+  },
+  "oscilante_taxa_por_plano": {
+    "anual": {
+      "size": 2172,
+      "mean": 0.1602
+    },
+    "mensal": {
+      "size": 2315,
+      "mean": 0.2333
+    }
+  },
+  "classificacao_teste": {
+    "limiar_escolhido_no_treino": 0.23000000000000004,
+    "f1_oof_treino": 0.4547173776003362,
+    "tabela": [
+      {
+        "regra": "XGBoost | limiar 0,50 (padrão)",
+        "auc": 0.619006537589256,
+        "precisao": 0.3935091277890467,
+        "recall": 0.08113759933082393,
+        "f1": 0.13453536754507628,
+        "previstos_saida": 493,
+        "matriz": {
+          "VN": 9033,
+          "FP": 299,
+          "FN": 2197,
+          "VP": 194
+        },
+        "acuracia": 0.7870852170946003
+      },
+      {
+        "regra": "XGBoost | limiar 0.23 (máx. F1 no treino)",
+        "auc": 0.619006537589256,
+        "precisao": 0.2617318930405525,
+        "recall": 0.6181514010874112,
+        "f1": 0.36775317243095296,
+        "previstos_saida": 5647,
+        "matriz": {
+          "VN": 5163,
+          "FP": 4169,
+          "FN": 913,
+          "VP": 1478
+        },
+        "acuracia": 0.5664932184594387
+      },
+      {
+        "regra": "XGBoost | 10% de maior risco",
+        "auc": 0.619006537589256,
+        "precisao": 0.3438566552901024,
+        "recall": 0.1685487243831033,
+        "f1": 0.22621386472074095,
+        "previstos_saida": 1172,
+        "matriz": {
+          "VN": 8563,
+          "FP": 769,
+          "FN": 1988,
+          "VP": 403
+        },
+        "acuracia": 0.7648212914782906
+      },
+      {
+        "regra": "Logística | 10% de maior risco",
+        "auc": 0.5989920499487021,
+        "precisao": 0.31569965870307165,
+        "recall": 0.1547469677959013,
+        "f1": 0.2076901487510525,
+        "previstos_saida": 1172,
+        "matriz": {
+          "VN": 8530,
+          "FP": 802,
+          "FN": 2021,
+          "VP": 370
+        },
+        "acuracia": 0.759191333276465
+      },
+      {
+        "regra": "Regra persona: Oscilante (1-4) = sai",
+        "auc": null,
+        "precisao": 0.19790505905950523,
+        "recall": 0.3713927227101631,
+        "f1": 0.2582145972666473,
+        "previstos_saida": 4487,
+        "matriz": {
+          "VN": 5733,
+          "FP": 3599,
+          "FN": 1503,
+          "VP": 888
+        },
+        "acuracia": 0.5647871705194916
+      },
+      {
+        "regra": "Regra: 0 a 4 treinos = sai",
+        "auc": null,
+        "precisao": 0.22158989863062423,
+        "recall": 0.5211208699289,
+        "f1": 0.3109558273022211,
+        "previstos_saida": 5623,
+        "matriz": {
+          "VN": 4955,
+          "FP": 4377,
+          "FN": 1145,
+          "VP": 1246
+        },
+        "acuracia": 0.5289601637806023
+      }
+    ],
+    "top10_xgboost": {
+      "n": 1172,
+      "score_minimo": 0.42473137378692627,
+      "taxa_saida_top10": 0.3438566552901024,
+      "taxa_saida_base": 0.2039580312206773,
+      "lift": 1.6859186825453243,
+      "pct_das_saidas_capturadas": 0.1685487243831033,
+      "composicao_persona": {
+        "Engajado (>=5)": 0.5367,
+        "Entusiasta Oscilante (1-4)": 0.4275,
+        "Inerte (0)": 0.0358
+      },
+      "composicao_plano": {
+        "mensal": 0.8874,
+        "anual": 0.1126
+      }
+    },
+    "dentro_da_persona": {
+      "auc_dentro_oscilante": 0.6342724705811674,
+      "taxa_saida_oscilante": 0.19790505905950523,
+      "taxa_saida_top10_dentro_oscilante": 0.3794642857142857,
+      "lift_top10_dentro_oscilante": 1.917405686936937
+    }
+  }
+}
