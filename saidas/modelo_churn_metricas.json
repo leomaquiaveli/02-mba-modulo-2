@@ -1,0 +1,432 @@
+{
+  "com_aviso": {
+    "arvores": 743,
+    "base": {
+      "n": 14032,
+      "taxa_churn": 0.10468928164196123,
+      "auc": 0.9320132319359576,
+      "pr_auc": 0.7529997188410827,
+      "limiar": 0.38000000000000006,
+      "precisao": 0.7765017667844523,
+      "recall": 0.5983662355343772,
+      "f1": 0.6758938869665513,
+      "vp": 879,
+      "fp": 253,
+      "fn": 590,
+      "vn": 12310,
+      "top10_n": 1404,
+      "top10_precisao": 0.6680911680911681,
+      "top10_recall": 0.6385296119809394,
+      "top10_lift": 6.381657774441981
+    },
+    "oscilantes": {
+      "n": 5220,
+      "taxa_churn": 0.09750957854406131,
+      "auc": 0.9201058927002346,
+      "pr_auc": 0.7091158823974055,
+      "limiar": 0.38000000000000006,
+      "precisao": 0.6805555555555556,
+      "recall": 0.5776031434184676,
+      "f1": 0.6248671625929861,
+      "vp": 294,
+      "fp": 138,
+      "fn": 215,
+      "vn": 4573,
+      "top10_n": 522,
+      "top10_precisao": 0.5881226053639846,
+      "top10_recall": 0.6031434184675835,
+      "top10_lift": 6.031434184675835
+    },
+    "oscilantes_renova60": {
+      "n": 2804,
+      "taxa_churn": 0.18152639087018546,
+      "auc": 0.8359995034905472,
+      "pr_auc": 0.7091158823974055,
+      "limiar": 0.38000000000000006,
+      "precisao": 0.6805555555555556,
+      "recall": 0.5776031434184676,
+      "f1": 0.6248671625929861,
+      "vp": 294,
+      "fp": 138,
+      "fn": 215,
+      "vn": 2157,
+      "top10_n": 281,
+      "top10_precisao": 0.9145907473309609,
+      "top10_recall": 0.5049115913555993,
+      "top10_lift": 5.038334883135588
+    },
+    "decis_oscilantes": [
+      {
+        "decil": 1,
+        "n": 522,
+        "prob_media": 0.692840039730072,
+        "churn_real": 0.5881226053639846,
+        "churners": 307
+      },
+      {
+        "decil": 2,
+        "n": 522,
+        "prob_media": 0.26413217186927795,
+        "churn_real": 0.15134099616858238,
+        "churners": 79
+      },
+      {
+        "decil": 3,
+        "n": 522,
+        "prob_media": 0.18856629729270935,
+        "churn_real": 0.10919540229885058,
+        "churners": 57
+      },
+      {
+        "decil": 4,
+        "n": 522,
+        "prob_media": 0.13791242241859436,
+        "churn_real": 0.08237547892720307,
+        "churners": 43
+      },
+      {
+        "decil": 5,
+        "n": 522,
+        "prob_media": 0.09240537881851196,
+        "churn_real": 0.032567049808429116,
+        "churners": 17
+      },
+      {
+        "decil": 6,
+        "n": 522,
+        "prob_media": 0.018372513353824615,
+        "churn_real": 0.011494252873563218,
+        "churners": 6
+      },
+      {
+        "decil": 7,
+        "n": 522,
+        "prob_media": 0.0009248813148587942,
+        "churn_real": 0.0,
+        "churners": 0
+      },
+      {
+        "decil": 8,
+        "n": 522,
+        "prob_media": 0.000676668481901288,
+        "churn_real": 0.0,
+        "churners": 0
+      },
+      {
+        "decil": 9,
+        "n": 522,
+        "prob_media": 0.0005386755801737309,
+        "churn_real": 0.0,
+        "churners": 0
+      },
+      {
+        "decil": 10,
+        "n": 522,
+        "prob_media": 0.00040229150908999145,
+        "churn_real": 0.0,
+        "churners": 0
+      }
+    ],
+    "shap_oscilantes": [
+      {
+        "var": "renova_em_60d",
+        "shap_abs": 1.9505212306976318,
+        "direcao": 0.9821793754699758
+      },
+      {
+        "var": "dias_ate_renovacao",
+        "shap_abs": 0.9048469066619873,
+        "direcao": -0.7326497594318203
+      },
+      {
+        "var": "renov_desligada",
+        "shap_abs": 0.6242252588272095,
+        "direcao": 0.9243641304205596
+      },
+      {
+        "var": "plano_anual",
+        "shap_abs": 0.21564576029777527,
+        "direcao": -0.98020436483429
+      },
+      {
+        "var": "dias_desde_ult_treino",
+        "shap_abs": 0.19069187343120575,
+        "direcao": 0.8853084511060636
+      },
+      {
+        "var": "tempo_casa_dias",
+        "shap_abs": 0.16880357265472412,
+        "direcao": -0.8956584156123989
+      },
+      {
+        "var": "posts_30d",
+        "shap_abs": 0.12636403739452362,
+        "direcao": 0.9323017974272241
+      },
+      {
+        "var": "n_desligou_hist",
+        "shap_abs": 0.0889507383108139,
+        "direcao": 0.8488301670842245
+      },
+      {
+        "var": "sessoes_app_m1",
+        "shap_abs": 0.08629145473241806,
+        "direcao": 0.6827871645068218
+      },
+      {
+        "var": "canal_cobranca_web_cartao",
+        "shap_abs": 0.07287932187318802,
+        "direcao": 0.9837790749593707
+      },
+      {
+        "var": "plano_mensal",
+        "shap_abs": 0.06998702138662338,
+        "direcao": 0.978192043116976
+      },
+      {
+        "var": "canal_aquisicao_influenciador",
+        "shap_abs": 0.06856998801231384,
+        "direcao": 0.9117709325777635
+      }
+    ],
+    "limiar_f1": 0.38000000000000006
+  },
+  "sem_aviso": {
+    "arvores": 922,
+    "base": {
+      "n": 14032,
+      "taxa_churn": 0.10468928164196123,
+      "auc": 0.9165127024601996,
+      "pr_auc": 0.6363413191868492,
+      "limiar": 0.28,
+      "precisao": 0.4344295574502639,
+      "recall": 0.7283866575901974,
+      "f1": 0.5442522889114955,
+      "vp": 1070,
+      "fp": 1393,
+      "fn": 399,
+      "vn": 11170,
+      "top10_n": 1404,
+      "top10_precisao": 0.6054131054131054,
+      "top10_recall": 0.5786249149081008,
+      "top10_lift": 5.782952141018853
+    },
+    "oscilantes": {
+      "n": 5220,
+      "taxa_churn": 0.09750957854406131,
+      "auc": 0.8942937129545488,
+      "pr_auc": 0.5484324696246874,
+      "limiar": 0.28,
+      "precisao": 0.34699714013346045,
+      "recall": 0.7151277013752456,
+      "f1": 0.4672657252888318,
+      "vp": 364,
+      "fp": 685,
+      "fn": 145,
+      "vn": 4026,
+      "top10_n": 522,
+      "top10_precisao": 0.5114942528735632,
+      "top10_recall": 0.5245579567779961,
+      "top10_lift": 5.24557956777996
+    },
+    "oscilantes_renova60": {
+      "n": 2804,
+      "taxa_churn": 0.18152639087018546,
+      "auc": 0.7830142404047408,
+      "pr_auc": 0.5484324696246874,
+      "limiar": 0.28,
+      "precisao": 0.34699714013346045,
+      "recall": 0.7151277013752456,
+      "f1": 0.4672657252888318,
+      "vp": 364,
+      "fp": 685,
+      "fn": 145,
+      "vn": 1610,
+      "top10_n": 281,
+      "top10_precisao": 0.6654804270462633,
+      "top10_recall": 0.36738703339882123,
+      "top10_lift": 3.6660257709974897
+    },
+    "decis_oscilantes": [
+      {
+        "decil": 1,
+        "n": 522,
+        "prob_media": 0.642299234867096,
+        "churn_real": 0.5114942528735632,
+        "churners": 267
+      },
+      {
+        "decil": 2,
+        "n": 522,
+        "prob_media": 0.3471437096595764,
+        "churn_real": 0.18007662835249041,
+        "churners": 94
+      },
+      {
+        "decil": 3,
+        "n": 522,
+        "prob_media": 0.24070091545581818,
+        "churn_real": 0.11494252873563218,
+        "churners": 60
+      },
+      {
+        "decil": 4,
+        "n": 522,
+        "prob_media": 0.17493987083435059,
+        "churn_real": 0.1111111111111111,
+        "churners": 58
+      },
+      {
+        "decil": 5,
+        "n": 522,
+        "prob_media": 0.11904582381248474,
+        "churn_real": 0.044061302681992334,
+        "churners": 23
+      },
+      {
+        "decil": 6,
+        "n": 522,
+        "prob_media": 0.025471681728959084,
+        "churn_real": 0.013409961685823755,
+        "churners": 7
+      },
+      {
+        "decil": 7,
+        "n": 522,
+        "prob_media": 0.0011495548533275723,
+        "churn_real": 0.0,
+        "churners": 0
+      },
+      {
+        "decil": 8,
+        "n": 522,
+        "prob_media": 0.0006987905944697559,
+        "churn_real": 0.0,
+        "churners": 0
+      },
+      {
+        "decil": 9,
+        "n": 522,
+        "prob_media": 0.0005121974390931427,
+        "churn_real": 0.0,
+        "churners": 0
+      },
+      {
+        "decil": 10,
+        "n": 522,
+        "prob_media": 0.0003751555923372507,
+        "churn_real": 0.0,
+        "churners": 0
+      }
+    ],
+    "shap_oscilantes": [
+      {
+        "var": "renova_em_60d",
+        "shap_abs": 1.992124080657959,
+        "direcao": 0.994683633256542
+      },
+      {
+        "var": "dias_ate_renovacao",
+        "shap_abs": 1.0025558471679688,
+        "direcao": -0.797987752267677
+      },
+      {
+        "var": "dias_desde_ult_treino",
+        "shap_abs": 0.28510263562202454,
+        "direcao": 0.8719767782831452
+      },
+      {
+        "var": "tempo_casa_dias",
+        "shap_abs": 0.1693904846906662,
+        "direcao": -0.8679187314686262
+      },
+      {
+        "var": "posts_30d",
+        "shap_abs": 0.13441692292690277,
+        "direcao": 0.9018326480013072
+      },
+      {
+        "var": "atividades_tend",
+        "shap_abs": 0.12020145356655121,
+        "direcao": -0.8721197767509598
+      },
+      {
+        "var": "fc_media_30d",
+        "shap_abs": 0.09973384439945221,
+        "direcao": -0.4007635524420751
+      },
+      {
+        "var": "plano_anual",
+        "shap_abs": 0.08282148092985153,
+        "direcao": 0.616700892086246
+      },
+      {
+        "var": "canal_aquisicao_influenciador",
+        "shap_abs": 0.07430402934551239,
+        "direcao": 0.918700462333742
+      },
+      {
+        "var": "tickets_90d",
+        "shap_abs": 0.0714084580540657,
+        "direcao": 0.9227357414160866
+      },
+      {
+        "var": "pct_relogio_30d",
+        "shap_abs": 0.0713069885969162,
+        "direcao": -0.5888448829856047
+      },
+      {
+        "var": "sessoes_app_m0",
+        "shap_abs": 0.06154350936412811,
+        "direcao": -0.7665873440852332
+      }
+    ],
+    "limiar_f1": 0.28
+  },
+  "regra_aviso": {
+    "base": {
+      "precisao": 0.32296548785683854,
+      "recall": 0.5159972770592239,
+      "f1": 0.3972746331236897
+    },
+    "oscilantes": {
+      "precisao": 0.29949874686716793,
+      "recall": 0.46954813359528486,
+      "f1": 0.3657230298393267
+    }
+  },
+  "escore_30set": {
+    "n": 5391,
+    "prob_media": 0.11906319856643677,
+    "prob_media_sem_aviso": 0.11986060440540314,
+    "saidas_esperadas": 641.8696899414062,
+    "renov_desligada": 823,
+    "receita_mes": 151962.15599916666,
+    "faixas": [
+      {
+        "faixa_risco": "baixo (<10%)",
+        "assinantes": 3374,
+        "prob_media": 0.01842547580599785,
+        "saidas_esperadas": 62.16755294799805,
+        "receita_mes": 83186.20623416666,
+        "receita_esperada_perdida": 2010.9238702215032
+      },
+      {
+        "faixa_risco": "medio (10-30%)",
+        "assinantes": 1586,
+        "prob_media": 0.1707002967596054,
+        "saidas_esperadas": 270.7306823730469,
+        "receita_mes": 55474.33406833333,
+        "receita_esperada_perdida": 9494.900558246722
+      },
+      {
+        "faixa_risco": "alto (>=30%)",
+        "assinantes": 431,
+        "prob_media": 0.7168712019920349,
+        "saidas_esperadas": 308.97149658203125,
+        "receita_mes": 13301.615696666666,
+        "receita_esperada_perdida": 9013.756731761638
+      }
+    ]
+  }
+}

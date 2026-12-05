@@ -25,3 +25,9 @@ documentos/exhibits-m2/Exhibits - Módulo 2-*.zip
 *.token
 *.key
 *.pem
+
+# Dados locais do grupo (nunca versionar): brutos e processados
+dados/
+saidas/*.parquet
+saidas/*.csv
+saidas/inventario.md
