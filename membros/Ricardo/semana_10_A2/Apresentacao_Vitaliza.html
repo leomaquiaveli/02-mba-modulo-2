@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Vitaliza | Recomendação de retenção ao Conselho</title>
+<style>
+:root{--bg:#eef5f3;--ink:#17373d;--teal:#087b72;--rule:#bdd9d5;--scale:1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+[hidden]{display:none!important}
+#player{min-height:100dvh;display:flex;align-items:center;flex-direction:column;padding:12px 14px;gap:12px;background:var(--bg);overflow:auto}
+#player:fullscreen{min-height:100%;justify-content:center}
+.toolbar{width:min(100%,1280px);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #95b9b4;border-radius:8px;background:white;color:var(--ink);padding:.52rem .8rem;min-height:41px}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button:disabled{opacity:.44;cursor:default}
+button[aria-expanded="true"],#next:not(:disabled){background:#0c7069;color:white;border-color:#0c7069}
+#count{min-width:4.5rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:bold}
+#stage{width:100%;display:flex;justify-content:center}
+.slide{position:relative;width:calc(1280px * var(--scale));height:calc(720px * var(--scale));overflow:hidden;background:#f6faf9;border-radius:8px;box-shadow:0 3px 16px #17373d28}
+.plane{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;transform:scale(var(--scale));background:#f6faf9}
+.part{position:absolute;margin:0}
+.text{display:flex;align-items:center;line-height:1.13;white-space:pre-wrap;overflow-wrap:break-word}
+#notes{width:min(100%,900px);padding:12px 20px 17px;background:#fff;border:1px solid var(--rule);border-radius:8px;line-height:1.6}
+#notes h2{font-size:1.05rem;margin:.5rem 0}
+#notes ul{margin:.3rem 0 .9rem;padding-left:1.3rem}
+@media print{
+ @page{size:13.3333in 7.5in;margin:0}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #player,#stage{display:block;padding:0;margin:0}
+ .toolbar,#notes{display:none!important}
+ .slide,.slide[hidden]{display:block!important;width:1280px;height:720px;border-radius:0;box-shadow:none;break-after:page}
+ .slide:last-child{break-after:auto}
+ .plane{transform:none}
+}
+</style>
+<noscript><style>#stage{display:block}.slide[hidden]{display:block!important}.slide{--scale:1;margin-bottom:12px}.toolbar{display:none}</style></noscript>
+</head>
+<body>
+<main id="player">
+<nav class="toolbar" aria-label="Controles da apresentação">
+<button id="previous" type="button" title="Seta para a esquerda">Anterior</button>
+<output id="count" aria-live="polite">1 / 6</output>
+<button id="next" type="button" title="Seta para a direita">Próximo</button>
+<button id="noteButton" type="button" aria-controls="notes" aria-expanded="false" title="Atalho N">Notas</button>
+<button id="full" type="button" title="Atalho F">Tela cheia</button>
+</nav>
+<div id="stage">
+<section class="slide" id="slide-1" aria-label="A perda subiu. A loja exige agir cedo">
+<div class="plane">
+<div class="part" style="left:0px;top:0px;width:1280px;height:9px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:36px;width:1120px;height:28px;background:transparent;font-size:17px;color:#087B72;font-weight:700;">VITALIZA   /   01  DIAGNÓSTICO</div>
+<h2 class="part text" style="left:66px;top:76px;width:1150px;height:66px;background:transparent;font-size:47px;color:#17373D;font-weight:700;">A perda subiu. A loja exige agir cedo</h2>
+<div class="part text" style="left:66px;top:151px;width:1145px;height:45px;background:transparent;font-size:23px;color:#46656A;font-weight:400;">Conselho de Administração · Plano de retenção v1 · Dezembro de 2026</div>
+<div class="part" style="left:66px;top:653px;width:1148px;height:1px;background:#BDD9D5;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:660px;width:1150px;height:30px;background:transparent;font-size:14px;color:#46656A;font-weight:400;">Fontes · Enunciado v1, pp. 3–7 · Eventos e cadastro de assinaturas</div>
+<div class="part" style="left:66px;top:215px;width:367px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:66px;top:215px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:84px;top:227px;width:334px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">14.753</div>
+<div class="part text" style="left:84px;top:281px;width:334px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">pagantes no corte</div>
+<div class="part text" style="left:84px;top:311px;width:334px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">30 de setembro de 2026</div>
+<div class="part" style="left:456px;top:215px;width:367px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:456px;top:215px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:474px;top:227px;width:334px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">6,6%</div>
+<div class="part text" style="left:474px;top:281px;width:334px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">churn mensal em 2026</div>
+<div class="part text" style="left:474px;top:311px;width:334px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">Jan.–set. · 5,6% em 2025</div>
+<div class="part" style="left:846px;top:215px;width:368px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:846px;top:215px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:864px;top:227px;width:335px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">R$ 118</div>
+<div class="part text" style="left:864px;top:281px;width:335px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">CAC por reposição</div>
+<div class="part text" style="left:864px;top:311px;width:335px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">Custo médio de aquisição em 2026</div>
+<div class="part" style="left:66px;top:374px;width:282px;height:36px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:374px;width:264px;height:36px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Perdas observadas</div>
+<div class="part" style="left:348px;top:374px;width:288px;height:36px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:357px;top:374px;width:270px;height:36px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Abril</div>
+<div class="part" style="left:636px;top:374px;width:288px;height:36px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:645px;top:374px;width:270px;height:36px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Agosto</div>
+<div class="part" style="left:924px;top:374px;width:290px;height:36px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:933px;top:374px;width:272px;height:36px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Setembro</div>
+<div class="part" style="left:66px;top:410px;width:282px;height:64px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:410px;width:264px;height:64px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Assinantes perdidos</div>
+<div class="part" style="left:348px;top:410px;width:288px;height:64px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:357px;top:410px;width:270px;height:64px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">1.154 · 8,1%</div>
+<div class="part" style="left:636px;top:410px;width:288px;height:64px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:645px;top:410px;width:270px;height:64px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">834 · 5,9%</div>
+<div class="part" style="left:924px;top:410px;width:290px;height:64px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:933px;top:410px;width:272px;height:64px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">714 · 5,0%</div>
+<div class="part" style="left:66px;top:566px;width:1148px;height:68px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:86px;top:571px;width:1107px;height:58px;background:transparent;font-size:21px;color:#103E40;font-weight:700;">70,2% dos pagantes usam lojas. A tela do site deixa de fora a maior parte da base.</div>
+</div>
+</section>
+<section class="slide" id="slide-2" aria-label="O relógio muda a segmentação" hidden>
+<div class="plane">
+<div class="part" style="left:0px;top:0px;width:1280px;height:9px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:36px;width:1120px;height:28px;background:transparent;font-size:17px;color:#087B72;font-weight:700;">VITALIZA   /   02  PERFIS</div>
+<h2 class="part text" style="left:66px;top:76px;width:1150px;height:66px;background:transparent;font-size:47px;color:#17373D;font-weight:700;">O relógio muda a segmentação</h2>
+<div class="part text" style="left:66px;top:151px;width:1145px;height:45px;background:transparent;font-size:23px;color:#46656A;font-weight:400;">41.152 treinos sincronizados entre os 140.409 registros de setembro dos pagantes.</div>
+<div class="part" style="left:66px;top:653px;width:1148px;height:1px;background:#BDD9D5;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:660px;width:1150px;height:30px;background:transparent;font-size:14px;color:#46656A;font-weight:400;">Fontes · Atividades (Parquet) · Eventos · Devolutiva G04 · Estudo, seção 4</div>
+<div class="part" style="left:66px;top:220px;width:380px;height:42px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:220px;width:362px;height:42px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Persona</div>
+<div class="part" style="left:446px;top:220px;width:150px;height:42px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:455px;top:220px;width:132px;height:42px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Pagantes</div>
+<div class="part" style="left:596px;top:220px;width:175px;height:42px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:605px;top:220px;width:157px;height:42px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Treinos/56 d</div>
+<div class="part" style="left:771px;top:220px;width:180px;height:42px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:780px;top:220px;width:162px;height:42px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Churn D60*</div>
+<div class="part" style="left:951px;top:220px;width:263px;height:42px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:960px;top:220px;width:245px;height:42px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Margem em risco**</div>
+<div class="part" style="left:66px;top:262px;width:380px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:262px;width:362px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Regulares ao ar livre</div>
+<div class="part" style="left:446px;top:262px;width:150px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:455px;top:262px;width:132px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">6.725</div>
+<div class="part" style="left:596px;top:262px;width:175px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:605px;top:262px;width:157px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">21,4</div>
+<div class="part" style="left:771px;top:262px;width:180px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:780px;top:262px;width:162px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">8,0%</div>
+<div class="part" style="left:951px;top:262px;width:263px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:960px;top:262px;width:245px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">R$ 48,4 mil</div>
+<div class="part" style="left:66px;top:317px;width:380px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:317px;width:362px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Regulares de treino guiado</div>
+<div class="part" style="left:446px;top:317px;width:150px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:455px;top:317px;width:132px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">5.296</div>
+<div class="part" style="left:596px;top:317px;width:175px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:605px;top:317px;width:157px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">19,3</div>
+<div class="part" style="left:771px;top:317px;width:180px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:780px;top:317px;width:162px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">7,6%</div>
+<div class="part" style="left:951px;top:317px;width:263px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:960px;top:317px;width:245px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">R$ 39,1 mil</div>
+<div class="part" style="left:66px;top:372px;width:380px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:372px;width:362px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Esporádicos ao ar livre</div>
+<div class="part" style="left:446px;top:372px;width:150px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:455px;top:372px;width:132px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">1.595</div>
+<div class="part" style="left:596px;top:372px;width:175px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:605px;top:372px;width:157px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">2,6</div>
+<div class="part" style="left:771px;top:372px;width:180px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:780px;top:372px;width:162px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">21,0%</div>
+<div class="part" style="left:951px;top:372px;width:263px;height:55px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:960px;top:372px;width:245px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">R$ 12,2 mil</div>
+<div class="part" style="left:66px;top:427px;width:380px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:427px;width:362px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Sem registro recente</div>
+<div class="part" style="left:446px;top:427px;width:150px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:455px;top:427px;width:132px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">1.137</div>
+<div class="part" style="left:596px;top:427px;width:175px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:605px;top:427px;width:157px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">≈0</div>
+<div class="part" style="left:771px;top:427px;width:180px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:780px;top:427px;width:162px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">20,4%</div>
+<div class="part" style="left:951px;top:427px;width:263px;height:55px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:960px;top:427px;width:245px;height:55px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">R$ 7,2 mil</div>
+<div class="part text" style="left:66px;top:493px;width:1148px;height:47px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">* Foto de julho até 29/09.  ** Setembro, score bruto × margem mensal × 2 meses.</div>
+<div class="part" style="left:66px;top:566px;width:1148px;height:68px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:86px;top:571px;width:1107px;height:58px;background:transparent;font-size:21px;color:#103E40;font-weight:700;">Revisão do A1 · K-Means com quatro perfis, em 56 dias de app, Garmin e Apple Health.</div>
+</div>
+</section>
+<section class="slide" id="slide-3" aria-label="O cupom teve efeito. O desafio abre o teste" hidden>
+<div class="plane">
+<div class="part" style="left:0px;top:0px;width:1280px;height:9px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:36px;width:1120px;height:28px;background:transparent;font-size:17px;color:#087B72;font-weight:700;">VITALIZA   /   03  ALTERNATIVAS</div>
+<h2 class="part text" style="left:66px;top:76px;width:1150px;height:66px;background:transparent;font-size:47px;color:#17373D;font-weight:700;">O cupom teve efeito. O desafio abre o teste</h2>
+<div class="part text" style="left:66px;top:151px;width:1145px;height:45px;background:transparent;font-size:23px;color:#46656A;font-weight:400;">Experimento de agosto · 14.120 sorteados · expiração em 50 dias · intenção de tratar.</div>
+<div class="part" style="left:66px;top:653px;width:1148px;height:1px;background:#BDD9D5;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:660px;width:1150px;height:30px;background:transparent;font-size:14px;color:#46656A;font-weight:400;">Fontes · Campanha de agosto · Eventos · Enunciado v1, pp. 3–7 · Estudo, seção 7</div>
+<div class="part" style="left:66px;top:218px;width:277px;height:38px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:218px;width:259px;height:38px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Braço</div>
+<div class="part" style="left:343px;top:218px;width:165px;height:38px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:352px;top:218px;width:147px;height:38px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Churn</div>
+<div class="part" style="left:508px;top:218px;width:178px;height:38px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:517px;top:218px;width:160px;height:38px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Uplift</div>
+<div class="part" style="left:66px;top:256px;width:277px;height:47px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:256px;width:259px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Controle</div>
+<div class="part" style="left:343px;top:256px;width:165px;height:47px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:352px;top:256px;width:147px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">9,44%</div>
+<div class="part" style="left:508px;top:256px;width:178px;height:47px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:517px;top:256px;width:160px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">—</div>
+<div class="part" style="left:66px;top:303px;width:277px;height:47px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:303px;width:259px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Cupom</div>
+<div class="part" style="left:343px;top:303px;width:165px;height:47px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:352px;top:303px;width:147px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">7,40%</div>
+<div class="part" style="left:508px;top:303px;width:178px;height:47px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:517px;top:303px;width:160px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">+2,04 p.p.</div>
+<div class="part" style="left:66px;top:350px;width:277px;height:47px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:350px;width:259px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Desafio</div>
+<div class="part" style="left:343px;top:350px;width:165px;height:47px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:352px;top:350px;width:147px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">8,42%</div>
+<div class="part" style="left:508px;top:350px;width:178px;height:47px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:517px;top:350px;width:160px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">+1,02 p.p.</div>
+<div class="part" style="left:66px;top:397px;width:277px;height:47px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:397px;width:259px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Conteúdo</div>
+<div class="part" style="left:343px;top:397px;width:165px;height:47px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:352px;top:397px;width:147px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">8,86%</div>
+<div class="part" style="left:508px;top:397px;width:178px;height:47px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:517px;top:397px;width:160px;height:47px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">+0,58 p.p.</div>
+<div class="part text" style="left:725px;top:223px;width:485px;height:33px;background:transparent;font-size:24px;color:#17373D;font-weight:700;">A · Cupom no cancelamento</div>
+<div class="part text" style="left:725px;top:267px;width:475px;height:72px;background:transparent;font-size:20px;color:#46656A;font-weight:400;">Tela web cobriria 33% dos términos. A 20% de resgate, cerca de R$ 197 de perda por 100 mensais em cenário ilustrativo.</div>
+<div class="part text" style="left:725px;top:361px;width:485px;height:34px;background:transparent;font-size:24px;color:#17373D;font-weight:700;">B · Desafio antes da saída</div>
+<div class="part text" style="left:725px;top:402px;width:475px;height:80px;background:transparent;font-size:20px;color:#46656A;font-weight:400;">Push e e-mail alcançam também as lojas. Testar oferta de treino alinhada ao hábito, frente à personalização do Strava.</div>
+<div class="part text" style="left:66px;top:456px;width:628px;height:75px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">Só o cupom teve efeito geral com IC ajustado acima de zero. Entre usuários em queda, desafio sinalizou +3,08 p.p. em análise exploratória.</div>
+<div class="part" style="left:66px;top:566px;width:1148px;height:68px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:86px;top:571px;width:1107px;height:58px;background:transparent;font-size:21px;color:#103E40;font-weight:700;">Escolha · Testar B sem cupom e manter o atendimento inbound no site.</div>
+</div>
+</section>
+<section class="slide" id="slide-4" aria-label="O score seleciona. O sorteio mede o efeito" hidden>
+<div class="plane">
+<div class="part" style="left:0px;top:0px;width:1280px;height:9px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:36px;width:1120px;height:28px;background:transparent;font-size:17px;color:#087B72;font-weight:700;">VITALIZA   /   04  RECOMENDAÇÃO</div>
+<h2 class="part text" style="left:66px;top:76px;width:1150px;height:66px;background:transparent;font-size:47px;color:#17373D;font-weight:700;">O score seleciona. O sorteio mede o efeito</h2>
+<div class="part text" style="left:66px;top:151px;width:1145px;height:45px;background:transparent;font-size:23px;color:#46656A;font-weight:400;">Boosting · AUC 0,914 no teste temporal · precisão 81,6% · recall 54,2%.</div>
+<div class="part" style="left:66px;top:653px;width:1148px;height:1px;background:#BDD9D5;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:660px;width:1150px;height:30px;background:transparent;font-size:14px;color:#46656A;font-weight:400;">Fontes · Teste de 31/07 a 29/09 · Aplicação em 30/09 · Estudo, seções 5 e 8</div>
+<div class="part" style="left:66px;top:215px;width:367px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:66px;top:215px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:84px;top:227px;width:334px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">935</div>
+<div class="part text" style="left:84px;top:281px;width:334px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">score ≥ 0,36</div>
+<div class="part text" style="left:84px;top:311px;width:334px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">Corte definido na validação</div>
+<div class="part" style="left:456px;top:215px;width:367px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:456px;top:215px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:474px;top:227px;width:334px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">204</div>
+<div class="part text" style="left:474px;top:281px;width:334px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">elegíveis estimados</div>
+<div class="part text" style="left:474px;top:311px;width:334px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">Treino recente e renovação ligada</div>
+<div class="part" style="left:846px;top:215px;width:368px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:846px;top:215px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:864px;top:227px;width:335px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">102 + 102</div>
+<div class="part text" style="left:864px;top:281px;width:335px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">tratamento e controle</div>
+<div class="part text" style="left:864px;top:311px;width:335px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">Sorteio estratificado após opt-in</div>
+<div class="part" style="left:66px;top:377px;width:287px;height:37px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:377px;width:269px;height:37px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Semana 1</div>
+<div class="part" style="left:353px;top:377px;width:287px;height:37px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:362px;top:377px;width:269px;height:37px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Semanas 2–4</div>
+<div class="part" style="left:640px;top:377px;width:287px;height:37px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:649px;top:377px;width:269px;height:37px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Semanas 5–9</div>
+<div class="part" style="left:927px;top:377px;width:287px;height:37px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:936px;top:377px;width:269px;height:37px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Semana 10</div>
+<div class="part" style="left:66px;top:414px;width:287px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:414px;width:269px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Auditar e congelar a política</div>
+<div class="part" style="left:353px;top:414px;width:287px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:362px;top:414px;width:269px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Sortear, disparar e checar dano</div>
+<div class="part" style="left:640px;top:414px;width:287px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:649px;top:414px;width:269px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Acompanhar D30 e recalcular amostra</div>
+<div class="part" style="left:927px;top:414px;width:287px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:936px;top:414px;width:269px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Revisar operação e decidir recrutamento</div>
+<div class="part" style="left:66px;top:566px;width:1148px;height:68px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:86px;top:571px;width:1107px;height:58px;background:transparent;font-size:21px;color:#103E40;font-weight:700;">Acompanhar os dois braços até D60, após a maturação da última exposição.</div>
+</div>
+</section>
+<section class="slide" id="slide-5" aria-label="Um piloto sem desconto cabe em R$ 102" hidden>
+<div class="plane">
+<div class="part" style="left:0px;top:0px;width:1280px;height:9px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:36px;width:1120px;height:28px;background:transparent;font-size:17px;color:#087B72;font-weight:700;">VITALIZA   /   05  EXECUÇÃO E RETORNO</div>
+<h2 class="part text" style="left:66px;top:76px;width:1150px;height:66px;background:transparent;font-size:47px;color:#17373D;font-weight:700;">Um piloto sem desconto cabe em R$ 102</h2>
+<div class="part text" style="left:66px;top:151px;width:1145px;height:45px;background:transparent;font-size:23px;color:#46656A;font-weight:400;">102 intervenções por push e e-mail, comparadas com 102 pessoas em rotina habitual.</div>
+<div class="part" style="left:66px;top:653px;width:1148px;height:1px;background:#BDD9D5;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:660px;width:1150px;height:30px;background:transparent;font-size:14px;color:#46656A;font-weight:400;">Fontes · Campanha de agosto · Enunciado v1 · Planilha ROI · Estudo, seção 9</div>
+<div class="part" style="left:66px;top:220px;width:330px;height:39px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:220px;width:312px;height:39px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Elegíveis no corte</div>
+<div class="part" style="left:396px;top:220px;width:300px;height:39px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:405px;top:220px;width:282px;height:39px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Gatilho</div>
+<div class="part" style="left:696px;top:220px;width:518px;height:39px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:705px;top:220px;width:500px;height:39px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Ação do piloto</div>
+<div class="part" style="left:66px;top:259px;width:330px;height:48px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:259px;width:312px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">130 regulares ao ar livre</div>
+<div class="part" style="left:396px;top:259px;width:300px;height:48px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:405px;top:259px;width:282px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Score ≥ 0,36 + treino recente</div>
+<div class="part" style="left:696px;top:259px;width:518px;height:48px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:705px;top:259px;width:500px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Desafio de seis semanas com treino ao ar livre</div>
+<div class="part" style="left:66px;top:307px;width:330px;height:48px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:307px;width:312px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">71 regulares de treino guiado</div>
+<div class="part" style="left:396px;top:307px;width:300px;height:48px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:405px;top:307px;width:282px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Mesmo filtro e renovação ligada</div>
+<div class="part" style="left:696px;top:307px;width:518px;height:48px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:705px;top:307px;width:500px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Desafio com sessões guiadas curtas</div>
+<div class="part" style="left:66px;top:355px;width:330px;height:48px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:355px;width:312px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">3 esporádicos ao ar livre</div>
+<div class="part" style="left:396px;top:355px;width:300px;height:48px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:405px;top:355px;width:282px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Mesmo filtro e opt-in no lançamento</div>
+<div class="part" style="left:696px;top:355px;width:518px;height:48px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:705px;top:355px;width:500px;height:48px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Versão leve do mesmo desafio</div>
+<div class="part" style="left:66px;top:421px;width:367px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:66px;top:421px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:84px;top:433px;width:334px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">R$ 101,47</div>
+<div class="part text" style="left:84px;top:487px;width:334px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">custo por onda</div>
+<div class="part text" style="left:84px;top:517px;width:334px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">E-mail, IA e reserva operacional</div>
+<div class="part" style="left:456px;top:421px;width:367px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:456px;top:421px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:474px;top:433px;width:334px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">R$ 100,15</div>
+<div class="part text" style="left:474px;top:487px;width:334px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">margem incremental líquida</div>
+<div class="part text" style="left:474px;top:517px;width:334px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">Cenário base · +2,06 p.p. e 3 meses</div>
+<div class="part" style="left:846px;top:421px;width:368px;height:137px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part" style="left:846px;top:421px;width:4px;height:137px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:864px;top:433px;width:335px;height:49px;background:transparent;font-size:44px;color:#087B72;font-weight:700;">1,04 p.p.</div>
+<div class="part text" style="left:864px;top:487px;width:335px;height:26px;background:transparent;font-size:22px;color:#17373D;font-weight:700;">uplift para equilíbrio</div>
+<div class="part text" style="left:864px;top:517px;width:335px;height:32px;background:transparent;font-size:17px;color:#46656A;font-weight:400;">Cenário adverso de −1 p.p. gera −R$ 199</div>
+<div class="part text" style="left:66px;top:573px;width:1125px;height:59px;background:transparent;font-size:19px;color:#103E40;font-weight:700;">Aprovar uma onda. Medir churn D60, adesão, opt-outs e custo. Teto mensal: R$ 40 mil.</div>
+</div>
+</section>
+<section class="slide" id="slide-6" aria-label="A escala depende de confirmar o efeito" hidden>
+<div class="plane">
+<div class="part" style="left:0px;top:0px;width:1280px;height:9px;background:#087B72;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:36px;width:1120px;height:28px;background:transparent;font-size:17px;color:#087B72;font-weight:700;">VITALIZA   /   06  RISCOS E CONTINGÊNCIA</div>
+<h2 class="part text" style="left:66px;top:76px;width:1150px;height:66px;background:transparent;font-size:47px;color:#17373D;font-weight:700;">A escala depende de confirmar o efeito</h2>
+<div class="part text" style="left:66px;top:151px;width:1145px;height:45px;background:transparent;font-size:23px;color:#46656A;font-weight:400;">A primeira onda verifica operação e dano. O resultado econômico exige amostra maior.</div>
+<div class="part" style="left:66px;top:653px;width:1148px;height:1px;background:#BDD9D5;" aria-hidden="true"></div>
+<div class="part text" style="left:66px;top:660px;width:1150px;height:30px;background:transparent;font-size:14px;color:#46656A;font-weight:400;">Fontes · Campanha de agosto · Estudo Vitaliza, seções 6–9 · Enunciado v1</div>
+<div class="part" style="left:66px;top:216px;width:265px;height:44px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:216px;width:247px;height:44px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Risco</div>
+<div class="part" style="left:331px;top:216px;width:360px;height:44px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:340px;top:216px;width:342px;height:44px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Sinal de alerta</div>
+<div class="part" style="left:691px;top:216px;width:523px;height:44px;background:#103E40;" aria-hidden="true"></div>
+<div class="part text" style="left:700px;top:216px;width:505px;height:44px;background:transparent;font-size:18px;color:#FFFFFF;font-weight:700;">Resposta</div>
+<div class="part" style="left:66px;top:260px;width:265px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:260px;width:247px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Acordar assinantes</div>
+<div class="part" style="left:331px;top:260px;width:360px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:340px;top:260px;width:342px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Sem treinos recentes, ou alta de saídas/opt-outs</div>
+<div class="part" style="left:691px;top:260px;width:523px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:700px;top:260px;width:505px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Suprimir contatos; pausar se houver dano ou incidente</div>
+<div class="part" style="left:66px;top:332px;width:265px;height:72px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:332px;width:247px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Dado ou mensagem incorreta</div>
+<div class="part" style="left:331px;top:332px;width:360px;height:72px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:340px;top:332px;width:342px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Drift, canal sem opt-in ou conteúdo sensível</div>
+<div class="part" style="left:691px;top:332px;width:523px;height:72px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:700px;top:332px;width:505px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Auditar origem, calibrar e usar texto aprovado</div>
+<div class="part" style="left:66px;top:404px;width:265px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:75px;top:404px;width:247px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:700;">Retorno inconclusivo</div>
+<div class="part" style="left:331px;top:404px;width:360px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:340px;top:404px;width:342px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">102 por braço detectam só efeito de ~15,5 p.p.</div>
+<div class="part" style="left:691px;top:404px;width:523px;height:72px;background:#FFFFFF;" aria-hidden="true"></div>
+<div class="part text" style="left:700px;top:404px;width:505px;height:72px;background:transparent;font-size:19px;color:#17373D;font-weight:400;">Manter escala contida e desenhar teste confirmatório</div>
+<div class="part" style="left:66px;top:566px;width:1148px;height:68px;background:#E1F0ED;" aria-hidden="true"></div>
+<div class="part text" style="left:86px;top:571px;width:1107px;height:58px;background:transparent;font-size:21px;color:#103E40;font-weight:700;">Avançar quando o ganho D60 superar o ponto de equilíbrio com margem de segurança.</div>
+</div>
+</section>
+</div>
+<aside id="notes" aria-label="Notas e fontes do slide atual" hidden>
+<div class="note" id="note-1"><h2>Notas do apresentador</h2><ul><li>A taxa usa ativos no início do mês. Abril ocorreu após o reajuste, mas janeiro já estava em 7,3%. Causalidade do preço permanece em aberto.</li><li>Os 14.753 IDs conciliam integralmente entre replay e assinaturas. Ofertas de site só veem o cancelamento iniciado na web.</li><li>A referência 6,6% × 14.753 dá aproximadamente 974 perdas por mês. CAC evitado não entra no ROI.</li></ul><h2>Fontes</h2><ul><li>Estudo Vitaliza, seções 1–3, série mensal.</li><li>Enunciado do case, pp. 3–7 · eventos_assinatura.csv e assinaturas.csv.</li></ul></div>
+<div class="note" id="note-2" hidden><h2>Notas do apresentador</h2><ul><li>A contagem antiga deixou relógios de fora; app sozinho no Parquet soma 99.257. Com todas as origens, 3.131 pagantes a mais cruzam cinco treinos em setembro.</li><li>K-Means agrega por frequência, recência, proporção ao ar livre e duração. Sem churn na formação. k=4, silhueta 0,560, estabilidade ARI 0,995.</li><li>O churn de julho vem de uma clusterização feita só com dados de julho. A margem em risco de setembro é direcional pela calibração e representa exposição, sem inferir retorno.</li></ul><h2>Fontes</h2><ul><li>Estudo Vitaliza, seções 3–5 · atividades.parquet · eventos_assinatura.csv.</li><li>Devolutiva G04, 3.1 a 3.4.</li></ul></div>
+<div class="note" id="note-3" hidden><h2>Notas do apresentador</h2><ul><li>ITT usa o braço sorteado, sem condicionar a clique. Cupom: IC 98,33% de +0,46 a +3,62 p.p. Desafio: o intervalo geral inclui zero.</li><li>O efeito no grupo de queda é exploratório, não se transfere automaticamente para o novo piloto.</li><li>Caminho A: por 100 mensais, efeito exploratório de 5,57 p.p. e margem R$ 31,22 × 3 dão R$ 521. Resgate de 20% × R$ 35,91 = R$ 718. A campanha de agosto não mediu reversão na tela web nem resgate individual.</li></ul><h2>Fontes</h2><ul><li>Estudo Vitaliza, seção 7 e planilha ROI.</li><li>campanha_ago26.csv; eventos_assinatura.csv · Enunciado v1.</li></ul></div>
+<div class="note" id="note-4" hidden><h2>Notas do apresentador</h2><ul><li>0,36 maximiza F1 na validação de abril. Modelo escolhido por Brier entre logística, árvore, bagging e boosting. 935 de 14.753 passam o corte histórico.</li><li>Filtros de contato reduzem recall para 3,2% no teste histórico. O piloto privilegia segurança e aprendizado, e não cobre todos os potenciais cancelamentos.</li><li>Linha 25.892 de assinaturas.csv: score 0,391 e 21 treinos em 28 dias, elegível ao sorteio. 29.713 passa o corte mas fica protegida sem treino. 28.186 fica abaixo do corte, com 0,3597.</li><li>W1 começa 14/12. Não há rótulos disponíveis para 29/11. A lista prospectiva depende de recálculo, opt-in e vigência.</li></ul><h2>Fontes</h2><ul><li>Estudo Vitaliza, seções 5 e 8 · analise_vitaliza.py e resultados reproduzíveis.</li></ul></div>
+<div class="note" id="note-5" hidden><h2>Notas do apresentador</h2><ul><li>Estimativa de 2,10 saídas evitadas e R$ 201,62 de margem preservada antes de custo. ROI +98,7% e payback equivalente a 1,5 mês de margem preservada, condicionado à retenção.</li><li>Mistura observada em agosto: 48 tratados de uso em queda × 3,08 p.p. + 54 demais × 1,16 p.p. Transferência exploratória. Nenhum WhatsApp, CS ativo ou desconto na primeira onda.</li><li>Exemplo de briefing da linha 25.892: oferecer desafio guiado sem citar score, relógio, saúde ou cobrança. Push protótipo: Que tal retomar no seu ritmo? Comece com um treino guiado curto no desafio de 6 semanas.</li><li>Os custos de IA são estimados, sem envio de dados à API.</li></ul><h2>Fontes</h2><ul><li>Estudo Vitaliza, seções 7–9 e ROI_Vitaliza.xlsx.</li><li>campanha_ago26.csv · Enunciado v1, pp. 6–7.</li></ul></div>
+<div class="note" id="note-6" hidden><h2>Notas do apresentador</h2><ul><li>Sem treino recente, o desafio apontou −2,84 p.p. com intervalo cruzando zero. A supressão é proteção, não rótulo causal de sleeping dog.</li><li>Com risco histórico de 27,3%, detectar +2,06 p.p. exigiria aproximadamente 7.148 por braço na mesma população. Reavaliar poder sob novo público e não juntar ondas de populações diferentes sem pré-especificação.</li><li>Reavaliação D7/D14 para incidentes e opt-outs; D30 intermediário. Decidir por expansão somente após D60 e análise ITT com intervalo e custo. Se incerto, manter rotina e ampliar a evidência de modo controlado.</li><li>Nunca enviar rotas, saúde, identificadores ou textos livres a geradores. A mensagem precisa de revisão humana e controle de opt-out.</li></ul><h2>Fontes</h2><ul><li>Estudo Vitaliza, seções 6–9 · Dicionário de dados · Campanha de agosto.</li></ul></div>
+</aside>
+</main>
+<script>
+(() => {
+ const all = s => Array.from(document.querySelectorAll(s));
+ const one = s => document.querySelector(s);
+ const slides=all(".slide"), notes=all(".note"), stage=one("#stage"), controls=one(".toolbar");
+ const previous=one("#previous"), next=one("#next"), player=one("#player");
+ const noteButton=one("#noteButton"), notePanel=one("#notes"), full=one("#full");
+ let index=0;
+ function fit() {
+  const availableHeight=Math.max(200,window.innerHeight-controls.offsetHeight-39);
+  const scale=Math.min(stage.clientWidth/1280,availableHeight/720,1.35);
+  stage.style.setProperty("--scale",scale);
+ }
+ function show(wanted) {
+  index=Math.max(0,Math.min(slides.length-1,wanted));
+  slides.forEach((x,i)=>{x.hidden=index!==i;});
+  notes.forEach((x,i)=>{x.hidden=index!==i;});
+  one("#count").value=(index+1)+" / "+slides.length;
+  previous.disabled=index===0;next.disabled=index===slides.length-1;
+  fit();
+ }
+ function toggleNotes(){
+  notePanel.hidden=!notePanel.hidden;
+  noteButton.setAttribute("aria-expanded",String(!notePanel.hidden));
+ }
+ async function toggleFull(){
+  try {
+   if(document.fullscreenElement) await document.exitFullscreen();
+   else if(player.requestFullscreen) await player.requestFullscreen();
+  } catch {
+   full.title="Tela cheia indisponível neste navegador";
+  }
+ }
+ previous.addEventListener("click",()=>show(index-1));
+ next.addEventListener("click",()=>show(index+1));
+ noteButton.addEventListener("click",toggleNotes);
+ full.addEventListener("click",toggleFull);
+ if(!document.fullscreenEnabled)full.hidden=true;
+ window.addEventListener("resize",fit);
+ document.addEventListener("fullscreenchange",()=>{full.textContent=document.fullscreenElement?"Sair da tela cheia":"Tela cheia";fit();});
+ document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing) return;
+  const key=e.key.toLowerCase();
+  if(["arrowright","pagedown","arrowleft","pageup","home","end","n","f"].includes(key))e.preventDefault();
+  if(key==="arrowright"||key==="pagedown") show(index+1);
+  else if(key==="arrowleft"||key==="pageup") show(index-1);
+  else if(key==="home")show(0);
+  else if(key==="end")show(slides.length-1);
+  else if(key==="n")toggleNotes();
+  else if(key==="f")void toggleFull();
+ });
+ show(0);
+})();
+</script>
+</body>
+</html>
