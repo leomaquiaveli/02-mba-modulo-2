@@ -19,6 +19,7 @@ dist/
 
 # Exhibits M2: dados e arquivos auxiliares não versionados.
 documentos/exhibits-m2/
+documentos/arquivos-locais/
 
 # Proteção de Credenciais e Tokens
 *.token
