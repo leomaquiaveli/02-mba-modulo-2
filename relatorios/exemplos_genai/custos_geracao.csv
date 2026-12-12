@@ -3,9 +3,9 @@ Padrão,1,43,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,149,51,0.0,0.0,0.0,False
 Padrão,2,44,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,149,89,0.0,0.0,0.0,False
 Padrão,3,45,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,149,49,0.0,0.0,0.0,True
 Recém-chegados em ritmo de subida,1,53,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,268,300,0.0,0.0,0.0,False
-Recém-chegados em ritmo de subida,2,54,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,268,83,0.0,0.0,0.0,False
-Recém-chegados em ritmo de subida,3,55,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,268,89,0.0,0.0,0.0,True
-Regulares do app · ar livre,1,63,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,272,71,0.0,0.0,0.0,False
-Regulares do app · ar livre,2,64,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,272,86,0.0,0.0,0.0,True
-Regulares do relógio,1,73,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,260,101,0.0,0.0,0.0,True
-Regulares do app · indoor,1,83,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,263,204,0.0,0.0,0.0,True
+Recém-chegados em ritmo de subida,2,54,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,268,78,0.0,0.0,0.0,False
+Recém-chegados em ritmo de subida,3,55,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,268,113,0.0,0.0,0.0,True
+Regulares do app · ar livre,1,63,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,275,84,0.0,0.0,0.0,True
+Regulares do relógio,1,73,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,260,173,0.0,0.0,0.0,False
+Regulares do relógio,2,74,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,260,69,0.0,0.0,0.0,True
+Regulares do app · indoor,1,83,Qwen2.5-1.5B-Instruct-Q4_K_M,v4,263,94,0.0,0.0,0.0,True

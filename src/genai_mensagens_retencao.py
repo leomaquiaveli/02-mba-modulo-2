@@ -64,17 +64,25 @@ def preparar(segmentos, scores, fila):
     exigir(f.carencia.isin([True, False]).all(), "Carência inválida")
     esperado = np.select([f.carencia.astype(bool), f.segmento.isin(EXCLUIR)],
                          ["pagamento", "sem contato"], default="desafio")
+    controle = f.trilha.eq("sem mensagem (controle)").fillna(False)
+    elegivel = esperado == "desafio"
+    exigir((~controle | elegivel).all(), "Controle inelegível")
+    esperado = np.where(controle, "sem mensagem (controle)", esperado)
     exigir(f.trilha.notna().all() and (f.trilha == esperado).all(), "Trilha incompatível")
+    # Os dois cortes usam a base anterior à exclusão do controle sem mensagem.
+    tamanho = round(.10 * elegivel.sum())
+    exigir(controle.sum() == tamanho, "Controle sem mensagem incompatível com a fase 5")
     exigir(f.teste_alto_toque.isin(["cs", "controle", "fora"]).all(), "Braço inválido")
     alto = f.teste_alto_toque != "fora"
     exigir((f.loc[alto, "trilha"] == "desafio").all(), "CS fora do desafio")
     e = f[f.trilha == "desafio"].copy()
     exigir(np.isfinite(e[MEDIDAS].to_numpy(dtype=float)).all(), "Perfil incompleto")
     teste = e.teste_alto_toque != "fora"
-    exigir(teste.sum() == round(.10 * len(e)) and
-           e.loc[teste, SCORE].min() >= e.loc[~teste, SCORE].max() and
+    exigir(teste.sum() == tamanho and
+           f.loc[alto, SCORE].min() >= f.loc[elegivel & ~alto, SCORE].max() and
            abs((e.teste_alto_toque == "cs").sum() - (e.teste_alto_toque == "controle").sum()) <= 1,
            "Corte ou braços de CS incompatíveis com a fase 5")
+    print(f"Elegíveis {elegivel.sum()} · controle sem mensagem {controle.sum()}")
     print(f"Desafio {len(f)} → {len(e)} · A/B {len(e)} → {(~teste).sum()}")
     print(pd.crosstab(f.segmento, f.trilha).to_string())
     print("Corte observado de CS", e.loc[teste, SCORE].min())
@@ -214,7 +222,7 @@ def main():
     briefs = list(briefings(x))
     print(json.dumps(briefs, ensure_ascii=False, indent=2))
     if args.gerar:
-        gerar(briefs, ROOT / "dados/execucao" / f"genai_{VERSAO}")
+        gerar(briefs, ROOT / "dados/execucao" / f"genai_{VERSAO}_fase5")
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@ class TestRetencao(unittest.TestCase):
         self.f = self.s.copy()
         self.s["grupo"] = "B"
         self.f["trilha"] = ["desafio"] * 400 + ["sem contato"] * 2 + ["pagamento"]
+        self.f.loc[100:139, "trilha"] = "sem mensagem (controle)"
         self.f["carencia"] = self.f.trilha == "pagamento"
         self.f["teste_alto_toque"] = ["fora"] * 360 + ["cs", "controle"] * 20 + ["fora"] * 3
 
@@ -36,7 +37,7 @@ class TestRetencao(unittest.TestCase):
             self.dados()
 
     def test_exclusoes(self):
-        self.assertEqual(len(self.dados()), 400)
+        self.assertEqual(len(self.dados()), 360)
         self.f.loc[400, "trilha"] = "desafio"
         with self.assertRaises(ValueError):
             self.dados()
@@ -93,3 +94,17 @@ class TestRetencao(unittest.TestCase):
         depois = list(g.briefings(x))
         self.assertNotEqual(g.prompt(antes[1]), g.prompt(depois[1]))
         self.assertNotIn("variante", g.prompt(depois[1]))
+
+    def test_controle_sem_mensagem(self):
+        x = g.sortear(self.dados())
+        self.assertFalse(x.user_id.between(100, 139).any())
+        self.assertEqual((x.braco != "padrao_cs").sum(), 320)
+        self.assertEqual(sum(b["pessoas"] for b in g.briefings(x)), 360)
+        self.f.loc[100:139, "trilha"] = "desafio"
+        with self.assertRaisesRegex(ValueError, "Controle sem mensagem"):
+            self.dados()
+
+    def test_controle_nao_pode_receber_cs(self):
+        self.f.loc[[100, 360], "trilha"] = ["desafio", "sem mensagem (controle)"]
+        with self.assertRaisesRegex(ValueError, "CS fora"):
+            self.dados()

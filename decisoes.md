@@ -90,6 +90,6 @@ Revisão pedida na correção do A1 (itens 2.1 e 3.1). As linhas desta seção s
 ## Fase 6 · Comunicação de retenção (12/12/2026)
 
 - Adotar a fila da Frente 2 em 30/09, sem alterar o corte. Dos 6.928 registros do grupo B, preservar 23 em pagamento e 388 sem contato. As junções por ID e segmento conservaram todas as linhas esperadas. Nenhuma imputação ou correção de dados.
-- Manter os 652 do teste de CS com texto comum. Nos demais 5.865, sortear por segmento e faixa de risco para comparar convite padrão e contextualizado sem confundir o efeito do atendimento. A alocação é proposta, sem envios ou resultados observados.
+- Seguir o PR #10 e reservar 652 dos 6.517 elegíveis sem mensagem, fora do alto toque. Dos 5.865 com desafio, manter os 652 do teste de CS com texto comum. Nos demais 5.213, sortear por segmento e faixa de risco para comparar convite padrão e contextualizado sem confundir o efeito do atendimento. A alocação é proposta, sem envios ou resultados observados.
 - Gerar por perfil agregado com no mínimo 20 pessoas. Usar hipóteses editoriais e tom definido pelo risco. Excluir identificadores e sinais individuais. Uma recompensa inventada no piloto motivou filtros e revisão editorial antes do uso.
 - Medir tokens com API local e separar pilotos, tentativas e custo de infraestrutura. Os exemplos brutos são evidências de geração, sem autorização de disparo. Ver [método e limitações](relatorios/fase6_genai_comunicacao.md).
