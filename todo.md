@@ -18,20 +18,20 @@ com todos os números gerados por código versionado.
 ## Tarefas
 
 ### 1. Preparar
-- [ ] Instalar o `requirements.txt` e rodar os notebooks 01 a 04.
-- [ ] Conferir com o resumo da Fase 4: 1.618 saídas previstas e 6.928 assinantes na fila "Prevenir".
+- [x] Instalar o `requirements.txt` e rodar os notebooks 01 a 04.
+- [x] Conferir com o resumo da Fase 4: 1.618 saídas previstas e 6.928 assinantes na fila "Prevenir".
 
 ### 2. Campanha
-- [ ] Comparar os 4 grupos (desafio, cupom, conteúdo, controle) com intervalo de confiança de 95%.
-- [ ] Abrir por grupo A/B/C, segmento, plano e faixa de risco medida antes de 10/08.
-- [ ] Dizer o que a campanha não permite afirmar (janela de 51 dias; anual quase não renova nela).
-- [ ] Identificar quem não contatar.
+- [x] Comparar os 4 grupos (desafio, cupom, conteúdo, controle) com intervalo de confiança de 95%.
+- [x] Abrir por grupo A/B/C, segmento, plano e faixa de risco medida antes de 10/08.
+- [x] Dizer o que a campanha não permite afirmar (janela de 51 dias; anual quase não renova nela).
+- [x] Identificar quem não contatar.
 
 ### 3. Threshold no Grupo B
-- [ ] Calcular o valor esperado de cada contato (risco × efeito da ação × margem − custo).
-- [ ] Respeitar R$ 40 mil por mês, 1.500 WhatsApp e 300 atendimentos de CS.
-- [ ] Informar precisão, recall, alcance e quem fica de fora, com o motivo.
-- [ ] Avisar os donos das Issues #4 e #5 sobre a fila e o corte assim que definidos.
+- [x] Calcular o valor esperado de cada contato (risco × efeito da ação × margem − custo).
+- [x] Respeitar R$ 40 mil por mês, 1.500 WhatsApp e 300 atendimentos de CS.
+- [x] Informar precisão, recall, alcance e quem fica de fora, com o motivo.
+- [x] Avisar os donos das Issues #4 e #5 sobre a fila e o corte assim que definidos.
 
 ### 4. As duas apostas
 - [ ] Comparar agir no cancelamento (Grupo A) e agir antes (Grupo B): impacto, alcance, risco e Strava.
@@ -71,4 +71,8 @@ _Preencher antes do PR._
 
 ## Como os números foram conferidos
 
-_Preencher antes do PR, com o comando de reprodução._
+**Base de partida (notebooks 01 a 04, Python 3.14.7):** `saidas/scores_20260930.parquet` com 14.753 assinantes,
+1.618 saídas previstas, filas de 6.928 (prevenir), 702 (recuperar já), 1.548 (antes do aniversário) e 5.575
+(sem ação), e os mesmos riscos por segmento do resumo da Fase 4. As figuras regeradas saíram idênticas às versionadas.
+
+_Completar antes do PR, com o comando de reprodução do notebook 05._
