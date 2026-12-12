@@ -1,8 +1,9 @@
 """Auditoria reproduzível dos Exhibits do case Vitaliza.
 
 Uso:
-    uv run --with duckdb --with pytz python src/01_auditoria_data_room.py
-    uv run --with duckdb --with pytz python src/01_auditoria_data_room.py --json relatorios/auditoria.json
+    python src/01_auditoria_data_room.py
+    python src/01_auditoria_data_room.py --json relatorios/auditoria_exhibits.json
+(requer duckdb e pytz; a base bruta fica em dados/brutos/, fora do Git)
 
 O script publica apenas agregados. Nenhum e-mail, texto livre ou identificador individual
 é exibido na saída.
@@ -18,7 +19,7 @@ from typing import Any
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DATA_DIR = ROOT / "documentos" / "exhibits-m2"
+DEFAULT_DATA_DIR = ROOT / "dados" / "brutos"  # fora do Git (.gitignore)
 CUTOFF = "2026-09-30"
 
 EXPECTED_ROWS = {
@@ -49,6 +50,14 @@ PRIMARY_KEYS = {
 }
 
 
+def caminho_relativo(path: Path) -> str:
+    """Caminho relativo à raiz do projeto, para o relatório não expor a pasta da máquina de quem rodou."""
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.name
+
+
 def sql_path(path: Path) -> str:
     return str(path).replace("'", "''")
 
@@ -73,7 +82,7 @@ def scalar(connection: duckdb.DuckDBPyConnection, query: str) -> Any:
 def audit(data_dir: Path) -> dict[str, Any]:
     missing = [name for name in EXPECTED_ROWS if not (data_dir / name).exists()]
     if missing:
-        return {"status": "failed", "data_dir": str(data_dir), "missing": missing}
+        return {"status": "failed", "data_dir": caminho_relativo(data_dir), "missing": missing}
 
     connection = duckdb.connect()
     inventory: list[dict[str, Any]] = []
@@ -149,7 +158,7 @@ def audit(data_dir: Path) -> dict[str, Any]:
 
     result = {
         "status": "passed_with_warnings",
-        "data_dir": str(data_dir),
+        "data_dir": caminho_relativo(data_dir),
         "cutoff": CUTOFF,
         "inventory": inventory,
         "count_mismatches": count_mismatches,

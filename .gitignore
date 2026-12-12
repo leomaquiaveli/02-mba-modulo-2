@@ -17,9 +17,9 @@ dist/
 .DS_Store
 *.log
 
-# Exhibits M2: publica todos os 11 CSVs, o Parquet (19MB) e os 2 ZIPs de heatmaps (50MB e 52MB).
-# Ignora apenas o arquivo ZIP mestre duplicado (135MB, que excede o limite de 100MB por arquivo do GitHub).
-documentos/exhibits-m2/Exhibits - Módulo 2-*.zip
+# Base bruta do case (Exhibits M2): nunca versionar. O repositório é público e os dados do case não podem ser publicados.
+# Cada integrante guarda a base em dados/brutos/ (ou na cópia antiga documentos/exhibits-m2/, também ignorada).
+documentos/exhibits-m2/
 
 # Proteção de Credenciais e Tokens
 *.token
