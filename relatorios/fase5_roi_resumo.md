@@ -11,7 +11,7 @@
 
 | Camada | Quem | O quê |
 |---|---|---|
-| Base | grupo B elegível (6.517), com 10% sem mensagem para medir (proposta) | desafio por push e e-mail |
+| Base | grupo B elegível (6.517): 5.865 recebem e 652 ficam sem mensagem, para medir | desafio por push e e-mail |
 | Alto toque, em teste | top 10% de risco (652, a partir de 22%): metade controle | contato do CS |
 | Teste A | quem desliga a renovação: metade controle | pausa na tela do site e push no intervalo da loja |
 | Fora | "Sem treino na janela" e "Afastando-se" | nenhuma mensagem |
@@ -78,5 +78,8 @@
 
 - Efeito medido em 51 dias, em push e e-mail; não se observou a renovação do anual.
 - As pontuações são de 30/09; é preciso pontuar de novo antes de enviar.
-- Custos de IA e de infraestrutura são premissas, a substituir pelo que a Issue #4 medir.
+- Custos de IA e de infraestrutura são premissas aceitas pelo grupo, a substituir pelo que a Issue #4 medir.
+- Os efeitos de CS e pausa (5 p.p. e 5% no realista) são hipóteses aceitas pelo grupo, não medições.
+- O controle sem mensagem é sorteado fora do top 10%; no topo, a comparação é entre desafio com e sem CS.
+- Os "três clientes reais" do deck saem da base da Vitaliza, que é a que o modelo pontua.
 - A redução relativa é a média do grupo B; não há estimativa confiável por segmento.
