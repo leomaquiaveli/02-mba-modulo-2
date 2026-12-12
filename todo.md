@@ -61,16 +61,16 @@ com todos os números gerados por código versionado.
 
 ## Decisões em aberto (do grupo)
 
-- [ ] Threshold, caminho recomendado e premissas do ROI.
-- [ ] Base dos "três clientes reais": arquivo do Artefato 1 (`gym_churn_us.csv`) ou base da Vitaliza.
-- [ ] Frase de precisão ou recall de 24/11 e threshold defendido antes da calibração.
+- [x] Threshold, caminho recomendado e premissas do ROI (aprovados pelo grupo; 10% sem mensagem).
+- [x] Base dos "três clientes reais": base da Vitaliza.
+- [ ] Frase de precisão ou recall de 24/11 e threshold defendido antes da calibração (o grupo vai buscar).
 
 ## O que mudou
 
 - **Notebook novo** `notebooks/05_campanha_e_roi.ipynb`: campanha de agosto, threshold no grupo B, apostas A x B e ROI.
 - **Campanha:** no grupo B, a saída foi de 11,4% no controle, 6,4% com cupom, 7,6% com desafio e 8,9% com conteúdo.
   Quem estava sem treino na janela desligou muito mais a renovação ao receber mensagem (9% para 32% a 36%).
-- **Plano:** desafio para 6.517 elegíveis do grupo B; CS em teste no top 10% de risco (326 tratados, 326 em controle);
+- **Plano:** desafio para o grupo B elegível (6.517, com 652 sem mensagem como controle); CS em teste no top 10% de risco (326 tratados, 326 em controle);
   pausa em teste para quem desliga a renovação. Cupom não entra, porque somado ao desafio não se paga.
 - **ROI de novembro e dezembro:** realista, R$ 53,9 mil preservados e R$ 7,1 mil de custo; só com o efeito medido,
   ganho de R$ 32,7 mil. Planilha com fórmulas em `relatorios/fase5_roi.xlsx`.
