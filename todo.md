@@ -67,7 +67,15 @@ com todos os números gerados por código versionado.
 
 ## O que mudou
 
-_Preencher antes do PR._
+- **Notebook novo** `notebooks/05_campanha_e_roi.ipynb`: campanha de agosto, threshold no grupo B, apostas A x B e ROI.
+- **Campanha:** no grupo B, a saída foi de 11,4% no controle, 6,4% com cupom, 7,6% com desafio e 8,9% com conteúdo.
+  Quem estava sem treino na janela desligou muito mais a renovação ao receber mensagem (9% para 32% a 36%).
+- **Plano:** desafio para 6.517 elegíveis do grupo B; CS em teste no top 10% de risco (326 tratados, 326 em controle);
+  pausa em teste para quem desliga a renovação. Cupom não entra, porque somado ao desafio não se paga.
+- **ROI de novembro e dezembro:** realista, R$ 53,9 mil preservados e R$ 7,1 mil de custo; só com o efeito medido,
+  ganho de R$ 32,7 mil. Planilha com fórmulas em `relatorios/fase5_roi.xlsx`.
+- **Também:** `relatorios/fase5_roi_resumo.md`, `relatorios/fase5_uso_de_ia.md`, figuras `fase5_*`, seção Fase 5 em
+  `decisoes.md` e `openpyxl` no `requirements.txt`.
 
 ## Como os números foram conferidos
 
@@ -75,4 +83,9 @@ _Preencher antes do PR._
 1.618 saídas previstas, filas de 6.928 (prevenir), 702 (recuperar já), 1.548 (antes do aniversário) e 5.575
 (sem ação), e os mesmos riscos por segmento do resumo da Fase 4. As figuras regeradas saíram idênticas às versionadas.
 
-_Completar antes do PR, com o comando de reprodução do notebook 05._
+**Notebook 05:** roda do zero depois dos notebooks 01 a 04; a planilha, recalculada no Excel, dá os mesmos valores
+do notebook, sem células com erro. Reprodução, na pasta `notebooks/`:
+
+```bash
+for n in 01 02 03 04 05; do ../.venv/Scripts/python -m nbconvert --to notebook --execute --output-dir ../dados/execucao $n*.ipynb; done
+```
