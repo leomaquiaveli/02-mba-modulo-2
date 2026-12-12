@@ -122,7 +122,84 @@ def briefings(x):
                    risco_medio_60d=round(risco, 5), hipotese=hipotese, foco=foco, tom=tom)
 
 
+PAUSA = "pausa_v2"
+CANAIS_PAUSA = {"site": "tela do site ao desligar a renovação",
+                "push": "push da loja antes de expirar a assinatura"}
+
+
+def ler_pausa():
+    campos = ["user_id", "grupo", "renov_desligada", "vence_na_janela",
+              "segmento", "canal", SCORE]
+    scores = pd.read_parquet(ROOT / "saidas/scores_20260930.parquet", columns=campos)
+    r = pd.read_parquet(ROOT / "dados/processados/retratos_churn.parquet",
+                        columns=["user_id", "retrato", "carencia_90d"])
+    corte = r[r.retrato == "2026-09-30"]
+    print(f"Retratos {len(r)} → setembro {len(corte)}")
+    return scores, corte
+
+
+def simular_pausa(scores, corte, seed=42):
+    """Ensaio no retrato do grupo A. Não reconstrói eventos futuros."""
+    for df in (scores, corte):
+        exigir(df.user_id.is_unique and df.user_id.notna().all(), "ID inválido")
+    exigir(scores.grupo.notna().all(), "Grupo ausente")
+    a = scores[scores.grupo.str.startswith("A")].copy()
+    print(f"Scores {len(scores)} → grupo A {len(a)}")
+    exigir(a.renov_desligada.isin([1]).all() and a.vence_na_janela.isin([1]).all(),
+           "Grupo A incompatível")
+    x = a.merge(corte[["user_id", "carencia_90d"]], validate="1:1")
+    print(f"Grupo A {len(a)} × retrato {len(corte)} → {len(x)}")
+    exigir(len(x) == len(a) and x.carencia_90d.isin([0, 1]).all(), "Cobertura da carência")
+    exigir(x.segmento.isin(EXCLUIR | set(HIPOTESES)).all(), "Segmento desconhecido")
+    y = x[~x.segmento.isin(EXCLUIR)]
+    z = y[y.carencia_90d == 0].sort_values("user_id").copy()
+    print(f"Segmentos {len(x)} → {len(y)} · sem carência {len(y)} → {len(z)}")
+    z["meio"] = z.canal.map({"web_pix": "site", "web_cartao": "site",
+                             "google_play": "push", "app_store": "push"})
+    exigir(z.meio.notna().all() and z[SCORE].between(0, 1).fillna(False).all(),
+           "Canal ou score inválido")
+    rng = np.random.default_rng(seed)
+    z["oferta"] = "controle"
+    for _, bloco in z.groupby("meio"):
+        ordem = rng.permutation(bloco.index)
+        z.loc[ordem[:len(bloco)//2], "oferta"] = "pausa"
+    return z
+
+
+def briefings_pausa(z):
+    for meio, contexto in CANAIS_PAUSA.items():
+        grupo = z[(z.meio == meio) & (z.oferta == "pausa")]
+        exigir(len(grupo) >= MINIMO, "Tratamento pequeno para o briefing")
+        exigir(grupo.segmento.isin(HIPOTESES).all() and grupo.carencia_90d.eq(0).all(),
+               "Tratamento inelegível")
+        yield dict(estrategia="pausa", meio=meio, contexto=contexto, pessoas=len(grupo),
+                   risco_medio_60d=round(float(grupo[SCORE].mean()), 5),
+                   hipotese="Uma interrupção temporária pode levar a desligar a renovação.")
+
+
+def validar_pausa(m, meio):
+    exigir(isinstance(m, dict) and set(m) == {meio}, "Canal incorreto")
+    texto = m[meio]
+    exigir(isinstance(texto, str) and 10 <= len(texto.strip()) <= 140, "Extensão inválida")
+    exigir(texto.strip().endswith("?") and texto.count("?") == 1, "Esperada uma pergunta")
+    exigir(re.search(r"assinatura", texto, re.I), "Falta assinatura")
+    exigir(re.search(r"\bpaus(?:a|ar|e)\b", texto, re.I), "Falta pausa")
+    exigir(not re.search(r"[@\d<>]|https?|www\.|cpf|risco|churn|cupom|desconto|desafio|"
+                         r"ganh|grátis|gratuit|preço|prazo|garant|prêmio|custo|cobrança|"
+                         r"segmento|user_id|pagamento|carência|sem perder|automatic|automát|"
+                         r"querid|econom|minha|posso|obrigad|meu |nosso |sem pagar|financeir|\beu\b|"
+                         r"dia[s]?\b|semanas?|meses|urgente|limitad|comunidade", texto, re.I),
+           "Conteúdo não autorizado")
+
+
 def prompt(b):
+    if b.get("estrategia") == "pausa":
+        contexto = CANAIS_PAUSA[b["meio"]]
+        return (f"Contexto interno: {contexto}. Risco agregado {b['risco_medio_60d']:.5f}. "
+                "Você é o app Vitaliza falando com o cliente. Em português brasileiro, faça uma única pergunta ao cliente sobre "
+                "a opção de pausar a assinatura. Use as palavras pausar e assinatura. Use segunda pessoa, sem saudações. Respeite a decisão "
+                "de cancelar. Não mencione risco, nomes, números, benefícios ou condições. "
+                f"Responda em JSON com um único campo {b['meio']}.")
     # Hipóteses ficam no relatório para que o redator não as repita como diagnóstico.
     permitidos = ("oferta", "canais", "foco", "medianas", "risco_medio_60d", "tom")
     dados = {k: b[k] for k in permitidos if k in b}
@@ -156,8 +233,9 @@ def validar(m, perfil=None):
 
 
 def chamar(b, seed):
-    schema = {"type": "object", "properties": {k: {"type": "string"} for k in CAMPOS},
-              "required": list(CAMPOS), "additionalProperties": False}
+    campos = [b["meio"]] if b.get("estrategia") == "pausa" else list(CAMPOS)
+    schema = {"type": "object", "properties": {k: {"type": "string"} for k in campos},
+              "required": campos, "additionalProperties": False}
     req = {"model": MODELO, "messages": [{"role": "user", "content": prompt(b)}],
            "response_format": {"type": "json_object", "schema": schema},
            "seed": seed, "temperature": 0.4, "max_tokens": 300}
@@ -172,13 +250,16 @@ def custo(entrada, saida, tarifa_in, tarifa_out):
     return (entrada * tarifa_in + saida * tarifa_out) / 1_000_000
 
 
-def gerar(briefs, destino, tarifas=(0., 0.), seed=42):
+def gerar(briefs, destino, tarifas=(0., 0.), seed=42, versao=VERSAO):
     # O servidor local não cobra por token. Tarifas alternativas são cenários em R$/M.
     destino.mkdir(parents=True, exist_ok=True)
     arquivo = destino / "mensagens_geradas.json"
     exigir(not arquivo.exists(), "Arquive o lote anterior antes de gerar outro")
     registros, pecas = [], []
     for i, b in enumerate(briefs):
+        pausa = b.get("estrategia") == "pausa"
+        exigir(pausa == (versao == PAUSA), "Versão de prompt incompatível")
+        perfil = b["meio"] if pausa else b.get("segmento", "Padrão")
         for tentativa in range(1, 9):
             s = seed + i * 10 + tentativa
             resposta = chamar(b, s)
@@ -189,34 +270,46 @@ def gerar(briefs, destino, tarifas=(0., 0.), seed=42):
             try:
                 exigir(item["finish_reason"] == "stop", "Geração incompleta")
                 m = json.loads(item["message"]["content"])
-                validar(m, b.get("segmento"))
+                if pausa:
+                    validar_pausa(m, perfil)
+                else:
+                    validar(m, b.get("segmento"))
                 exigir(all(m != p["mensagens"] for p in pecas), "Peça repetida")
                 valido = True
             except ValueError as erro:
                 print(i, tentativa, str(erro))
                 valido = False
-            registros.append(dict(perfil=b.get("segmento", "Padrão"), tentativa=tentativa,
-                                  seed=s, modelo=MODELO, prompt=VERSAO, entrada=tin, saida=tout,
+            registros.append(dict(perfil=perfil, tentativa=tentativa,
+                                  seed=s, modelo=MODELO, prompt=versao, entrada=tin, saida=tout,
                                   tarifa_entrada_brl_m=tarifas[0], tarifa_saida_brl_m=tarifas[1],
                                   custo_brl=valor, valido=valido))
             pd.DataFrame(registros).to_csv(destino / "custos_geracao.csv", index=False)
             if valido:
                 total = sum(r["custo_brl"] for r in registros[-tentativa:])
                 pecas.append(dict(briefing=b, mensagens=m, custo_brl=total,
-                                  brl_por_peca=total/2, brl_por_destinatario=total/b["pessoas"]))
-                print(b.get("segmento", "Padrão"), m, flush=True)
+                                  brl_por_peca=total/(1 if pausa else 2), brl_por_destinatario=total/b["pessoas"]))
+                print(perfil, m, flush=True)
                 break
         else:
             raise ValueError("Limite de tentativas. Revisar prompt antes de repetir.")
     arquivo.write_text(
-        json.dumps(dict(modelo=MODELO, prompt=VERSAO, exemplos=pecas), ensure_ascii=False,
+        json.dumps(dict(modelo=MODELO, prompt=versao, exemplos=pecas), ensure_ascii=False,
                    indent=2) + "\n", encoding="utf-8")
 
 
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--gerar", action="store_true", help="requer llama-server local")
+    cli.add_argument("--pausa", action="store_true", help="simular a estratégia A")
     args = cli.parse_args()
+    if args.pausa:
+        z = simular_pausa(*ler_pausa())
+        print(pd.crosstab(z.meio, z.oferta))
+        briefs = list(briefings_pausa(z))
+        print(json.dumps(briefs, ensure_ascii=False, indent=2))
+        if args.gerar:
+            gerar(briefs, ROOT / "dados/execucao" / PAUSA, versao=PAUSA)
+        return
     x = sortear(preparar(*ler()))
     print(pd.crosstab(x.segmento, x.braco))
     briefs = list(briefings(x))

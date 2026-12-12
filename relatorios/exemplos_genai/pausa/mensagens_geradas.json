@@ -1,0 +1,38 @@
+{
+  "modelo": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "prompt": "pausa_v2",
+  "exemplos": [
+    {
+      "briefing": {
+        "estrategia": "pausa",
+        "meio": "site",
+        "contexto": "tela do site ao desligar a renovação",
+        "pessoas": 31,
+        "risco_medio_60d": 0.9802,
+        "hipotese": "Uma interrupção temporária pode levar a desligar a renovação."
+      },
+      "mensagens": {
+        "site": "Pausar a assinatura?"
+      },
+      "custo_brl": 0.0,
+      "brl_por_peca": 0.0,
+      "brl_por_destinatario": 0.0
+    },
+    {
+      "briefing": {
+        "estrategia": "pausa",
+        "meio": "push",
+        "contexto": "push da loja antes de expirar a assinatura",
+        "pessoas": 66,
+        "risco_medio_60d": 0.9802,
+        "hipotese": "Uma interrupção temporária pode levar a desligar a renovação."
+      },
+      "mensagens": {
+        "push": "Poderia me informar se gostaria de pausar a assinatura?"
+      },
+      "custo_brl": 0.0,
+      "brl_por_peca": 0.0,
+      "brl_por_destinatario": 0.0
+    }
+  ]
+}

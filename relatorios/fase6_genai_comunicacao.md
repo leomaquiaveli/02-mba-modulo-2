@@ -1,6 +1,6 @@
 # Fase 6 · O texto adaptado ao perfil reduz a saída em 60 dias?
 
-## Quem entra
+## Estratégia B · Quem entra no desafio
 
 No corte de 30/09/2026, os seis segmentos cobrem 14.753 pagantes. Dos 6.928 do grupo B, a fila da fase 5 direciona 23 para pagamento e 388 para nenhum contato (303 Afastando-se e 85 Sem treino na janela). Uma pessoa de Afastando-se está entre as 23 em pagamento. Não há comunicação generativa para esses públicos.
 
@@ -43,6 +43,28 @@ Os [exemplos originais](exemplos_genai/mensagens_geradas.json) preservam os brie
 | Ar livre | Que tal uma nova rota no desafio Vitaliza? | Outro caminho para sua caminhada | Escolha um caminho diferente para a próxima caminhada. Entre no desafio Vitaliza pelo app. |
 | Indoor | Varie o treino em casa com o desafio Vitaliza. | Uma ideia para treinar em casa | Que tal mudar a sequência do próximo treino em casa? Abra o app e participe do desafio Vitaliza. |
 | Relógio | Vai treinar com o relógio? Entre no desafio Vitaliza. | Seu próximo treino com o relógio | Mantenha o relógio na sua rotina de treino. Antes de começar, abra o app e participe do desafio Vitaliza. |
+
+## Estratégia A · Pausa no cancelamento
+
+**Hipótese.** Quem desliga a renovação por uma interrupção temporária pode preferir pausar. O controle segue o fluxo habitual, sem oferta. O tratamento vê a opção de pausa, sem dificultar o cancelamento. No site, a pergunta aparece ao desligar a renovação. Nas lojas, cabe um push entre o desligamento e a expiração, apenas se a assinatura continuar ativa, a renovação seguir desligada e houver permissão de contato.
+
+**Simulação de 30/09.** Dos 14.753 scores, 702 pertencem ao grupo A, com renovação desligada e vencimento na janela. A junção com o retrato de setembro em `dados/processados/retratos_churn.parquet` preserva os 702. Aplicamos conservadoramente as exclusões da Frente 2 também à pausa. Saem 406 de Afastando-se e 101 de Sem treino na janela. Nenhum dos 195 restantes tem carência sinalizada. A pontuação média por canal orienta o briefing agregado, sem determinar o braço. O sorteio por canal usa semente 42 e deixa o excedente ímpar no controle.
+
+| Canal | Controle | Pausa | Tokens de entrada | Tokens de saída |
+|---|---:|---:|---:|---:|
+| Tela do site | 31 | 31 | 408 | 48 |
+| Push nas lojas | 67 | 66 | 138 | 26 |
+| **Total** | **98** | **97** | **546** | **74** |
+
+O retrato testa a lógica em dados históricos. Não permite oferecer retroativamente a tela de cancelamento. A previsão de 2.455 da fase 5 inclui estoque e fluxo futuro em 60 dias, com critérios de alcance diferentes. Antes de executar, confirmar as exclusões com a Frente 2, atualizar elegibilidade no evento, manter um único braço por assinante e impedir sobreposição com os controles do desafio.
+
+**Avaliação na semana 6.** Comparar a proporção que religou a renovação no tratamento e no controle por intenção de tratar, estratificando por canal, com IC de 95%. Adotar a mesma janela de observação nos dois braços. Encerrar se a diferença for nula ou negativa. Os 5 p.p. da fase 5 são hipótese. Nenhum contato foi feito.
+
+**Peças para revisão.** Os [originais da API](exemplos_genai/pausa/mensagens_geradas.json) estão separados da sugestão editorial. Para a tela, “Pausar a assinatura?” com opção de seguir com o cancelamento. Para o push, “Quer conhecer a opção de pausar sua assinatura?” Validar a disponibilidade da pausa em cada plataforma antes do uso.
+
+**Medição.** O [extrato da pausa](exemplos_genai/pausa/custos_geracao.csv) soma 620 tokens em quatro chamadas, duas descartadas. O [piloto inicial](exemplos_genai/pausa/custos_piloto.csv) consumiu 296 tokens e foi rejeitado na revisão editorial. Desafio e pausa somam 4.029 tokens nas rodadas finais. A tarifa local por peça é zero para ambos. Os R$ 116 da fase 5 referem-se à geração por contato do desafio. Não somar o piloto nem extrapolar este ensaio para o orçamento sem definir o modelo de produção.
+
+Para reproduzir, executar `python src/genai_mensagens_retencao.py --pausa` após as fases anteriores. Com o servidor local iniciado, acrescentar `--gerar` para obter uma nova rodada em `dados/execucao/pausa_v2/`. Arquivar o lote anterior antes de repetir. O notebook confere os dois canais e a separação com a fila B.
 
 ## Reprodução
 

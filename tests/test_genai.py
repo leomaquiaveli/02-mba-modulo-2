@@ -108,3 +108,46 @@ class TestRetencao(unittest.TestCase):
         self.f.loc[[100, 360], "trilha"] = ["desafio", "sem mensagem (controle)"]
         with self.assertRaisesRegex(ValueError, "CS fora"):
             self.dados()
+
+
+class TestPausa(unittest.TestCase):
+    def setUp(self):
+        self.s = pd.DataFrame(dict(user_id=range(100), grupo="A", renov_desligada=1,
+                                   vence_na_janela=1, segmento=next(iter(g.HIPOTESES)),
+                                   canal=["app_store", "web_pix"]*50, prob_churn_60d=.7))
+        self.r = self.s[["user_id"]].assign(carencia_90d=0)
+
+    def test_separacao(self):
+        self.s.loc[0, "grupo"] = "B"
+        self.s.loc[1, "segmento"] = "Afastando-se"
+        self.s.loc[2, "segmento"] = "Sem treino na janela"
+        self.r.loc[3, "carencia_90d"] = 1
+        z = g.simular_pausa(self.s, self.r)
+        self.assertEqual(set(z.user_id), set(range(4, 100)))
+        for _, grupo in z.groupby("meio"):
+            self.assertEqual((grupo.oferta == "pausa").sum(), 24)
+        self.assertEqual(sum(b["pessoas"] for b in g.briefings_pausa(z)), 48)
+        outro = g.simular_pausa(self.s.sample(frac=1), self.r)
+        self.assertTrue(z.set_index("user_id").oferta.equals(outro.set_index("user_id").oferta))
+
+    def test_falha_fechada(self):
+        with self.assertRaises(ValueError):
+            g.simular_pausa(self.s, self.r.iloc[1:])
+        self.s.loc[1, "canal"] = "desconhecido"
+        with self.assertRaises(ValueError):
+            g.simular_pausa(self.s, self.r)
+
+    def test_privacidade(self):
+        z = g.simular_pausa(self.s, self.r)
+        for b in g.briefings_pausa(z):
+            self.assertNotRegex(g.prompt(dict(b, nome="Segredo", email="x@y")), "Segredo|@|user_id")
+        with self.assertRaises(ValueError):
+            list(g.briefings_pausa(z.head(10)))
+
+    def test_mensagem(self):
+        for texto in ("Posso pausar minha assinatura?", "Pausar a assinatura com desconto?",
+                      "Pausar a assinatura por 30 dias?", "Pausar a assinatura de x@y?"):
+            with self.assertRaises(ValueError):
+                g.validar_pausa({"push": texto}, "push")
+        with self.assertRaises(ValueError):
+            g.validar_pausa({"site": "Pausar a assinatura?"}, "push")
