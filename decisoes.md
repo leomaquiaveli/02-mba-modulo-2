@@ -65,3 +65,10 @@ Revisão pedida na correção do A1 (itens 2.1 e 3.1). As linhas desta seção s
 | 05/12/2026 | onboarding.csv | Motivação de quem não era pagante em 30/09 | Mesma regra da Fase 2 aplicada a todos os assinantes; a 2ª passada por semelhança usa as frases de todos. Em 30/09 bate com a Fase 2 em 99,99% | dicionário e difflib da Fase 2 | 1 pagante muda de categoria | Fernando (com Claude) |
 | 05/12/2026 | campanha_ago26.csv | A campanha de 10/08 cai na janela dos retratos de 30/06 e 31/07 | No modelo final, tirar os contatados (desafio, cupom, conteúdo) desses dois retratos; manter o controle e quem saiu antes de 10/08 (fora do sorteio) com peso 0,253 (fração do controle) | grupo da campanha | 19.876 linhas retiradas; 1.437 com peso | Fernando (com Claude) |
 | 05/12/2026 | — | O modelo superestima o nível do churn (o churn cai ao longo de 2026) | Ajustar só o intercepto para que o grupo B de 31/07 sem contato (controle + saídas antes de 10/08, ponderado) tenha média prevista igual à real (13,7%). A ordenação não muda | churn "sem ação" mais recente antes do corte | ajuste de −0,151 no logit | Fernando (com Claude) |
+
+## Fase 6 · Comunicação de retenção (12/12/2026)
+
+- Adotar a fila da Frente 2 em 30/09, sem alterar o corte. Dos 6.928 registros do grupo B, preservar 23 em pagamento e 388 sem contato. As junções por ID e segmento conservaram todas as linhas esperadas. Nenhuma imputação ou correção de dados.
+- Manter os 652 do teste de CS com texto comum. Nos demais 5.865, sortear por segmento e faixa de risco para comparar convite padrão e contextualizado sem confundir o efeito do atendimento. A alocação é proposta, sem envios ou resultados observados.
+- Gerar por perfil agregado com no mínimo 20 pessoas. Usar hipóteses editoriais e tom definido pelo risco. Excluir identificadores e sinais individuais. Uma recompensa inventada no piloto motivou filtros e revisão editorial antes do uso.
+- Medir tokens com API local e separar pilotos, tentativas e custo de infraestrutura. Os exemplos brutos são evidências de geração, sem autorização de disparo. Ver [método e limitações](relatorios/fase6_genai_comunicacao.md).

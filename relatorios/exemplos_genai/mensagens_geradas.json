@@ -1,0 +1,150 @@
+{
+  "modelo": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "prompt": "v4",
+  "exemplos": [
+    {
+      "briefing": {
+        "oferta": "desafio no app Vitaliza",
+        "canais": [
+          "push",
+          "e-mail"
+        ],
+        "variante": "A + padrão CS",
+        "foco": "participar do desafio no app Vitaliza",
+        "pessoas": 3584
+      },
+      "mensagens": {
+        "push": "Participe do Desafio Vitaliza!",
+        "assunto": "Aproveite o Desafio Vitaliza!",
+        "email": "Aproveite o Desafio Vitaliza!"
+      },
+      "custo_brl": 0.0,
+      "brl_por_peca": 0.0,
+      "brl_por_destinatario": 0.0
+    },
+    {
+      "briefing": {
+        "oferta": "desafio no app Vitaliza",
+        "canais": [
+          "push",
+          "e-mail"
+        ],
+        "variante": "B",
+        "segmento": "Recém-chegados em ritmo de subida",
+        "pessoas": 377,
+        "medianas": {
+          "treinos_mes_media": 4.67,
+          "dias_desde_ult_treino": 1.0,
+          "pct_ar_livre": 0.33,
+          "pct_relogio": 0.0,
+          "sessoes_app_90d": 11.0
+        },
+        "risco_medio_60d": 0.13995,
+        "hipotese": "O hábito pode ainda ser frágil.",
+        "foco": "dar o primeiro passo para criar uma rotina no desafio",
+        "tom": "acolhedor, sem pressão, proponha um passo simples"
+      },
+      "mensagens": {
+        "push": "Crie sua primeira rotina no desafio e comece a melhorar sua saúde!",
+        "assunto": "Desafio Vitaliza",
+        "email": "Aprenda a criar uma rotina de exercícios simples e faça a diferença em sua saúde. Crie sua primeira rotina no desafio Vitaliza e comece a melhorar sua saúde hoje mesmo!"
+      },
+      "custo_brl": 0.0,
+      "brl_por_peca": 0.0,
+      "brl_por_destinatario": 0.0
+    },
+    {
+      "briefing": {
+        "oferta": "desafio no app Vitaliza",
+        "canais": [
+          "push",
+          "e-mail"
+        ],
+        "variante": "B",
+        "segmento": "Regulares do app · ar livre",
+        "pessoas": 834,
+        "medianas": {
+          "treinos_mes_media": 10.0,
+          "dias_desde_ult_treino": 1.0,
+          "pct_ar_livre": 0.8,
+          "pct_relogio": 0.0,
+          "sessoes_app_90d": 40.0
+        },
+        "risco_medio_60d": 0.1142,
+        "hipotese": "A rotina ao ar livre pode perder variedade.",
+        "foco": "experimentar uma nova rota de caminhada ao ar livre no desafio",
+        "tom": "acolhedor, sem pressão, proponha um passo simples"
+      },
+      "mensagens": {
+        "push": "Aproveite seu desafio de caminhada e explore uma nova rota ao ar livre! #DesafioVitaliza",
+        "assunto": "Novidade ao ar livre",
+        "email": "Aproveite seu desafio de caminhada e descubra novas rotações ao ar livre. #DesafioVitaliza"
+      },
+      "custo_brl": 0.0,
+      "brl_por_peca": 0.0,
+      "brl_por_destinatario": 0.0
+    },
+    {
+      "briefing": {
+        "oferta": "desafio no app Vitaliza",
+        "canais": [
+          "push",
+          "e-mail"
+        ],
+        "variante": "B",
+        "segmento": "Regulares do relógio",
+        "pessoas": 971,
+        "medianas": {
+          "treinos_mes_media": 9.67,
+          "dias_desde_ult_treino": 1.0,
+          "pct_ar_livre": 0.69,
+          "pct_relogio": 0.78,
+          "sessoes_app_90d": 12.0
+        },
+        "risco_medio_60d": 0.10303,
+        "hipotese": "O valor do app pode passar despercebido no treino com relógio.",
+        "foco": "treinar com seu relógio no desafio do app",
+        "tom": "animado, valorize a continuidade"
+      },
+      "mensagens": {
+        "push": "Treinar com seu relógio no desafio do app Vitaliza! Continua a sua jornada de bem estar e saúde. #TreinoComRelógio",
+        "assunto": "Treino com seu relógio no desafio do app Vitaliza",
+        "email": "Aproveite o desafio do app Vitaliza e continue treinando com seu relógio. #TreinoComRelógio"
+      },
+      "custo_brl": 0.0,
+      "brl_por_peca": 0.0,
+      "brl_por_destinatario": 0.0
+    },
+    {
+      "briefing": {
+        "oferta": "desafio no app Vitaliza",
+        "canais": [
+          "push",
+          "e-mail"
+        ],
+        "variante": "B",
+        "segmento": "Regulares do app · indoor",
+        "pessoas": 751,
+        "medianas": {
+          "treinos_mes_media": 9.67,
+          "dias_desde_ult_treino": 1.0,
+          "pct_ar_livre": 0.15,
+          "pct_relogio": 0.0,
+          "sessoes_app_90d": 38.0
+        },
+        "risco_medio_60d": 0.09307,
+        "hipotese": "A repetição pode reduzir o interesse nos treinos internos.",
+        "foco": "variar a rotina com um treino em casa no desafio",
+        "tom": "animado, valorize a continuidade"
+      },
+      "mensagens": {
+        "push": "Aprenda a fazer seu treino em casa com o Desafio Vitaliza! Varie a sua rotina e se fortaleça em casa. #TreinoEmCasa #Vitaliza",
+        "assunto": "Varie a Rotina com Treino em Casa",
+        "email": "Aprenda a fazer seu treino em casa com o Desafio Vitaliza! Varie a sua rotina e se fortaleça em casa. #TreinoEmCasa #Vitaliza\n\nAprenda a fazer seu treino em casa com o Desafio Vitaliza! Varie a sua rotina e se fortaleça em casa. #TreinoEmCasa #Vitaliza\n\nAprenda a fazer seu treino em casa com o Desafio Vitaliza! Varie a sua rotina e se fortaleça em casa. #TreinoEmCasa #Vitaliza"
+      },
+      "custo_brl": 0.0,
+      "brl_por_peca": 0.0,
+      "brl_por_destinatario": 0.0
+    }
+  ]
+}
