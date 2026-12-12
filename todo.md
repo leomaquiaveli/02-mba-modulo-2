@@ -34,23 +34,23 @@ com todos os números gerados por código versionado.
 - [x] Avisar os donos das Issues #4 e #5 sobre a fila e o corte assim que definidos.
 
 ### 4. As duas apostas
-- [ ] Comparar agir no cancelamento (Grupo A) e agir antes (Grupo B): impacto, alcance, risco e Strava.
-- [ ] Responder à objeção mais forte contra o caminho recomendado, com número.
+- [x] Comparar agir no cancelamento (Grupo A) e agir antes (Grupo B): impacto, alcance, risco e Strava.
+- [x] Responder à objeção mais forte contra o caminho recomendado, com número.
 
 ### 5. ROI
-- [ ] Receita preservada, custo de canais, ofertas e IA (tokens e infraestrutura), LTV em risco e payback.
-- [ ] Três cenários (pessimista, realista, otimista), mudando só o efeito da ação.
-- [ ] Sensibilidade: o que acontece se a premissa mais frágil falhar.
-- [ ] Pelo menos uma premissa justificada com dado do grupo.
-- [ ] KPIs, ponto de reavaliação e métricas de acompanhamento.
-- [ ] Planilha com as fórmulas abertas, só com agregados.
+- [x] Receita preservada, custo de canais, ofertas e IA (tokens e infraestrutura), LTV em risco e payback.
+- [x] Três cenários (pessimista, realista, otimista), mudando só o efeito da ação.
+- [x] Sensibilidade: o que acontece se a premissa mais frágil falhar.
+- [x] Pelo menos uma premissa justificada com dado do grupo.
+- [x] KPIs, ponto de reavaliação e métricas de acompanhamento.
+- [x] Planilha com as fórmulas abertas, só com agregados.
 
 ### 6. Entregas
-- [ ] `notebooks/05_campanha_e_roi.ipynb`, rodando do início ao fim.
-- [ ] `relatorios/figuras/fase5_*.png`
-- [ ] `relatorios/fase5_roi_resumo.md`
-- [ ] Decisões em `decisoes.md`, com alternativas descartadas, quem defendeu e a evidência.
-- [ ] Registro de uso de IA (ferramenta, para quê, o que foi mantido ou descartado).
+- [x] `notebooks/05_campanha_e_roi.ipynb`, rodando do início ao fim.
+- [x] `relatorios/figuras/fase5_*.png`
+- [x] `relatorios/fase5_roi_resumo.md`
+- [x] Decisões em `decisoes.md`, com alternativas descartadas, quem defendeu e a evidência.
+- [x] Registro de uso de IA (ferramenta, para quê, o que foi mantido ou descartado).
 
 ## Cuidados
 
