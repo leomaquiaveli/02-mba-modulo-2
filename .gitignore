@@ -26,5 +26,13 @@ documentos/exhibits-m2/Exhibits - Módulo 2-*.zip
 *.key
 *.pem
 
-# Tabelas intermediarias e base tratada (local, fora do Git)
-dados_tratados/
+# Dados locais do grupo (nunca versionar): brutos e processados
+dados/
+saidas/*.parquet
+saidas/*.csv
+saidas/inventario.md
+
+# Fora do repositório público (pedido do PR): correção do professor, binário do K-Means e versão anterior do churn
+documentos/enunciado_e_guias/Corre*o G04*Case Vitaliza.md
+saidas/*.joblib
+arquivo_versao_anterior/
