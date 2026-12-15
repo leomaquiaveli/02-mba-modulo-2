@@ -23,7 +23,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 ## Passos
 
 - [x] **0.** Este `todo.md`: premissas, plano e registro das interações.
-- [ ] **1.** `src/board_deck_numeros.py` gera `numeros.json` e `numeros.md` (inclui Fase 6). Reconciliar 2.532 (Fase 1) com 2.517 (professor). Nenhum número digitado à mão.
+- [x] **1.** `src/board_deck_numeros.py` gera `numeros.json` e `numeros.md` (inclui Fase 6). Reconciliar 2.532 (Fase 1) com 2.517 (professor). Nenhum número digitado à mão.
 - [ ] **2.** Slide 2, quem cancela: 6 segmentos descritos como pessoas, antes e depois da correção, faixa "sem treino na janela" e 3 clientes reais (linha, score, segmento, decisão).
 - [ ] **3.** Slides 1 e 3: diagnóstico e Caminho A × B, com o alcance real de cada um.
 - [ ] **4.** Slides 4 e 5: recomendação, threshold, marcos das 10 semanas, intervenção por segmento, ROI em 3 cenários, custo de IA e KPIs, mensagem gerada (Fase 6).
@@ -42,7 +42,9 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 | 15/12 | Bernardo define as premissas: ignorar o arquivo do Artefato 1 e tudo anterior a 12/12, usar só a `develop` e PRs posteriores, com a Correção G04 como critério | Plano refeito com essas fontes |
 | 15/12 | Bernardo aprova o PR do Marcelo (#9) e responde: Fases 1 a 4 válidas, frase de 24/11 e threshold anterior fora, formato HTML e PPTX, relatório e anexos nesta rodada | Branch atualizada com a `develop` (`8422053`); plano ajustado |
 | 15/12 | Bernardo aprova o plano e a instalação de `python-pptx` | Início da execução pelo passo 0 |
+| 15/12 | Bernardo manda seguir para o passo 1 | Script e tabela de números com origem |
 
 ## Registro de execução
 
 - **Passo 0 (15/12):** `todo.md` criado a partir do plano aprovado.
+- **Passo 1 (15/12):** `src/board_deck_numeros.py` grava `numeros.json` e `numeros.md` (101 números, só agregados). Conferências contra o enunciado: 14.753 ativos, churn de abril (1.154/14.237) e setembro (714/14.319), 3.389 saídas de junho a setembro (2.271 loja, 1.118 site). Reconciliação: 2.517 (professor) corrige só o fuso; 2.532 (grupo) também remove duplicatas. A planilha `fase5_roi.xlsx` não guarda valores calculados, por isso o ROI é lido das saídas versionadas do notebook 05.

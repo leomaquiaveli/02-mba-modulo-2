@@ -1,0 +1,1507 @@
+{
+ "data_de_corte": "2026-09-30",
+ "numeros": {
+  "case.cac": {
+   "secao": "case",
+   "rotulo": "CAC médio em 2026",
+   "valor": 118,
+   "unidade": "R$",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"**CAC médio em 2026:** R$ 118\""
+  },
+  "case.custo_servir": {
+   "secao": "case",
+   "rotulo": "Custo de servir por assinante por mês",
+   "valor": 4.2,
+   "unidade": "R$",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"R$ 4,20 por assinante por mês\""
+  },
+  "case.orcamento": {
+   "secao": "case",
+   "rotulo": "Orçamento de CRM por mês (inclui IA e descontos)",
+   "valor": 40000,
+   "unidade": "R$",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"R$ 40.000 por mês\""
+  },
+  "case.preco_mensal": {
+   "secao": "case",
+   "rotulo": "Plano mensal",
+   "valor": 39.9,
+   "unidade": "R$",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"R$ 39,90\""
+  },
+  "case.preco_anual": {
+   "secao": "case",
+   "rotulo": "Plano anual",
+   "valor": 299.9,
+   "unidade": "R$",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"R$ 299,90\""
+  },
+  "case.liquido_loja": {
+   "secao": "case",
+   "rotulo": "Mensalidade líquida na loja",
+   "valor": 33.92,
+   "unidade": "R$",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"R$ 33,92\""
+  },
+  "case.teto_whatsapp": {
+   "secao": "case",
+   "rotulo": "Teto de WhatsApp por mês",
+   "valor": 1500,
+   "unidade": "mensagens",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"1.500 mensagens/mês\""
+  },
+  "case.teto_cs": {
+   "secao": "case",
+   "rotulo": "Teto de atendimentos do CS por mês",
+   "valor": 300,
+   "unidade": "atendimentos",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"300 atendimentos/mês\""
+  },
+  "base.ativos": {
+   "secao": "base",
+   "rotulo": "Assinantes pagantes ativos em 30/09/2026",
+   "valor": 14753,
+   "unidade": "pessoas",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.churn_2025": {
+   "secao": "base",
+   "rotulo": "Churn mensal médio 2025",
+   "valor": 5.6,
+   "unidade": "%",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.perdas_mes_2025": {
+   "secao": "base",
+   "rotulo": "Assinaturas perdidas por mês, média 2025",
+   "valor": 630,
+   "unidade": "pessoas",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.churn_2026": {
+   "secao": "base",
+   "rotulo": "Churn mensal médio 2026 (jan a set)",
+   "valor": 6.6,
+   "unidade": "%",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.perdas_mes_2026": {
+   "secao": "base",
+   "rotulo": "Assinaturas perdidas por mês, média 2026",
+   "valor": 924,
+   "unidade": "pessoas",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.pior_mes": {
+   "secao": "base",
+   "rotulo": "Pior mês de churn (2026-04)",
+   "valor": 8.1,
+   "unidade": "%",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.churn_set": {
+   "secao": "base",
+   "rotulo": "Churn de setembro de 2026",
+   "valor": 5.0,
+   "unidade": "%",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.saidas_jun_set": {
+   "secao": "base",
+   "rotulo": "Assinaturas terminadas de junho a setembro",
+   "valor": 3389,
+   "unidade": "pessoas",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.saidas_loja": {
+   "secao": "base",
+   "rotulo": "  das quais pela loja",
+   "valor": 2271,
+   "unidade": "pessoas",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.saidas_site": {
+   "secao": "base",
+   "rotulo": "  das quais pelo site",
+   "valor": 1118,
+   "unidade": "pessoas",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.pct_loja": {
+   "secao": "base",
+   "rotulo": "Pagantes ativos cobrados pela loja",
+   "valor": 70.2,
+   "unidade": "%",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "base.pct_anual": {
+   "secao": "base",
+   "rotulo": "Pagantes ativos no plano anual",
+   "valor": 57.5,
+   "unidade": "%",
+   "origem": "dados/brutos/assinaturas.csv (sem contas @vitaliza.com.br), src/board_deck_numeros.py"
+  },
+  "modelo.saidas_esperadas": {
+   "secao": "modelo",
+   "rotulo": "Saídas esperadas em 60 dias (01/10 a 29/11)",
+   "valor": 1618,
+   "unidade": "pessoas",
+   "origem": "saidas/scores_20260930.parquet (notebook 04)"
+  },
+  "modelo.fila_prevenir_renovação_ligada_vence_até_29_11_": {
+   "secao": "modelo",
+   "rotulo": "Fila: prevenir (renovação ligada, vence até 29/11)",
+   "valor": 6928,
+   "unidade": "pessoas",
+   "origem": "saidas/scores_20260930.parquet, coluna fila (notebook 04)"
+  },
+  "modelo.fila_sem_ação_no_horizonte_anual_renovação_ligada_vence_depois_": {
+   "secao": "modelo",
+   "rotulo": "Fila: sem ação no horizonte (anual, renovação ligada, vence depois)",
+   "valor": 5575,
+   "unidade": "pessoas",
+   "origem": "saidas/scores_20260930.parquet, coluna fila (notebook 04)"
+  },
+  "modelo.fila_recuperar_antes_do_aniversário_anual_desligou_vence_depois_": {
+   "secao": "modelo",
+   "rotulo": "Fila: recuperar antes do aniversário (anual, desligou, vence depois)",
+   "valor": 1548,
+   "unidade": "pessoas",
+   "origem": "saidas/scores_20260930.parquet, coluna fila (notebook 04)"
+  },
+  "modelo.fila_recuperar_já_desligou_vence_até_29_11_": {
+   "secao": "modelo",
+   "rotulo": "Fila: recuperar já (desligou, vence até 29/11)",
+   "valor": 702,
+   "unidade": "pessoas",
+   "origem": "saidas/scores_20260930.parquet, coluna fila (notebook 04)"
+  },
+  "fila.grupo_b": {
+   "secao": "fila",
+   "rotulo": "Grupo B (renovação ligada, vence em 60 dias)",
+   "valor": 6928,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "fila.elegiveis": {
+   "secao": "fila",
+   "rotulo": "Elegíveis do grupo B",
+   "valor": 6517,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "fila.trilha_desafio": {
+   "secao": "fila",
+   "rotulo": "Trilha: desafio",
+   "valor": 5865,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "fila.trilha_sem_mensagem_controle_": {
+   "secao": "fila",
+   "rotulo": "Trilha: sem mensagem (controle)",
+   "valor": 652,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "fila.trilha_sem_contato": {
+   "secao": "fila",
+   "rotulo": "Trilha: sem contato",
+   "valor": 388,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "fila.trilha_pagamento": {
+   "secao": "fila",
+   "rotulo": "Trilha: pagamento",
+   "valor": 23,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "fila.teste_fora": {
+   "secao": "fila",
+   "rotulo": "Teste de alto toque: fora",
+   "valor": 6276,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "fila.teste_controle": {
+   "secao": "fila",
+   "rotulo": "Teste de alto toque: controle",
+   "valor": 326,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "fila.teste_cs": {
+   "secao": "fila",
+   "rotulo": "Teste de alto toque: cs",
+   "valor": 326,
+   "unidade": "pessoas",
+   "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
+  },
+  "roi.saidas_evitadas_pessimista": {
+   "secao": "roi",
+   "rotulo": "saídas evitadas · pessimista",
+   "valor": 112.6,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.saidas_evitadas_realista": {
+   "secao": "roi",
+   "rotulo": "saídas evitadas · realista",
+   "valor": 321.1,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.saidas_evitadas_otimista": {
+   "secao": "roi",
+   "rotulo": "saídas evitadas · otimista",
+   "valor": 530.3,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_pessimista": {
+   "secao": "roi",
+   "rotulo": "receita preservada R$ · pessimista",
+   "valor": 18380.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_realista": {
+   "secao": "roi",
+   "rotulo": "receita preservada R$ · realista",
+   "valor": 53866.3,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_otimista": {
+   "secao": "roi",
+   "rotulo": "receita preservada R$ · otimista",
+   "valor": 89462.1,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_desafio_pessimista": {
+   "secao": "roi",
+   "rotulo": "do desafio · pessimista",
+   "valor": 18380.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_desafio_realista": {
+   "secao": "roi",
+   "rotulo": "do desafio · realista",
+   "valor": 39751.6,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_desafio_otimista": {
+   "secao": "roi",
+   "rotulo": "do desafio · otimista",
+   "valor": 61232.8,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_cs_pessimista": {
+   "secao": "roi",
+   "rotulo": "do CS · pessimista",
+   "valor": 0.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_cs_realista": {
+   "secao": "roi",
+   "rotulo": "do CS · realista",
+   "valor": 2682.9,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_cs_otimista": {
+   "secao": "roi",
+   "rotulo": "do CS · otimista",
+   "valor": 5365.8,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_pausa_pessimista": {
+   "secao": "roi",
+   "rotulo": "da pausa · pessimista",
+   "valor": 0.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_pausa_realista": {
+   "secao": "roi",
+   "rotulo": "da pausa · realista",
+   "valor": 11431.7,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.receita_pausa_otimista": {
+   "secao": "roi",
+   "rotulo": "da pausa · otimista",
+   "valor": 22863.5,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_envios_pessimista": {
+   "secao": "roi",
+   "rotulo": "canais R$ · pessimista",
+   "valor": 70.9,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_envios_realista": {
+   "secao": "roi",
+   "rotulo": "canais R$ · realista",
+   "valor": 70.9,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_envios_otimista": {
+   "secao": "roi",
+   "rotulo": "canais R$ · otimista",
+   "valor": 70.9,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_cs_pessimista": {
+   "secao": "roi",
+   "rotulo": "CS R$ · pessimista",
+   "valor": 5868.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_cs_realista": {
+   "secao": "roi",
+   "rotulo": "CS R$ · realista",
+   "valor": 5868.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_cs_otimista": {
+   "secao": "roi",
+   "rotulo": "CS R$ · otimista",
+   "valor": 5868.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_ia_pessimista": {
+   "secao": "roi",
+   "rotulo": "IA R$ · pessimista",
+   "valor": 116.1,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_ia_realista": {
+   "secao": "roi",
+   "rotulo": "IA R$ · realista",
+   "valor": 116.1,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_ia_otimista": {
+   "secao": "roi",
+   "rotulo": "IA R$ · otimista",
+   "valor": 116.1,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_infra_pessimista": {
+   "secao": "roi",
+   "rotulo": "infraestrutura R$ · pessimista",
+   "valor": 1000.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_infra_realista": {
+   "secao": "roi",
+   "rotulo": "infraestrutura R$ · realista",
+   "valor": 1000.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_infra_otimista": {
+   "secao": "roi",
+   "rotulo": "infraestrutura R$ · otimista",
+   "valor": 1000.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_total_pessimista": {
+   "secao": "roi",
+   "rotulo": "custo total R$ · pessimista",
+   "valor": 7055.1,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_total_realista": {
+   "secao": "roi",
+   "rotulo": "custo total R$ · realista",
+   "valor": 7055.1,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_total_otimista": {
+   "secao": "roi",
+   "rotulo": "custo total R$ · otimista",
+   "valor": 7055.1,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.ganho_pessimista": {
+   "secao": "roi",
+   "rotulo": "ganho líquido R$ · pessimista",
+   "valor": 11325.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.ganho_realista": {
+   "secao": "roi",
+   "rotulo": "ganho líquido R$ · realista",
+   "valor": 46811.2,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.ganho_otimista": {
+   "secao": "roi",
+   "rotulo": "ganho líquido R$ · otimista",
+   "valor": 82407.1,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.roi_pessimista": {
+   "secao": "roi",
+   "rotulo": "ROI (vezes) · pessimista",
+   "valor": 1.6,
+   "unidade": "vezes",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.roi_realista": {
+   "secao": "roi",
+   "rotulo": "ROI (vezes) · realista",
+   "valor": 6.6,
+   "unidade": "vezes",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.roi_otimista": {
+   "secao": "roi",
+   "rotulo": "ROI (vezes) · otimista",
+   "valor": 11.7,
+   "unidade": "vezes",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.payback_pessimista": {
+   "secao": "roi",
+   "rotulo": "payback (meses) · pessimista",
+   "valor": 2.0,
+   "unidade": "meses",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.payback_realista": {
+   "secao": "roi",
+   "rotulo": "payback (meses) · realista",
+   "valor": 1.0,
+   "unidade": "meses",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.payback_otimista": {
+   "secao": "roi",
+   "rotulo": "payback (meses) · otimista",
+   "valor": 1.0,
+   "unidade": "meses",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_mes_pessimista": {
+   "secao": "roi",
+   "rotulo": "custo por mês R$ · pessimista",
+   "valor": 3527.5,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_mes_realista": {
+   "secao": "roi",
+   "rotulo": "custo por mês R$ · realista",
+   "valor": 3527.5,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "roi.custo_mes_otimista": {
+   "secao": "roi",
+   "rotulo": "custo por mês R$ · otimista",
+   "valor": 3527.5,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
+  "threshold.top10_corte": {
+   "secao": "threshold",
+   "rotulo": "Probabilidade de corte no top 10%",
+   "valor": 21.8,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top10_precisao": {
+   "secao": "threshold",
+   "rotulo": "Precisão no top 10% (controle de 31/07)",
+   "valor": 27.5,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top10_recall": {
+   "secao": "threshold",
+   "rotulo": "Recall no top 10% (controle de 31/07)",
+   "valor": 21.6,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top10_pessoas": {
+   "secao": "threshold",
+   "rotulo": "Contatados no top 10% em 30/09",
+   "valor": 652,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top20_corte": {
+   "secao": "threshold",
+   "rotulo": "Probabilidade de corte no top 20%",
+   "valor": 17.6,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top20_precisao": {
+   "secao": "threshold",
+   "rotulo": "Precisão no top 20% (controle de 31/07)",
+   "valor": 23.2,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top20_recall": {
+   "secao": "threshold",
+   "rotulo": "Recall no top 20% (controle de 31/07)",
+   "valor": 36.3,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top20_pessoas": {
+   "secao": "threshold",
+   "rotulo": "Contatados no top 20% em 30/09",
+   "valor": 1303,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top30_corte": {
+   "secao": "threshold",
+   "rotulo": "Probabilidade de corte no top 30%",
+   "valor": 14.8,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top30_precisao": {
+   "secao": "threshold",
+   "rotulo": "Precisão no top 30% (controle de 31/07)",
+   "valor": 21.3,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top30_recall": {
+   "secao": "threshold",
+   "rotulo": "Recall no top 30% (controle de 31/07)",
+   "valor": 50.0,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "threshold.top30_pessoas": {
+   "secao": "threshold",
+   "rotulo": "Contatados no top 30% em 30/09",
+   "valor": 1955,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 29"
+  },
+  "apostas.a_alcance": {
+   "secao": "apostas",
+   "rotulo": "Caminho A: alcance em 60 dias",
+   "valor": 2455,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 43"
+  },
+  "apostas.a_receita_5": {
+   "secao": "apostas",
+   "rotulo": "Caminho A: receita preservada com reversão a mais de 5%",
+   "valor": 22863.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 43"
+  },
+  "apostas.a_receita_10": {
+   "secao": "apostas",
+   "rotulo": "Caminho A: receita preservada com reversão a mais de 10%",
+   "valor": 45727.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 43"
+  },
+  "apostas.a_receita_15": {
+   "secao": "apostas",
+   "rotulo": "Caminho A: receita preservada com reversão a mais de 15%",
+   "valor": 68590.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 43"
+  },
+  "apostas.b_alcance": {
+   "secao": "apostas",
+   "rotulo": "Caminho B: alcance",
+   "valor": 6517,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 43"
+  },
+  "apostas.b_receita": {
+   "secao": "apostas",
+   "rotulo": "Caminho B: receita preservada com o efeito medido",
+   "valor": 44168.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 43"
+  },
+  "apostas.a_alcance_site": {
+   "secao": "apostas",
+   "rotulo": "Caminho A: alcance com tela própria (site)",
+   "valor": 584,
+   "unidade": "pessoas",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 43"
+  },
+  "roi.so_desafio": {
+   "secao": "roi",
+   "rotulo": "Ganho realista só com o efeito medido",
+   "valor": 32697.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
+  },
+  "roi.break_even": {
+   "secao": "roi",
+   "rotulo": "Redução mínima do desafio para o plano se pagar",
+   "valor": 5.9,
+   "unidade": "%",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
+  },
+  "genai.ab_padrao": {
+   "secao": "genai",
+   "rotulo": "Teste A/B de texto: braço padrão",
+   "valor": 2606,
+   "unidade": "pessoas",
+   "origem": "relatorios/fase6_genai_comunicacao.md (notebook 06)"
+  },
+  "genai.ab_adaptado": {
+   "secao": "genai",
+   "rotulo": "Teste A/B de texto: braço adaptado",
+   "valor": 2607,
+   "unidade": "pessoas",
+   "origem": "relatorios/fase6_genai_comunicacao.md (notebook 06)"
+  },
+  "genai.pausa_elegiveis": {
+   "secao": "genai",
+   "rotulo": "Pausa: elegíveis na simulação de 30/09",
+   "valor": 195,
+   "unidade": "pessoas",
+   "origem": "relatorios/fase6_genai_comunicacao.md (notebook 06)"
+  },
+  "genai.tokens_finais": {
+   "secao": "genai",
+   "rotulo": "Tokens das rodadas finais (desafio e pausa)",
+   "valor": 4029,
+   "unidade": "tokens",
+   "origem": "relatorios/fase6_genai_comunicacao.md (notebook 06)"
+  }
+ },
+ "segmentos": [
+  {
+   "segmento": "Regulares do relógio",
+   "pagantes": 3756,
+   "pct_base": 25.5,
+   "pct_anual": 49,
+   "pct_loja": 71,
+   "tempo_casa_mediano_meses": 10.1,
+   "idade_mediana": 47,
+   "canal_aquisicao_principal": "organico",
+   "canal_aquisicao_pct": 32,
+   "motivacao_principal": "saude_clinica",
+   "treinos_mes_mediana": 10.3,
+   "dias_desde_ult_treino_mediana": 2,
+   "pct_ar_livre": 52,
+   "pct_relogio": 78,
+   "churn_real_60d_pct": 7.6,
+   "prob_media_60d_pct": 8.4,
+   "saidas_esperadas_60d": 317
+  },
+  {
+   "segmento": "Regulares do app · ar livre",
+   "pagantes": 3540,
+   "pct_base": 24.0,
+   "pct_anual": 52,
+   "pct_loja": 71,
+   "tempo_casa_mediano_meses": 10.0,
+   "idade_mediana": 47,
+   "canal_aquisicao_principal": "organico",
+   "canal_aquisicao_pct": 32,
+   "motivacao_principal": "desempenho",
+   "treinos_mes_mediana": 10.7,
+   "dias_desde_ult_treino_mediana": 1,
+   "pct_ar_livre": 80,
+   "pct_relogio": 0,
+   "churn_real_60d_pct": 8.0,
+   "prob_media_60d_pct": 8.8,
+   "saidas_esperadas_60d": 310
+  },
+  {
+   "segmento": "Regulares do app · indoor",
+   "pagantes": 2756,
+   "pct_base": 18.7,
+   "pct_anual": 49,
+   "pct_loja": 70,
+   "tempo_casa_mediano_meses": 9.8,
+   "idade_mediana": 47,
+   "canal_aquisicao_principal": "organico",
+   "canal_aquisicao_pct": 31,
+   "motivacao_principal": "bem_estar",
+   "treinos_mes_mediana": 9.7,
+   "dias_desde_ult_treino_mediana": 2,
+   "pct_ar_livre": 15,
+   "pct_relogio": 0,
+   "churn_real_60d_pct": 6.5,
+   "prob_media_60d_pct": 7.7,
+   "saidas_esperadas_60d": 213
+  },
+  {
+   "segmento": "Afastando-se",
+   "pagantes": 2246,
+   "pct_base": 15.2,
+   "pct_anual": 87,
+   "pct_loja": 69,
+   "tempo_casa_mediano_meses": 9.0,
+   "idade_mediana": 47,
+   "canal_aquisicao_principal": "organico",
+   "canal_aquisicao_pct": 32,
+   "motivacao_principal": "desempenho",
+   "treinos_mes_mediana": 1.0,
+   "dias_desde_ult_treino_mediana": 23,
+   "pct_ar_livre": 66,
+   "pct_relogio": 33,
+   "churn_real_60d_pct": 20.6,
+   "prob_media_60d_pct": 20.9,
+   "saidas_esperadas_60d": 470
+  },
+  {
+   "segmento": "Recém-chegados em ritmo de subida",
+   "pagantes": 1718,
+   "pct_base": 11.6,
+   "pct_anual": 44,
+   "pct_loja": 70,
+   "tempo_casa_mediano_meses": 0.9,
+   "idade_mediana": 46,
+   "canal_aquisicao_principal": "organico",
+   "canal_aquisicao_pct": 29,
+   "motivacao_principal": "peso_estetica",
+   "treinos_mes_mediana": 4.0,
+   "dias_desde_ult_treino_mediana": 1,
+   "pct_ar_livre": 53,
+   "pct_relogio": 28,
+   "churn_real_60d_pct": 9.7,
+   "prob_media_60d_pct": 11.1,
+   "saidas_esperadas_60d": 190
+  },
+  {
+   "segmento": "Sem treino na janela",
+   "pagantes": 737,
+   "pct_base": 5.0,
+   "pct_anual": 100,
+   "pct_loja": 70,
+   "tempo_casa_mediano_meses": 15.7,
+   "idade_mediana": 47,
+   "canal_aquisicao_principal": "organico",
+   "canal_aquisicao_pct": 30,
+   "motivacao_principal": "desempenho",
+   "treinos_mes_mediana": 0.0,
+   "dias_desde_ult_treino_mediana": 92,
+   "pct_ar_livre": null,
+   "pct_relogio": null,
+   "churn_real_60d_pct": 19.0,
+   "prob_media_60d_pct": 16.0,
+   "saidas_esperadas_60d": 118
+  }
+ ],
+ "mensal": [
+  {
+   "mes": "2025-01",
+   "ativos_inicio": 8540,
+   "perdas": 534,
+   "churn_pct": 6.25
+  },
+  {
+   "mes": "2025-02",
+   "ativos_inicio": 9418,
+   "perdas": 529,
+   "churn_pct": 5.62
+  },
+  {
+   "mes": "2025-03",
+   "ativos_inicio": 10014,
+   "perdas": 552,
+   "churn_pct": 5.51
+  },
+  {
+   "mes": "2025-04",
+   "ativos_inicio": 10577,
+   "perdas": 522,
+   "churn_pct": 4.94
+  },
+  {
+   "mes": "2025-05",
+   "ativos_inicio": 10937,
+   "perdas": 543,
+   "churn_pct": 4.96
+  },
+  {
+   "mes": "2025-06",
+   "ativos_inicio": 11317,
+   "perdas": 562,
+   "churn_pct": 4.97
+  },
+  {
+   "mes": "2025-07",
+   "ativos_inicio": 11640,
+   "perdas": 679,
+   "churn_pct": 5.83
+  },
+  {
+   "mes": "2025-08",
+   "ativos_inicio": 11811,
+   "perdas": 774,
+   "churn_pct": 6.55
+  },
+  {
+   "mes": "2025-09",
+   "ativos_inicio": 12020,
+   "perdas": 704,
+   "churn_pct": 5.86
+  },
+  {
+   "mes": "2025-10",
+   "ativos_inicio": 12413,
+   "perdas": 742,
+   "churn_pct": 5.98
+  },
+  {
+   "mes": "2025-11",
+   "ativos_inicio": 12771,
+   "perdas": 723,
+   "churn_pct": 5.66
+  },
+  {
+   "mes": "2025-12",
+   "ativos_inicio": 13023,
+   "perdas": 695,
+   "churn_pct": 5.34
+  },
+  {
+   "mes": "2026-01",
+   "ativos_inicio": 13140,
+   "perdas": 959,
+   "churn_pct": 7.3
+  },
+  {
+   "mes": "2026-02",
+   "ativos_inicio": 13728,
+   "perdas": 830,
+   "churn_pct": 6.05
+  },
+  {
+   "mes": "2026-03",
+   "ativos_inicio": 14111,
+   "perdas": 989,
+   "churn_pct": 7.01
+  },
+  {
+   "mes": "2026-04",
+   "ativos_inicio": 14237,
+   "perdas": 1154,
+   "churn_pct": 8.11
+  },
+  {
+   "mes": "2026-05",
+   "ativos_inicio": 14119,
+   "perdas": 1026,
+   "churn_pct": 7.27
+  },
+  {
+   "mes": "2026-06",
+   "ativos_inicio": 14102,
+   "perdas": 866,
+   "churn_pct": 6.14
+  },
+  {
+   "mes": "2026-07",
+   "ativos_inicio": 14059,
+   "perdas": 948,
+   "churn_pct": 6.74
+  },
+  {
+   "mes": "2026-08",
+   "ativos_inicio": 14032,
+   "perdas": 834,
+   "churn_pct": 5.94
+  },
+  {
+   "mes": "2026-09",
+   "ativos_inicio": 14319,
+   "perdas": 714,
+   "churn_pct": 4.99
+  }
+ ],
+ "campanha": {
+  "geral": [
+   {
+    "desfecho": "saiu",
+    "braço": "desafio",
+    "n controle": 3569,
+    "n tratado": 3505,
+    "controle %": 9.862706640515551,
+    "tratado %": 8.7018544935806,
+    "redução p.p.": 1.1608521469349515,
+    "IC inf": -0.19319982844682554,
+    "IC sup": 2.514928375230172,
+    "p": 0.0926048725439064,
+    "p (Holm)": 0.1852097450878128
+   },
+   {
+    "desfecho": "saiu",
+    "braço": "cupom",
+    "n controle": 3569,
+    "n tratado": 3458,
+    "controle %": 9.862706640515551,
+    "tratado %": 7.952573742047426,
+    "redução p.p.": 1.910132898468124,
+    "IC inf": 0.5774605526775415,
+    "IC sup": 3.242991901064465,
+    "p": 0.004983674766028629,
+    "p (Holm)": 0.014951024298085886
+   },
+   {
+    "desfecho": "saiu",
+    "braço": "conteudo",
+    "n controle": 3569,
+    "n tratado": 3540,
+    "controle %": 9.862706640515551,
+    "tratado %": 9.180790960451978,
+    "redução p.p.": 0.6819156800635731,
+    "IC inf": -0.6845093391533533,
+    "IC sup": 2.048518147568706,
+    "p": 0.3274019951742876,
+    "p (Holm)": 0.3274019951742876
+   },
+   {
+    "desfecho": "saiu",
+    "braço": "qualquer mensagem",
+    "n controle": 3569,
+    "n tratado": 10503,
+    "controle %": 9.862706640515551,
+    "tratado %": 8.616585737408359,
+    "redução p.p.": 1.246120903107191,
+    "IC inf": 0.15996783763087813,
+    "IC sup": 2.393369437550456,
+    "p": 0.02413510153978451,
+    "p (Holm)": NaN
+   },
+   {
+    "desfecho": "em saída",
+    "braço": "desafio",
+    "n controle": 2974,
+    "n tratado": 2916,
+    "controle %": 11.60053799596503,
+    "tratado %": 8.882030178326476,
+    "redução p.p.": 2.718507817638556,
+    "IC inf": 1.1705290999634126,
+    "IC sup": 4.2679459297854905,
+    "p": 0.000584922621977856,
+    "p (Holm)": 0.001754767865933568
+   },
+   {
+    "desfecho": "em saída",
+    "braço": "cupom",
+    "n controle": 2974,
+    "n tratado": 2884,
+    "controle %": 11.60053799596503,
+    "tratado %": 10.228848821081831,
+    "redução p.p.": 1.3716891748832005,
+    "IC inf": -0.22768102042941307,
+    "IC sup": 2.9691702467769048,
+    "p": 0.09247086822981489,
+    "p (Holm)": 0.18494173645962977
+   },
+   {
+    "desfecho": "em saída",
+    "braço": "conteudo",
+    "n controle": 2974,
+    "n tratado": 2945,
+    "controle %": 11.60053799596503,
+    "tratado %": 11.205432937181664,
+    "redução p.p.": 0.3951050587833668,
+    "IC inf": -1.2267130990841084,
+    "IC sup": 2.0162249577922053,
+    "p": 0.6325414849326694,
+    "p (Holm)": 0.6325414849326694
+   },
+   {
+    "desfecho": "em saída",
+    "braço": "qualquer mensagem",
+    "n controle": 2974,
+    "n tratado": 8745,
+    "controle %": 11.60053799596503,
+    "tratado %": 10.108633504859919,
+    "redução p.p.": 1.4919044911051116,
+    "IC inf": 0.21302553166099303,
+    "IC sup": 2.840748056366846,
+    "p": 0.021796692402618417,
+    "p (Holm)": NaN
+   }
+  ],
+  "recortes_segmento": [
+   {
+    "recorte": "segmento",
+    "valor": "Afastando-se",
+    "desfecho": "saiu",
+    "braço": "desafio",
+    "n controle": 712,
+    "n tratado": 698,
+    "controle %": 15.870786516853933,
+    "tratado %": 19.197707736389685,
+    "redução p.p.": -3.3269212195357527,
+    "IC inf": -7.299508759781578,
+    "IC sup": 0.6453248883333922,
+    "p": 0.10034858656829615
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Afastando-se",
+    "desfecho": "saiu",
+    "braço": "cupom",
+    "n controle": 712,
+    "n tratado": 637,
+    "controle %": 15.870786516853933,
+    "tratado %": 18.681318681318682,
+    "redução p.p.": -2.810532164464749,
+    "IC inf": -6.880189682816037,
+    "IC sup": 1.2214886756936314,
+    "p": 0.17205451331560384
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Afastando-se",
+    "desfecho": "saiu",
+    "braço": "conteudo",
+    "n controle": 712,
+    "n tratado": 654,
+    "controle %": 15.870786516853933,
+    "tratado %": 18.501529051987767,
+    "redução p.p.": -2.6307425351338343,
+    "IC inf": -6.6577064298813,
+    "IC sup": 1.3685871317514753,
+    "p": 0.19734803584311433
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Afastando-se",
+    "desfecho": "em saída",
+    "braço": "desafio",
+    "n controle": 301,
+    "n tratado": 321,
+    "controle %": 15.282392026578073,
+    "tratado %": 20.24922118380062,
+    "redução p.p.": -4.966829157222549,
+    "IC inf": -10.93120495281727,
+    "IC sup": 1.0758407231196163,
+    "p": 0.10593597897490062
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Afastando-se",
+    "desfecho": "em saída",
+    "braço": "cupom",
+    "n controle": 301,
+    "n tratado": 255,
+    "controle %": 15.282392026578073,
+    "tratado %": 18.03921568627451,
+    "redução p.p.": -2.7568236596964364,
+    "IC inf": -9.081645986481558,
+    "IC sup": 3.4221793694687466,
+    "p": 0.3833942161336642
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Afastando-se",
+    "desfecho": "em saída",
+    "braço": "conteudo",
+    "n controle": 301,
+    "n tratado": 277,
+    "controle %": 15.282392026578073,
+    "tratado %": 20.577617328519857,
+    "redução p.p.": -5.295225301941783,
+    "IC inf": -11.591464396502442,
+    "IC sup": 0.9588598579491792,
+    "p": 0.09653191365643901
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · ar livre",
+    "desfecho": "saiu",
+    "braço": "desafio",
+    "n controle": 916,
+    "n tratado": 856,
+    "controle %": 7.20524017467249,
+    "tratado %": 6.074766355140187,
+    "redução p.p.": 1.1304738195323023,
+    "IC inf": -1.2175349911569142,
+    "IC sup": 3.4653864043866003,
+    "p": 0.3401727556208285
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · ar livre",
+    "desfecho": "saiu",
+    "braço": "cupom",
+    "n controle": 916,
+    "n tratado": 908,
+    "controle %": 7.20524017467249,
+    "tratado %": 4.955947136563877,
+    "redução p.p.": 2.249293038108613,
+    "IC inf": 0.04667858072721007,
+    "IC sup": 4.47953253012878,
+    "p": 0.04452290362598274
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · ar livre",
+    "desfecho": "saiu",
+    "braço": "conteudo",
+    "n controle": 916,
+    "n tratado": 874,
+    "controle %": 7.20524017467249,
+    "tratado %": 7.208237986270023,
+    "redução p.p.": -0.002997811597534039,
+    "IC inf": -2.431440585205831,
+    "IC sup": 2.4073102910194053,
+    "p": 0.9980438855597156
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · ar livre",
+    "desfecho": "em saída",
+    "braço": "desafio",
+    "n controle": 884,
+    "n tratado": 823,
+    "controle %": 11.538461538461538,
+    "tratado %": 7.411907654921021,
+    "redução p.p.": 4.126553883540518,
+    "IC inf": 1.3430463291793804,
+    "IC sup": 6.906720068039926,
+    "p": 0.0037463659279065556
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · ar livre",
+    "desfecho": "em saída",
+    "braço": "cupom",
+    "n controle": 884,
+    "n tratado": 871,
+    "controle %": 11.538461538461538,
+    "tratado %": 9.299655568312284,
+    "redução p.p.": 2.2388059701492544,
+    "IC inf": -0.6297989368563597,
+    "IC sup": 5.11116720207472,
+    "p": 0.1249314329125156
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · ar livre",
+    "desfecho": "em saída",
+    "braço": "conteudo",
+    "n controle": 884,
+    "n tratado": 829,
+    "controle %": 11.538461538461538,
+    "tratado %": 9.7708082026538,
+    "redução p.p.": 1.7676533358077395,
+    "IC inf": -1.174662881910855,
+    "IC sup": 4.692961760065583,
+    "p": 0.23656824594270254
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · indoor",
+    "desfecho": "saiu",
+    "braço": "desafio",
+    "n controle": 706,
+    "n tratado": 701,
+    "controle %": 7.223796033994335,
+    "tratado %": 3.9942938659058487,
+    "redução p.p.": 3.2295021680884854,
+    "IC inf": 0.8216835621122729,
+    "IC sup": 5.699819845801184,
+    "p": 0.008511801553816575
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · indoor",
+    "desfecho": "saiu",
+    "braço": "cupom",
+    "n controle": 706,
+    "n tratado": 670,
+    "controle %": 7.223796033994335,
+    "tratado %": 3.4328358208955225,
+    "redução p.p.": 3.7909602130988116,
+    "IC inf": 1.420257620632139,
+    "IC sup": 6.221995263560013,
+    "p": 0.0018341420071151793
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · indoor",
+    "desfecho": "saiu",
+    "braço": "conteudo",
+    "n controle": 706,
+    "n tratado": 701,
+    "controle %": 7.223796033994335,
+    "tratado %": 5.848787446504993,
+    "redução p.p.": 1.375008587489341,
+    "IC inf": -1.2336068392388864,
+    "IC sup": 4.00138443017424,
+    "p": 0.2968674076225363
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · indoor",
+    "desfecho": "em saída",
+    "braço": "desafio",
+    "n controle": 685,
+    "n tratado": 669,
+    "controle %": 9.635036496350365,
+    "tratado %": 4.932735426008969,
+    "redução p.p.": 4.702301070341396,
+    "IC inf": 1.941503127514914,
+    "IC sup": 7.515069765293638,
+    "p": 0.0008903462416213207
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · indoor",
+    "desfecho": "em saída",
+    "braço": "cupom",
+    "n controle": 685,
+    "n tratado": 651,
+    "controle %": 9.635036496350365,
+    "tratado %": 6.451612903225806,
+    "redução p.p.": 3.1834235931245582,
+    "IC inf": 0.2506515944541026,
+    "IC sup": 6.125387457948909,
+    "p": 0.03287176438994025
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do app · indoor",
+    "desfecho": "em saída",
+    "braço": "conteudo",
+    "n controle": 685,
+    "n tratado": 678,
+    "controle %": 9.635036496350365,
+    "tratado %": 8.4070796460177,
+    "redução p.p.": 1.227956850332665,
+    "IC inf": -1.836419547113722,
+    "IC sup": 4.297184247237411,
+    "p": 0.42888948257834103
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do relógio",
+    "desfecho": "saiu",
+    "braço": "desafio",
+    "n controle": 904,
+    "n tratado": 921,
+    "controle %": 6.637168141592921,
+    "tratado %": 4.017372421281216,
+    "redução p.p.": 2.6197957203117053,
+    "IC inf": 0.5570255104964585,
+    "IC sup": 4.734811008449895,
+    "p": 0.012619261369772
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do relógio",
+    "desfecho": "saiu",
+    "braço": "cupom",
+    "n controle": 904,
+    "n tratado": 881,
+    "controle %": 6.637168141592921,
+    "tratado %": 4.313280363223609,
+    "redução p.p.": 2.3238877783693117,
+    "IC inf": 0.20284686440167551,
+    "IC sup": 4.473606472040884,
+    "p": 0.031166269588988802
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do relógio",
+    "desfecho": "saiu",
+    "braço": "conteudo",
+    "n controle": 904,
+    "n tratado": 960,
+    "controle %": 6.637168141592921,
+    "tratado %": 5.208333333333334,
+    "redução p.p.": 1.4288348082595874,
+    "IC inf": -0.7224102402263548,
+    "IC sup": 3.622958151473976,
+    "p": 0.19076511100386917
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do relógio",
+    "desfecho": "em saída",
+    "braço": "desafio",
+    "n controle": 871,
+    "n tratado": 897,
+    "controle %": 11.251435132032148,
+    "tratado %": 5.128205128205128,
+    "redução p.p.": 6.12323000382702,
+    "IC inf": 3.587118906380999,
+    "IC sup": 8.721221829967474,
+    "p": 2.5261349949362153e-06
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do relógio",
+    "desfecho": "em saída",
+    "braço": "cupom",
+    "n controle": 871,
+    "n tratado": 843,
+    "controle %": 11.251435132032148,
+    "tratado %": 6.880189798339265,
+    "redução p.p.": 4.371245333692883,
+    "IC inf": 1.6542597745018115,
+    "IC sup": 7.104238577071145,
+    "p": 0.001658124735342776
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Regulares do relógio",
+    "desfecho": "em saída",
+    "braço": "conteudo",
+    "n controle": 871,
+    "n tratado": 914,
+    "controle %": 11.251435132032148,
+    "tratado %": 8.315098468271334,
+    "redução p.p.": 2.9363366637608133,
+    "IC inf": 0.17847240101047795,
+    "IC sup": 5.726165403443984,
+    "p": 0.03655797916997352
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Sem treino na janela",
+    "desfecho": "saiu",
+    "braço": "desafio",
+    "n controle": 260,
+    "n tratado": 248,
+    "controle %": 18.076923076923077,
+    "tratado %": 20.56451612903226,
+    "redução p.p.": -2.4875930521091827,
+    "IC inf": -9.378069184668766,
+    "IC sup": 4.379250184897105,
+    "p": 0.4775415179248317
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Sem treino na janela",
+    "desfecho": "saiu",
+    "braço": "cupom",
+    "n controle": 260,
+    "n tratado": 281,
+    "controle %": 18.076923076923077,
+    "tratado %": 15.658362989323843,
+    "redução p.p.": 2.4185600875992335,
+    "IC inf": -3.8925079154593507,
+    "IC sup": 8.793545922283464,
+    "p": 0.45241487283607074
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Sem treino na janela",
+    "desfecho": "saiu",
+    "braço": "conteudo",
+    "n controle": 260,
+    "n tratado": 256,
+    "controle %": 18.076923076923077,
+    "tratado %": 17.96875,
+    "redução p.p.": 0.10817307692307654,
+    "IC inf": -6.550738517307805,
+    "IC sup": 6.751179794040696,
+    "p": 0.9745020565400876
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Sem treino na janela",
+    "desfecho": "em saída",
+    "braço": "desafio",
+    "n controle": 169,
+    "n tratado": 136,
+    "controle %": 8.875739644970414,
+    "tratado %": 36.029411764705884,
+    "redução p.p.": -27.153672119735468,
+    "IC inf": -36.178296543076605,
+    "IC sup": -17.93023078520629,
+    "p": 7.086718723640037e-09
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Sem treino na janela",
+    "desfecho": "em saída",
+    "braço": "cupom",
+    "n controle": 169,
+    "n tratado": 190,
+    "controle %": 8.875739644970414,
+    "tratado %": 32.10526315789474,
+    "redução p.p.": -23.22952351292432,
+    "IC inf": -30.965029968148983,
+    "IC sup": -15.083457927227562,
+    "p": 7.538586275191328e-08
+   },
+   {
+    "recorte": "segmento",
+    "valor": "Sem treino na janela",
+    "desfecho": "em saída",
+    "braço": "conteudo",
+    "n controle": 169,
+    "n tratado": 157,
+    "controle %": 8.875739644970414,
+    "tratado %": 31.84713375796178,
+    "redução p.p.": -22.971394112991366,
+    "IC inf": -31.349316747558486,
+    "IC sup": -14.395980412941798,
+    "p": 2.1376146293091881e-07
+   }
+  ],
+  "origem": [
+   "dados/processados/campanha_efeito_geral.parquet (notebook 05)",
+   "dados/processados/campanha_efeito_recortes.parquet (notebook 05)"
+  ]
+ },
+ "reconciliacao_setembro": {
+  "bruto, sem ajuste de fuso": {
+   "0": 1696,
+   "1 a 4": 2519,
+   "5 ou mais": 10538
+  },
+  "bruto, com o fuso do Garmin corrigido": {
+   "0": 1698,
+   "1 a 4": 2517,
+   "5 ou mais": 10538
+  },
+  "limpo (fuso + duplicatas), usado pelo grupo": {
+   "0": 1698,
+   "1 a 4": 2532,
+   "5 ou mais": 10523
+  }
+ }
+}
