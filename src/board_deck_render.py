@@ -55,8 +55,8 @@ def montar():
             (colunas(t2, [0, 1, 2, 4, 6, 7]), 48, 140, 1184, 300, 14, [.24, .13, .27, .16, .09, .11]),
             (bloco(2, 1), 48, 458, 582, 170, 14, None),
             (bloco(2, 2), 650, 458, 582, 170, 14, None),
-        ], "Os segmentos parados (Afastando-se e Sem treino) concentram 36% das saídas esperadas em 60 dias. "
-           "Margem em risco: probabilidade de saída × margem líquida mensal. Perfis típicos, com fronteiras difusas."),
+        ], S[2]["rodape"].split(" * Motivação")[0] + " Margem em risco: probabilidade de saída × margem líquida mensal. "
+           "Perfis típicos, com fronteiras difusas."),
         principal(3, [
             (bloco(3, 0), 48, 150, 1184, 350, 16, [.16, .42, .42]),
             (bloco(3, 1), 48, 525, 1184, 95, 16, None),

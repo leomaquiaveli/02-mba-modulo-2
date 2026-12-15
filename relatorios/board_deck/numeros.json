@@ -771,6 +771,13 @@
    "unidade": "R$",
    "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
   },
+  "roi.ltv_em_risco": {
+   "secao": "roi",
+   "rotulo": "LTV em risco no grupo B elegível",
+   "valor": 373913,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 49"
+  },
   "genai.ab_padrao": {
    "secao": "genai",
    "rotulo": "Teste A/B de texto: braço padrão",

@@ -98,7 +98,8 @@ def slide2():
                   "* Motivação principal entre quem respondeu; a maioria não respondeu de forma útil. "
                   "Margem em risco: probabilidade de saída × margem líquida mensal (anuidade do site com a taxa "
                   "do canal é premissa do grupo). Segmentos são perfis típicos (silhueta baixa).",
-        "fontes": ["Notebooks 01 a 05; relatorios/fase3_segmentos_resumo.md; Correção G04"],
+        "fontes": ["Segmentos: notebook 03; score: notebook 04; campanha: notebook 05 (recortes); "
+                   "relatorios/fase3_segmentos_resumo.md; Correção G04"],
     })
     SLIDES[-1]["anexo"] = {
         "titulo": "Três clientes reais da base (fila de 30/09)",
@@ -120,7 +121,7 @@ def slide1():
         "n": 1,
         "pergunta": "O que está acontecendo e por que agir agora?",
         "titulo": f"Perdemos {br(perdas)} assinantes por mês e {br(pct_loja_saidas)}% saem pela loja, "
-                  f"onde só dá para agir antes",
+                  f"sem passar por uma tela da Vitaliza",
         "blocos": [
             {"tipo": "numeros", "itens": [
                 [f"{br(n('base.churn_2026'), 1)}%", f"churn mensal de jan. a set./2026 ({br(n('base.churn_2025'), 1)}% em 2025)"],
@@ -183,6 +184,22 @@ def slide3():
         "fontes": ["notebooks/05_campanha_e_roi.ipynb, célula 43; fase4_modelo_resumo.md; enunciado do case"],
     })
 
+
+
+
+def confere(arquivo, *trechos):
+    """Premissas e metas escritas no texto dos slides têm de estar no documento de origem."""
+    t = (PASTA.parents[1] / arquivo).read_text(encoding="utf-8")
+    for x in trechos:
+        assert x in t, f"{arquivo} não contém {x!r}"
+
+
+confere("relatorios/fase5_roi_resumo.md", "precisa reduzir a saída em 11 p.p.", "menos de 2 p.p.", "5 p.p. e 5% no realista",
+        "controle sem mensagem")
+confere("decisoes.md", "empate em +10 p.p.", "IA a US$ 2 e US$ 10 por milhão de tokens", "R$ 500 por mês de infraestrutura",
+        "CS +5 p.p. e pausa +5%", "limite de 600 atendimentos do CS", "R$ 116 de IA")
+confere("notebooks/05_campanha_e_roi.ipynb", "11% / 16% (base 13,7%)", "4 p.p.; alerta se < 2 p.p.")
+confere("documentos/enunciado_e_guias/premissas.md", "R$ 18,00")
 
 slide1()
 slide3()
@@ -282,7 +299,8 @@ def slide5():
                       f"R$ {br(n('roi.custo_ia_realista'))} e envios R$ {br(n('roi.custo_envios_realista'))}: "
                       f"{mil(n('roi.custo_mes_realista'))} por mês, dentro de {mil(n('case.orcamento'))}. Só com o "
                       f"efeito medido o ganho é {mil(n('roi.so_desafio'))}; o plano se paga com o desafio a partir de "
-                      f"{br(n('roi.break_even'), 1)}% de redução da saída."},
+                      f"{br(n('roi.break_even'), 1)}% de redução da saída. LTV em risco no grupo B elegível: "
+                      f"{mil(n('roi.ltv_em_risco'))}."},
             {"tipo": "lista", "titulo": "Métricas e gatilhos", "itens": [
                 "Saída do grupo B contra o controle: meta de 4 pontos; alerta abaixo de 2 (semana 8).",
                 "Desligamento da renovação, contatados x controle: parar se os contatados desligarem mais (semanas 2 e 4).",
@@ -329,7 +347,8 @@ def slide6():
                  "Semana 8: menos de 2 pontos contra o controle",
                  "Cortar o CS, manter o desafio (custo quase zero) e testar o texto adaptado"],
                 ["A mensagem acordar quem ficaria",
-                 "Pode zerar o ganho do contato; na campanha, parados reagiram mal",
+                 f"Sem efeito do desafio, sobram {mil(n('roi.receita_cs_realista') + n('roi.receita_pausa_realista') - n('roi.custo_total_realista'))} "
+                 f"(CS e pausa); efeito negativo daria prejuízo",
                  "Semanas 2 e 4: contatados desligam a renovação mais que o controle",
                  "Parar os envios do segmento afetado e ampliar a lista de exclusão"],
                 ["A operação executar só parte da fila",

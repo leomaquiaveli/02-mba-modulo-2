@@ -4,7 +4,7 @@ Gerado por `src/board_deck_slides.py`. Não editar à mão.
 
 ## Slide 1 · O que está acontecendo e por que agir agora?
 
-**Perdemos 924 assinantes por mês e 67% saem pela loja, onde só dá para agir antes**
+**Perdemos 924 assinantes por mês e 67% saem pela loja, sem passar por uma tela da Vitaliza**
 
 - **6,6%**: churn mensal de jan. a set./2026 (5,6% em 2025)
 - **924**: assinaturas perdidas por mês em 2026
@@ -42,7 +42,7 @@ Fontes: Enunciado do case; dados/brutos/assinaturas.csv; src/board_deck_numeros.
 
 _Os 20% parados respondem por 36% das saídas esperadas em 60 dias. * Motivação principal entre quem respondeu; a maioria não respondeu de forma útil. Margem em risco: probabilidade de saída × margem líquida mensal (anuidade do site com a taxa do canal é premissa do grupo). Segmentos são perfis típicos (silhueta baixa)._
 
-Fontes: Notebooks 01 a 05; relatorios/fase3_segmentos_resumo.md; Correção G04
+Fontes: Segmentos: notebook 03; score: notebook 04; campanha: notebook 05 (recortes); relatorios/fase3_segmentos_resumo.md; Correção G04
 
 ### Anexo do slide 2: Três clientes reais da base (fila de 30/09)
 
@@ -126,7 +126,7 @@ Fontes: notebooks/05_campanha_e_roi.ipynb (células 25, 29, 33, 40); relatorios/
 | ROI (ganho ÷ custo) | 1,6x | 6,6x | 11,7x |
 | Payback | 2 meses | 1 mês | 1 mês |
 
-**Custo e orçamento (realista).** CS R$ 5,9 mil, infraestrutura R$ 1,0 mil, IA R$ 116 e envios R$ 71: R$ 3,5 mil por mês, dentro de R$ 40,0 mil. Só com o efeito medido o ganho é R$ 32,7 mil; o plano se paga com o desafio a partir de 5,9% de redução da saída.
+**Custo e orçamento (realista).** CS R$ 5,9 mil, infraestrutura R$ 1,0 mil, IA R$ 116 e envios R$ 71: R$ 3,5 mil por mês, dentro de R$ 40,0 mil. Só com o efeito medido o ganho é R$ 32,7 mil; o plano se paga com o desafio a partir de 5,9% de redução da saída. LTV em risco no grupo B elegível: R$ 373,9 mil.
 
 **Métricas e gatilhos**
 
@@ -149,7 +149,7 @@ Fontes: notebooks/05_campanha_e_roi.ipynb (célula 49); notebooks/06 e relatorio
 | Risco | Impacto no ganho realista | Sinal de alerta | Plano B |
 |---|---|---|---|
 | O desafio render menos que na campanha de agosto | Ganho cai de R$ 46,8 mil para R$ 25,4 mil no limite inferior do intervalo | Semana 8: menos de 2 pontos contra o controle | Cortar o CS, manter o desafio (custo quase zero) e testar o texto adaptado |
-| A mensagem acordar quem ficaria | Pode zerar o ganho do contato; na campanha, parados reagiram mal | Semanas 2 e 4: contatados desligam a renovação mais que o controle | Parar os envios do segmento afetado e ampliar a lista de exclusão |
+| A mensagem acordar quem ficaria | Sem efeito do desafio, sobram R$ 7,1 mil (CS e pausa); efeito negativo daria prejuízo | Semanas 2 e 4: contatados desligam a renovação mais que o controle | Parar os envios do segmento afetado e ampliar a lista de exclusão |
 | A operação executar só parte da fila | Ganho cai de R$ 46,8 mil para R$ 22,9 mil | Semana 2: envios abaixo do previsto | Priorizar do maior risco para o menor |
 | O modelo envelhecer (dado de 30/09) | Com saída do grupo B entre 11% e 16%, o ganho vai de R$ 39,0 mil a R$ 53,5 mil | Saída do controle fora dessa faixa | Pontuar de novo antes de cada envio e recalibrar o nível |
 

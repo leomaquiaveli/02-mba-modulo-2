@@ -5,6 +5,8 @@ MBA em IA e Dados para Negócios (Inteli), Módulo 2: Inteligência de Mercado e
 A Vitaliza é um app de assinatura para quem treina. O churn mensal subiu de 5,6% (2025) para 6,6% (jan–set/2026).
 O grupo responde três perguntas: **quem sai, por quê e em quem vale a pena agir**, dentro de um orçamento de CRM de R$ 40 mil/mês.
 
+**Para ler o resultado:** [Board Deck](relatorios/board_deck/deck.html) ([PowerPoint](relatorios/board_deck/deck.pptx)) e [relatório técnico final](relatorios/RELATORIO_TECNICO_FINAL.md).
+
 - **Base:** 14.753 pagantes em 30/09/2026 (data de corte).
 - **Horizonte de previsão:** 60 dias, até 29/11/2026.
 - **Entrega final:** Board Deck e relatório técnico, 18/12/2026.
@@ -34,8 +36,8 @@ O grupo responde três perguntas: **quem sai, por quê e em quem vale a pena agi
 | 3 · Segmentação (K-Means) | [`03_segmentacao_kmeans`](notebooks/03_segmentacao_kmeans.ipynb) | [fase 3](relatorios/fase3_segmentos_resumo.md) | pronta |
 | 4 · Modelo de churn (60 dias) | [`04_modelo_churn`](notebooks/04_modelo_churn.ipynb) | [fase 4](relatorios/fase4_modelo_resumo.md) | pronta |
 | 5 · Campanha, threshold e ROI | [`05_campanha_e_roi`](notebooks/05_campanha_e_roi.ipynb) | [fase 5](relatorios/fase5_roi_resumo.md) | pronta (issue #3) |
-| 6 · IA generativa (briefing e mensagens) | — | — | em andamento (issue #4) |
-| 7 · Board Deck e relatório técnico | — | — | em andamento (issue #5) |
+| 6 · IA generativa (briefing e mensagens) | [`06_genai_briefing_retencao`](notebooks/06_genai_briefing_retencao.ipynb) | [fase 6](relatorios/fase6_genai_comunicacao.md) | pronta (issue #4) |
+| 7 · Board Deck e relatório técnico | `src/board_deck_*.py` | [relatório final](relatorios/RELATORIO_TECNICO_FINAL.md) | em revisão do grupo (issue #5) |
 
 O que cada fase concluiu, em uma linha:
 
@@ -50,7 +52,7 @@ O que cada fase concluiu, em uma linha:
 1. **Base bruta:** coloque os arquivos do data room em `dados/brutos/`. A pasta `dados/` fica fora do Git: o repositório é público e os dados do case não podem ser publicados.
 2. **Ambiente:** crie o ambiente Python 3.13 e instale `requirements.txt`. Os comandos para Windows, macOS e Linux estão em [`AGENTS.md`](AGENTS.md#comandos).
 3. **Kernel:** registre o kernel `vitaliza` uma vez (comando no `AGENTS.md`).
-4. **Notebooks:** rode na ordem 01 → 05. Cada um grava em `dados/processados/` o que o próximo lê. O 04 também usa `saidas/kmeans_fase3.joblib`, gerado pelo 03.
+4. **Notebooks:** rode na ordem 01 → 06. Depois, `src/board_deck_numeros.py`, `board_deck_slides.py`, `board_deck_render.py` e `board_deck_relatorio.py`, nessa ordem, refazem o deck e o relatório. Cada um grava em `dados/processados/` o que o próximo lê. O 04 também usa `saidas/kmeans_fase3.joblib`, gerado pelo 03.
 
 ## Regras que valem para todo o trabalho
 

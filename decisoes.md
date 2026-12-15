@@ -95,3 +95,12 @@ Revisão pedida na correção do A1 (itens 2.1 e 3.1). As linhas desta seção s
 - Medir tokens com API local e separar pilotos, tentativas e custo de infraestrutura. Os exemplos brutos são evidências de geração, sem autorização de disparo. Ver [método e limitações](relatorios/fase6_genai_comunicacao.md).
 - Estratégia A (pausa), complemento da issue #4. Simular o evento com o grupo A do corte de setembro e testar a divisão 1:1 por canal. Por prudência, manter as exclusões de segmento e carência da Frente 2. Dos 702, restam 195 para o ensaio, sem interseção com B. A previsão de alcance da fase 5 permanece separada e requer validação dos critérios pelo grupo.
 - Separar o custo da pausa do desafio e descartar a primeira rodada de pausa na revisão editorial por sugerir economia sem evidência. Nenhum disparo ou alteração nas premissas financeiras.
+
+## Frente 4 · Board Deck e relatório final (src/board_deck_*.py)
+
+| Data | Arquivo | Problema | Decisão | Critério | Linhas afetadas | Quem |
+|------|---------|----------|---------|----------|-----------------|------|
+| 15/12/2026 | assinaturas.csv | Perdas por mês no deck | Usar a média real de 2026 (924), não 6,6% × 14.753. **Proposta, a confirmar pelo grupo** | perdas = ativos no início do mês que terminaram nele | — | Bernardo (com Claude) |
+| 15/12/2026 | atividades.parquet | 2.532 (grupo) x 2.517 (professor) com 1 a 4 treinos em setembro | Manter 2.532: o 2.517 corrige só o fuso, sem remover duplicatas | tabela em `relatorios/board_deck/numeros.md` | 15 pagantes de diferença | Bernardo (com Claude) |
+| 15/12/2026 | campanha_efeito_recortes.parquet | Na base inteira o desafio não reduz a saída de forma significativa | Dizer no deck e no relatório que a política se apoia no grupo B, recorte exploratório | 11,4% x 7,6%, IC 1,8 a 5,9 | — | Bernardo (com Claude) |
+| 15/12/2026 | segmentos e scores de 30/09 | Critério de valor dos segmentos | Margem líquida mensal em risco; taxa do canal aplicada à anuidade do site. **Proposta, a confirmar pelo grupo** | premissas.md | 14.753 pagantes | Bernardo (com Claude) |

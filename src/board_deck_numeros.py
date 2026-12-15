@@ -253,6 +253,10 @@ for chave, inicio, col, rot in [
     v = linha(51, inicio, 3)          # extremo 1, extremo 2, amplitude
     reg("sensibilidade", chave, rot, v[col], nb(51), "R$")
 
+m = re.search(r"LTV em risco no grupo B elegível[^\n]*R\$ ([\d,]+)", saida(49))
+assert m, "célula 49: LTV em risco não encontrado"
+reg("roi", "ltv_em_risco", "LTV em risco no grupo B elegível", int(m[1].replace(",", "")), nb(49), "R$")
+
 # ---------- 7. Fase 6 (GenAI)
 custos = pd.read_csv(RAIZ / "relatorios" / "exemplos_genai" / "custos_geracao.csv")
 FASE6 = pd.read_parquet(SAIDAS / "fila_retencao_20260930.parquet")

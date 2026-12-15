@@ -2,7 +2,7 @@
  {
   "n": 1,
   "pergunta": "O que está acontecendo e por que agir agora?",
-  "titulo": "Perdemos 924 assinantes por mês e 67% saem pela loja, onde só dá para agir antes",
+  "titulo": "Perdemos 924 assinantes por mês e 67% saem pela loja, sem passar por uma tela da Vitaliza",
   "blocos": [
    {
     "tipo": "numeros",
@@ -135,7 +135,7 @@
   ],
   "rodape": "Os 20% parados respondem por 36% das saídas esperadas em 60 dias. * Motivação principal entre quem respondeu; a maioria não respondeu de forma útil. Margem em risco: probabilidade de saída × margem líquida mensal (anuidade do site com a taxa do canal é premissa do grupo). Segmentos são perfis típicos (silhueta baixa).",
   "fontes": [
-   "Notebooks 01 a 05; relatorios/fase3_segmentos_resumo.md; Correção G04"
+   "Segmentos: notebook 03; score: notebook 04; campanha: notebook 05 (recortes); relatorios/fase3_segmentos_resumo.md; Correção G04"
   ],
   "anexo": {
    "titulo": "Três clientes reais da base (fila de 30/09)",
@@ -411,7 +411,7 @@
    {
     "tipo": "destaque",
     "titulo": "Custo e orçamento (realista)",
-    "texto": "CS R$ 5,9 mil, infraestrutura R$ 1,0 mil, IA R$ 116 e envios R$ 71: R$ 3,5 mil por mês, dentro de R$ 40,0 mil. Só com o efeito medido o ganho é R$ 32,7 mil; o plano se paga com o desafio a partir de 5,9% de redução da saída."
+    "texto": "CS R$ 5,9 mil, infraestrutura R$ 1,0 mil, IA R$ 116 e envios R$ 71: R$ 3,5 mil por mês, dentro de R$ 40,0 mil. Só com o efeito medido o ganho é R$ 32,7 mil; o plano se paga com o desafio a partir de 5,9% de redução da saída. LTV em risco no grupo B elegível: R$ 373,9 mil."
    },
    {
     "tipo": "lista",
@@ -457,7 +457,7 @@
      ],
      [
       "A mensagem acordar quem ficaria",
-      "Pode zerar o ganho do contato; na campanha, parados reagiram mal",
+      "Sem efeito do desafio, sobram R$ 7,1 mil (CS e pausa); efeito negativo daria prejuízo",
       "Semanas 2 e 4: contatados desligam a renovação mais que o controle",
       "Parar os envios do segmento afetado e ampliar a lista de exclusão"
      ],

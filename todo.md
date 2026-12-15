@@ -31,7 +31,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - [x] **6.** Deck em HTML e PPTX. Conferência visual e teste dos 10 segundos. Inclui `python-pptx` no `requirements.txt`.
 - [x] **7.** Anexo A (diário de decisões, 5 a 8 entradas) e Anexo B (registro de uso de IA). Link para `fase5_roi.xlsx`.
 - [x] **8.** `RELATORIO_TECNICO_FINAL.md`: tom objetivo, sem emojis, cada número com seu notebook.
-- [ ] **9.** Revisão contra a Correção G04 e o checklist do guia.
+- [x] **9.** Revisão contra a Correção G04 e o checklist do guia.
 - [ ] **10.** Descrição do PR pronta, sem abrir e sem enviar.
 
 ## Registro das interações
@@ -50,6 +50,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 | 15/12 | Bernardo manda seguir para o passo 6 | Deck em HTML e PPTX |
 | 15/12 | Bernardo manda seguir para o passo 7 | Anexos A e B |
 | 15/12 | Bernardo manda seguir para o passo 8 | Relatório técnico final |
+| 15/12 | Bernardo manda seguir para o passo 9 | Revisão final e correções |
 
 ## Registro de execução
 
@@ -62,3 +63,21 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - **Passo 6 (15/12):** `src/board_deck_render.py` gera `deck.html` e `deck.pptx` com as mesmas caixas: 6 slides e 2 anexos (perfil dos segmentos; 3 clientes e mensagem). Conferido: PPTX exportado pelo PowerPoint, sem texto cortado; HTML sem estouro de caixa no navegador. `python-pptx` incluído no `requirements.txt`. O teste dos 10 segundos precisa de alguém de fora do trabalho.
 - **Passo 7 (15/12):** Anexo A com 7 decisões datadas (3 mudaram depois da correção ou da campanha) e Anexo B com o registro de uso de IA. Pendente do grupo: quem defendeu cada alternativa e outros usos de IA.
 - **Passo 8 (15/12):** `src/board_deck_relatorio.py` gera `relatorios/RELATORIO_TECNICO_FINAL.md`. Achado na redação: na base inteira o efeito do desafio sobre a saída não é significativo (1,2 ponto, p de Holm 0,185); a política se apoia no grupo B (11,4% para 7,6%, IC 1,8 a 5,9), recorte exploratório. Relatório e slides 2, 3 e 4 passaram a dizer isso.
+- **Passo 9 (15/12):** revisão contra a Correção G04 e o guia. Corrigido: título do slide 1 contradizia o push na loja; LTV em risco faltava no slide 5; risco "acordar" sem valor em R$; número fixo no rodapé do slide 2 e premissas sem conferência; README sem ponto de entrada; `decisoes.md` sem a Frente 4. Testes da Fase 6: 16 de 16. Sem caminho local, ID de usuário, emoji ou número de outra versão do case nas entregas.
+
+## Checklist do passo 9
+
+| Critério | Situação |
+|---|---|
+| Treinos com todas as origens e K-Means | Atendido (notebooks 01 e 03) |
+| Segmentos descritos como pessoas | Atendido (slide 2 e anexo 1) |
+| Cada número ligado a código ou documento | Atendido (`numeros.md`; premissas conferidas pelos scripts) |
+| Títulos com a conclusão; nenhuma conversão de 100%; custo de IA | Atendido |
+| Três clientes, planilha com fórmulas, Anexos A e B | Atendido; Anexo B resume os trechos, sem transcrição |
+| LTV, ROI em 3 cenários, KPIs, payback, riscos com plano B | Atendido |
+| Frase de 24/11 e threshold anterior à aula | **Fora por decisão do Bernardo**; o guia pede |
+| Captura de tela da mensagem do app | **Falta**: há o texto, a Fase 6 não tem tela |
+| Teste dos 10 segundos | **Falta**: alguém de fora |
+| Revisão por outro integrante; autoria no Anexo A | **Falta**: depende do grupo |
+| Todo integrante explica qualquer slide | **Falta**: ensaio do grupo |
+| Fora desta frente: `main` sem o trabalho e base bruta no histórico público | **Aberto** (Issue #6); os dois pesam no critério 1.1 |

@@ -115,6 +115,7 @@ Arquivo gerado por `src/board_deck_numeros.py`. Não editar à mão.
 | `roi.custo_mes_otimista` | custo por mês R$ · otimista | 3.527,5 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 49 |
 | `roi.so_desafio` | Ganho realista só com o efeito medido | 32.697 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 51 |
 | `roi.break_even` | Redução mínima do desafio para o plano se pagar | 5,9 | % | notebooks/05_campanha_e_roi.ipynb, saída da célula 51 |
+| `roi.ltv_em_risco` | LTV em risco no grupo B elegível | 373.913 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 49 |
 
 ## threshold
 
