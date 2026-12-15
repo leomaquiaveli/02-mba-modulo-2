@@ -1,0 +1,5 @@
+perfil,tentativa,seed,modelo,prompt,entrada,saida,tarifa_entrada_brl_m,tarifa_saida_brl_m,custo_brl,valido
+site,1,43,Qwen2.5-1.5B-Instruct-Q4_K_M,pausa_v2,136,16,0.0,0.0,0.0,False
+site,2,44,Qwen2.5-1.5B-Instruct-Q4_K_M,pausa_v2,136,16,0.0,0.0,0.0,False
+site,3,45,Qwen2.5-1.5B-Instruct-Q4_K_M,pausa_v2,136,16,0.0,0.0,0.0,True
+push,1,53,Qwen2.5-1.5B-Instruct-Q4_K_M,pausa_v2,138,26,0.0,0.0,0.0,True
