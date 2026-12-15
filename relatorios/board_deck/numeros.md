@@ -13,6 +13,7 @@ Arquivo gerado por `src/board_deck_numeros.py`. Não editar à mão.
 | `case.preco_anual` | Plano anual | 299,9 | R$ | documentos/enunciado_e_guias/premissas.md: "R$ 299,90" |
 | `case.liquido_loja` | Mensalidade líquida na loja | 33,92 | R$ | documentos/enunciado_e_guias/premissas.md: "R$ 33,92" |
 | `case.teto_whatsapp` | Teto de WhatsApp por mês | 1.500 | mensagens | documentos/enunciado_e_guias/premissas.md: "1.500 mensagens/mês" |
+| `case.pesquisa_respostas` | Respostas à pesquisa de saída, junho a setembro | 353 | pessoas | documentos/enunciado_e_guias/premissas.md: "Só 353 responderam à pesquisa de saída" |
 | `case.teto_cs` | Teto de atendimentos do CS por mês | 300 | atendimentos | documentos/enunciado_e_guias/premissas.md: "300 atendimentos/mês" |
 
 ## base

@@ -50,6 +50,13 @@
    "unidade": "mensagens",
    "origem": "documentos/enunciado_e_guias/premissas.md: \"1.500 mensagens/mês\""
   },
+  "case.pesquisa_respostas": {
+   "secao": "case",
+   "rotulo": "Respostas à pesquisa de saída, junho a setembro",
+   "valor": 353,
+   "unidade": "pessoas",
+   "origem": "documentos/enunciado_e_guias/premissas.md: \"Só 353 responderam à pesquisa de saída\""
+  },
   "case.teto_cs": {
    "secao": "case",
    "rotulo": "Teto de atendimentos do CS por mês",

@@ -49,6 +49,7 @@ case("preco_mensal", "Plano mensal", 39.90, "R$ 39,90", "R$")
 case("preco_anual", "Plano anual", 299.90, "R$ 299,90", "R$")
 case("liquido_loja", "Mensalidade líquida na loja", 33.92, "R$ 33,92", "R$")
 case("teto_whatsapp", "Teto de WhatsApp por mês", 1500, "1.500 mensagens/mês", "mensagens")
+case("pesquisa_respostas", "Respostas à pesquisa de saída, junho a setembro", 353, "Só 353 responderam à pesquisa de saída", "pessoas")
 case("teto_cs", "Teto de atendimentos do CS por mês", 300, "300 atendimentos/mês", "atendimentos")
 
 # ---------- 2. base, churn mensal e saídas (dados brutos, sem contas de teste)

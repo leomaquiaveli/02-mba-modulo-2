@@ -2,6 +2,27 @@
 
 Gerado por `src/board_deck_slides.py`. Não editar à mão.
 
+## Slide 1 · O que está acontecendo e por que agir agora?
+
+**Perdemos 924 assinantes por mês e 67% saem pela loja, onde só dá para agir antes**
+
+- **6,6%**: churn mensal de jan. a set./2026 (5,6% em 2025)
+- **924**: assinaturas perdidas por mês em 2026
+- **R$ 118**: CAC para repor cada uma (R$ 109 mil por mês)
+
+**Por que agir agora**
+
+- O churn subiu em 2026, com pico de 8,1% em abril (setembro: 5,0%), e nenhuma causa foi testada.
+- 2.271 das 3.389 saídas de jun. a set. foram pela loja: a Vitaliza recebe avisos sem motivo e não vê a tela de cancelamento.
+- Só 353 responderam à pesquisa de saída, uma minoria que se escolheu sozinha.
+- O Strava já vende personalização (análises por treino, em 2024) e anunciou a compra do Runna, de planos de corrida (2025).
+
+**A pergunta deste deck.** Em quem agir, com qual mensagem e quanto isso rende, dentro de R$ 40 mil por mês de CRM?
+
+_Churn mensal = perdas no mês ÷ ativos no início do mês, sem contas de teste. Reposição = perdas médias × CAC (conta do grupo)._
+
+Fontes: Enunciado do case; dados/brutos/assinaturas.csv; src/board_deck_numeros.py
+
 ## Slide 2 · Quem cancela: o que os dados dizem?
 
 **68% treinam com regularidade; o risco se concentra nos 20% que estão parando ou pararam**
@@ -32,4 +53,21 @@ Fontes: Notebooks 01 a 05; relatorios/fase3_segmentos_resumo.md; Correção G04
 | 2.185 | 53,0% | Afastando-se | fora (segmento excluído) | nenhuma mensagem |
 
 Corte: probabilidade a partir de 21,8%. Escolha por regra fixa: maior risco no braço com CS, risco mediano entre quem recebe só o desafio e maior risco entre os excluídos.
+
+## Slide 3 · O que cada caminho entrega?
+
+**Agir no cancelamento pode render mais, mas nunca foi testado; agir antes alcança mais e já foi medido**
+
+|  | A · agir no cancelamento | B · agir antes, pelo risco |
+|---|---|---|
+| Impacto em 60 dias | R$ 22,9 mil a R$ 68,6 mil, se a pausa reverter 5 a 15 pontos a mais. Nunca testado. | R$ 44,2 mil com o desafio, efeito medido em sorteio. |
+| Alcance | 2.455 que desligam a renovação; só 584 passam por tela própria (site). | 6.517 elegíveis com a renovação ligada. |
+| Risco | Chega a quem já decidiu. Na loja, só há o intervalo entre os dois avisos. | Contatar quem ficaria de qualquer jeito ou acordar quem estava parado. Modelo com poder moderado (AUC 0,68). |
+| Frente ao Strava | Defende a assinatura na saída, sem mudar o que o produto oferece. | Usa o desafio e o perfil de treino, o terreno da personalização. |
+
+**O melhor argumento de cada lado.** A: fala só com quem já deu o sinal, e empataria com B com reversão a mais de 10 pontos. B: chega aos 70% da loja antes da decisão e não exige desconto.
+
+_Receita preservada em 6 meses. Valor de B antes de separar o grupo de controle. As taxas de reversão de A são hipóteses do grupo. A escolha está no slide 4._
+
+Fontes: notebooks/05_campanha_e_roi.ipynb, célula 43; fase4_modelo_resumo.md; enunciado do case
 
