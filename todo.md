@@ -32,7 +32,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - [x] **7.** Anexo A (diário de decisões, 5 a 8 entradas) e Anexo B (registro de uso de IA). Link para `fase5_roi.xlsx`.
 - [x] **8.** `RELATORIO_TECNICO_FINAL.md`: tom objetivo, sem emojis, cada número com seu notebook.
 - [x] **9.** Revisão contra a Correção G04 e o checklist do guia.
-- [ ] **10.** Descrição do PR pronta, sem abrir e sem enviar.
+- [x] **10.** Descrição do PR pronta, sem abrir e sem enviar.
 
 ## Registro das interações
 
@@ -51,6 +51,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 | 15/12 | Bernardo manda seguir para o passo 7 | Anexos A e B |
 | 15/12 | Bernardo manda seguir para o passo 8 | Relatório técnico final |
 | 15/12 | Bernardo manda seguir para o passo 9 | Revisão final e correções |
+| 15/12 | Bernardo manda seguir para o passo 10 | Descrição do PR, sem abrir e sem enviar |
 
 ## Registro de execução
 
@@ -81,3 +82,37 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 | Revisão por outro integrante; autoria no Anexo A | **Falta**: depende do grupo |
 | Todo integrante explica qualquer slide | **Falta**: ensaio do grupo |
 | Fora desta frente: `main` sem o trabalho e base bruta no histórico público | **Aberto** (Issue #6); os dois pesam no critério 1.1 |
+
+- **Passo 10 (15/12):** descrição do PR escrita abaixo. Cadeia `numeros` → `slides` → `render` → `relatorio` rodada de novo: só o `deck.pptx` muda, pela hora de gravação. PR não aberto e nada enviado.
+
+## Descrição do PR (rascunho)
+
+**Título:** feat(frente-4): Board Deck de 6 slides, relatório técnico final e anexos
+
+**Base:** `develop` · **Origem:** `artefatos-bernardo2` · **Issue:** #5
+
+### O que muda
+- Deck em HTML e PowerPoint: 6 slides e 2 anexos (`relatorios/board_deck/`).
+- Relatório técnico final (`relatorios/RELATORIO_TECNICO_FINAL.md`).
+- Anexo A (diário de decisões) e Anexo B (uso de IA).
+- Quatro scripts `src/board_deck_*.py`: o deck e o relatório são gerados dos dados, das saídas dos notebooks e de documentos conferidos.
+- README com link para o resultado; `decisoes.md` com a Frente 4; `python-pptx` no `requirements.txt`.
+- Inclui uma correção da Frente 2: caminhos locais removidos das saídas do notebook 05 e resumo da Fase 5 atualizado.
+
+### Como conferi
+- 14.753 pagantes, churn de abril e setembro e saídas por canal batem com o enunciado (o script para se não baterem).
+- PowerPoint exportado e conferido slide a slide; HTML sem estouro de caixa no navegador.
+- 16 testes da Fase 6 passando.
+- Para reproduzir, depois dos notebooks 01 a 06: `board_deck_numeros.py`, `board_deck_slides.py`, `board_deck_render.py`, `board_deck_relatorio.py`.
+
+### Para o grupo decidir antes do merge
+1. Recomendação e threshold (top 10%, a partir de 21,8%).
+2. Defesa do efeito do desafio: significativo no grupo B (11,4% para 7,6%), não na base inteira.
+3. Alcance da pausa: 195 no retrato de 30/09 contra a projeção de 2.455.
+4. Perdas por mês (924), critério de valor dos segmentos e escolha dos 3 clientes.
+5. Autoria no Anexo A e outros usos de IA no Anexo B.
+
+### O que não está feito
+- Captura de tela da mensagem do app (há o texto).
+- Frase de 24/11 e threshold anterior à aula do César (deixados de fora).
+- Teste dos 10 segundos e ensaio do grupo.
