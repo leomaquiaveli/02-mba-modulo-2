@@ -246,6 +246,41 @@
    "unidade": "pessoas",
    "origem": "saidas/fila_retencao_20260930.parquet (notebook 05)"
   },
+  "campanha_b.controle": {
+   "secao": "campanha_b",
+   "rotulo": "Grupo B: saída no controle",
+   "valor": 11.4,
+   "unidade": "%",
+   "origem": "dados/processados/campanha_efeito_recortes.parquet (notebook 05)"
+  },
+  "campanha_b.desafio": {
+   "secao": "campanha_b",
+   "rotulo": "Grupo B: saída com desafio",
+   "valor": 7.6,
+   "unidade": "%",
+   "origem": "dados/processados/campanha_efeito_recortes.parquet (notebook 05)"
+  },
+  "campanha_b.reducao": {
+   "secao": "campanha_b",
+   "rotulo": "Grupo B: redução com desafio",
+   "valor": 3.8,
+   "unidade": "pontos",
+   "origem": "dados/processados/campanha_efeito_recortes.parquet (notebook 05)"
+  },
+  "campanha_b.ic_inf": {
+   "secao": "campanha_b",
+   "rotulo": "Grupo B: redução, IC 95% inferior",
+   "valor": 1.8,
+   "unidade": "pontos",
+   "origem": "dados/processados/campanha_efeito_recortes.parquet (notebook 05)"
+  },
+  "campanha_b.ic_sup": {
+   "secao": "campanha_b",
+   "rotulo": "Grupo B: redução, IC 95% superior",
+   "valor": 5.9,
+   "unidade": "pontos",
+   "origem": "dados/processados/campanha_efeito_recortes.parquet (notebook 05)"
+  },
   "roi.saidas_evitadas_pessimista": {
    "secao": "roi",
    "rotulo": "saídas evitadas · pessimista",
@@ -1542,6 +1577,92 @@
     "IC inf": -31.349316747558486,
     "IC sup": -14.395980412941798,
     "p": 2.1376146293091881e-07
+   }
+  ],
+  "grupo_b": [
+   {
+    "recorte": "situação",
+    "valor": "B: ligada, vence",
+    "desfecho": "saiu",
+    "braço": "desafio",
+    "n controle": 1582,
+    "n tratado": 1572,
+    "controle %": 11.441213653603034,
+    "tratado %": 7.633587786259542,
+    "redução p.p.": 3.807625867343492,
+    "IC inf": 1.7605372188063593,
+    "IC sup": 5.8652096716980715,
+    "p": 0.00027371274156772954
+   },
+   {
+    "recorte": "situação",
+    "valor": "B: ligada, vence",
+    "desfecho": "saiu",
+    "braço": "cupom",
+    "n controle": 1582,
+    "n tratado": 1525,
+    "controle %": 11.441213653603034,
+    "tratado %": 6.360655737704918,
+    "redução p.p.": 5.080557915898116,
+    "IC inf": 3.0883856781978256,
+    "IC sup": 7.0846526152650915,
+    "p": 7.049464534918354e-07
+   },
+   {
+    "recorte": "situação",
+    "valor": "B: ligada, vence",
+    "desfecho": "saiu",
+    "braço": "conteudo",
+    "n controle": 1582,
+    "n tratado": 1549,
+    "controle %": 11.441213653603034,
+    "tratado %": 8.908973531310522,
+    "redução p.p.": 2.532240122292512,
+    "IC inf": 0.41189782553958976,
+    "IC sup": 4.654646006113743,
+    "p": 0.01918473996434961
+   },
+   {
+    "recorte": "situação",
+    "valor": "B: ligada, vence",
+    "desfecho": "em saída",
+    "braço": "desafio",
+    "n controle": 1582,
+    "n tratado": 1572,
+    "controle %": 14.664981036662454,
+    "tratado %": 9.732824427480915,
+    "redução p.p.": 4.932156609181537,
+    "IC inf": 2.6525220979749187,
+    "IC sup": 7.216377136715544,
+    "p": 2.330344301176332e-05
+   },
+   {
+    "recorte": "situação",
+    "valor": "B: ligada, vence",
+    "desfecho": "em saída",
+    "braço": "cupom",
+    "n controle": 1582,
+    "n tratado": 1525,
+    "controle %": 14.664981036662454,
+    "tratado %": 8.39344262295082,
+    "redução p.p.": 6.2715384137116335,
+    "IC inf": 4.037012348260287,
+    "IC sup": 8.509182822649063,
+    "p": 4.758092578233993e-08
+   },
+   {
+    "recorte": "situação",
+    "valor": "B: ligada, vence",
+    "desfecho": "em saída",
+    "braço": "conteudo",
+    "n controle": 1582,
+    "n tratado": 1549,
+    "controle %": 14.664981036662454,
+    "tratado %": 11.103938024531956,
+    "redução p.p.": 3.5610430121304963,
+    "IC inf": 1.213795318104124,
+    "IC sup": 5.907063058483885,
+    "p": 0.002960933125204186
    }
   ],
   "origem": [

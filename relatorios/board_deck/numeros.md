@@ -57,6 +57,16 @@ Arquivo gerado por `src/board_deck_numeros.py`. Não editar à mão.
 | `fila.teste_controle` | Teste de alto toque: controle | 326 | pessoas | saidas/fila_retencao_20260930.parquet (notebook 05) |
 | `fila.teste_cs` | Teste de alto toque: cs | 326 | pessoas | saidas/fila_retencao_20260930.parquet (notebook 05) |
 
+## campanha_b
+
+| Chave | Número | Valor | Unidade | Origem |
+|---|---|---:|---|---|
+| `campanha_b.controle` | Grupo B: saída no controle | 11,4 | % | dados/processados/campanha_efeito_recortes.parquet (notebook 05) |
+| `campanha_b.desafio` | Grupo B: saída com desafio | 7,6 | % | dados/processados/campanha_efeito_recortes.parquet (notebook 05) |
+| `campanha_b.reducao` | Grupo B: redução com desafio | 3,8 | pontos | dados/processados/campanha_efeito_recortes.parquet (notebook 05) |
+| `campanha_b.ic_inf` | Grupo B: redução, IC 95% inferior | 1,8 | pontos | dados/processados/campanha_efeito_recortes.parquet (notebook 05) |
+| `campanha_b.ic_sup` | Grupo B: redução, IC 95% superior | 5,9 | pontos | dados/processados/campanha_efeito_recortes.parquet (notebook 05) |
+
 ## roi
 
 | Chave | Número | Valor | Unidade | Origem |

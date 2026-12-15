@@ -36,7 +36,7 @@ Fontes: Enunciado do case; dados/brutos/assinaturas.csv; src/board_deck_numeros.
 | Afastando-se | 2.246 (15,2%) | Treinavam e estão parando | 1,0 / 23 d | 87% anual · 9,0 m | orgânico 32% · desempenho | 20,6% | R$ 9,7 mil |
 | Sem treino na janela | 737 (5,0%) | Pagam sem treinar há 3 meses | 0,0 / 92 d | 100% anual · 15,7 m | orgânico 30% · desempenho | 19,0% | R$ 2,1 mil |
 
-**Não acordar: sem treino na janela.** Na campanha sorteada de 10/08, quem recebeu mensagem saiu ou desligou a renovação em 32% a 36% dos casos, contra 9% no controle. Em "Afastando-se" o sinal vai na mesma direção, mas o intervalo cruza zero (15% no controle). Os dois ficam fora da mensagem.
+**Não acordar: sem treino na janela.** Na campanha sorteada de 10/08 (base inteira), quem recebeu mensagem saiu ou desligou a renovação em 32% a 36% dos casos, contra 9% no controle. Em "Afastando-se" o sinal vai na mesma direção, mas o intervalo cruza zero (15% no controle). Os dois ficam fora da mensagem.
 
 **O que mudou desde o Artefato 1.** Quatro grupos por regra viraram seis por K-Means, com treinos de todas as origens. O maior grupo, "Entusiastas Oscilantes" (5.391), vinha de contar só o app: com o relógio, quem treinou 1 a 4 vezes em setembro são 2.532, e 59% daquele grupo hoje é "Regulares do relógio".
 
@@ -60,7 +60,7 @@ Corte: probabilidade a partir de 21,8%. Escolha por regra fixa: maior risco no b
 
 |  | A · agir no cancelamento | B · agir antes, pelo risco |
 |---|---|---|
-| Impacto em 60 dias | R$ 22,9 mil a R$ 68,6 mil, se a pausa reverter 5 a 15 pontos a mais. Nunca testado. | R$ 44,2 mil com o desafio, efeito medido em sorteio. |
+| Impacto em 60 dias | R$ 22,9 mil a R$ 68,6 mil, se a pausa reverter 5 a 15 pontos a mais. Nunca testado. | R$ 44,2 mil com o desafio: no grupo B, 3,8 pontos a menos de saída (IC 1,8 a 5,9). |
 | Alcance | 2.455 que desligam a renovação; só 584 passam por tela própria (site). | 6.517 elegíveis com a renovação ligada. |
 | Risco | Chega a quem já decidiu. Na loja, só há o intervalo entre os dois avisos. | Contatar quem ficaria de qualquer jeito ou acordar quem estava parado. Modelo com poder moderado (AUC 0,68). |
 | Frente ao Strava | Defende a assinatura na saída, sem mudar o que o produto oferece. | Usa o desafio e o perfil de treino, o terreno da personalização. |
@@ -77,7 +77,7 @@ Fontes: notebooks/05_campanha_e_roi.ipynb, célula 43; fase4_modelo_resumo.md; e
 
 **Três argumentos**
 
-- O desafio tem efeito medido em sorteio e custa só o envio: R$ 44,2 mil preservados em 6 meses, alcançando 6.517.
+- No grupo B, o desafio baixou a saída de 11,4% para 7,6% no sorteio e custa só o envio: R$ 44,2 mil preservados em 6 meses.
 - Cupom não entra: no top 10% ele baixa o ganho de R$ 44,1 mil para R$ 24,2 mil.
 - Mensagem pode acordar quem estava parado: "Sem treino na janela" e "Afastando-se" ficam de fora.
 

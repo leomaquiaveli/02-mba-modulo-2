@@ -82,7 +82,7 @@ def slide2():
                      "Aquisição · objetivo*", "Churn 60 d", "Margem/mês em risco"],
              "linhas": linhas},
             {"tipo": "destaque", "titulo": "Não acordar: sem treino na janela",
-             "texto": f"Na campanha sorteada de 10/08, quem recebeu mensagem saiu ou desligou a renovação em "
+             "texto": f"Na campanha sorteada de 10/08 (base inteira), quem recebeu mensagem saiu ou desligou a renovação em "
                       f"{br(min(tratados))}% a {br(max(tratados))}% dos casos, contra "
                       f"{br(sem[0]['controle %'])}% no controle. Em \"Afastando-se\" o sinal vai na mesma direção, "
                       f"mas o intervalo cruza zero ({br(afa[0]['controle %'])}% no controle). Os dois ficam fora "
@@ -160,7 +160,8 @@ def slide3():
                  ["Impacto em 60 dias",
                   f"{mil(n('apostas.a_receita_5'))} a {mil(n('apostas.a_receita_15'))}, se a pausa reverter 5 a 15 "
                   f"pontos a mais. Nunca testado.",
-                  f"{mil(n('apostas.b_receita'))} com o desafio, efeito medido em sorteio."],
+                  f"{mil(n('apostas.b_receita'))} com o desafio: no grupo B, {br(n('campanha_b.reducao'), 1)} pontos a menos de "
+                  f"saída (IC {br(n('campanha_b.ic_inf'), 1)} a {br(n('campanha_b.ic_sup'), 1)})."],
                  ["Alcance",
                   f"{br(n('apostas.a_alcance'))} que desligam a renovação; só {br(n('apostas.a_alcance_site'))} "
                   f"passam por tela própria (site).",
@@ -199,8 +200,9 @@ def slide4():
         "titulo": "Agir antes com o desafio, sem desconto, e testar no cancelamento antes de investir",
         "blocos": [
             {"tipo": "lista", "titulo": "Três argumentos", "itens": [
-                f"O desafio tem efeito medido em sorteio e custa só o envio: {mil(n('apostas.b_receita'))} "
-                f"preservados em 6 meses, alcançando {br(n('fila.elegiveis'))}.",
+                f"No grupo B, o desafio baixou a saída de {br(n('campanha_b.controle'), 1)}% para "
+                f"{br(n('campanha_b.desafio'), 1)}% no sorteio e custa só o envio: {mil(n('apostas.b_receita'))} "
+                f"preservados em 6 meses.",
                 f"Cupom não entra: no top 10% ele baixa o ganho de {mil(n('apostas.ganho_desafio_todos'))} para "
                 f"{mil(n('apostas.ganho_cupom_top10'))}.",
                 "Mensagem pode acordar quem estava parado: \"Sem treino na janela\" e \"Afastando-se\" ficam de fora.",

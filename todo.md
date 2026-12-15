@@ -30,7 +30,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - [x] **5.** Slide 6: 3 ou 4 riscos com sinal de alerta, plano B e efeito da premissa mais frágil.
 - [x] **6.** Deck em HTML e PPTX. Conferência visual e teste dos 10 segundos. Inclui `python-pptx` no `requirements.txt`.
 - [x] **7.** Anexo A (diário de decisões, 5 a 8 entradas) e Anexo B (registro de uso de IA). Link para `fase5_roi.xlsx`.
-- [ ] **8.** `RELATORIO_TECNICO_FINAL.md`: tom objetivo, sem emojis, cada número com seu notebook.
+- [x] **8.** `RELATORIO_TECNICO_FINAL.md`: tom objetivo, sem emojis, cada número com seu notebook.
 - [ ] **9.** Revisão contra a Correção G04 e o checklist do guia.
 - [ ] **10.** Descrição do PR pronta, sem abrir e sem enviar.
 
@@ -49,6 +49,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 | 15/12 | Bernardo manda seguir para o passo 5 | Slide 6 |
 | 15/12 | Bernardo manda seguir para o passo 6 | Deck em HTML e PPTX |
 | 15/12 | Bernardo manda seguir para o passo 7 | Anexos A e B |
+| 15/12 | Bernardo manda seguir para o passo 8 | Relatório técnico final |
 
 ## Registro de execução
 
@@ -60,3 +61,4 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - **Passo 5 (15/12):** slide 6 com 4 riscos (impacto em R$, sinal de alerta, plano B) e a premissa mais frágil (efeito do desafio). A conferir antes do lançamento: LGPD e disponibilidade da pausa nas lojas.
 - **Passo 6 (15/12):** `src/board_deck_render.py` gera `deck.html` e `deck.pptx` com as mesmas caixas: 6 slides e 2 anexos (perfil dos segmentos; 3 clientes e mensagem). Conferido: PPTX exportado pelo PowerPoint, sem texto cortado; HTML sem estouro de caixa no navegador. `python-pptx` incluído no `requirements.txt`. O teste dos 10 segundos precisa de alguém de fora do trabalho.
 - **Passo 7 (15/12):** Anexo A com 7 decisões datadas (3 mudaram depois da correção ou da campanha) e Anexo B com o registro de uso de IA. Pendente do grupo: quem defendeu cada alternativa e outros usos de IA.
+- **Passo 8 (15/12):** `src/board_deck_relatorio.py` gera `relatorios/RELATORIO_TECNICO_FINAL.md`. Achado na redação: na base inteira o efeito do desafio sobre a saída não é significativo (1,2 ponto, p de Holm 0,185); a política se apoia no grupo B (11,4% para 7,6%, IC 1,8 a 5,9), recorte exploratório. Relatório e slides 2, 3 e 4 passaram a dizer isso.

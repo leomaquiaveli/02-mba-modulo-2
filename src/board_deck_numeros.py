@@ -156,7 +156,19 @@ geral = pd.read_parquet(PROC / "campanha_efeito_geral.parquet")
 rec = pd.read_parquet(PROC / "campanha_efeito_recortes.parquet")
 campanha = {"geral": geral.to_dict("records"),
             "recortes_segmento": rec[rec.recorte == "segmento"].to_dict("records"),
+            "grupo_b": rec[(rec.recorte == "situação") & rec.valor.astype(str).str.startswith("B")]
+            .to_dict("records"),
             "origem": [C.format("geral"), C.format("recortes")]}
+
+b_desafio = [r for r in campanha["grupo_b"] if r["desfecho"] == "saiu" and r["braço"] == "desafio"]
+assert len(b_desafio) == 1
+b_desafio = b_desafio[0]
+for chave, col, rot, un in [("controle", "controle %", "Grupo B: saída no controle", "%"),
+                            ("desafio", "tratado %", "Grupo B: saída com desafio", "%"),
+                            ("reducao", "redução p.p.", "Grupo B: redução com desafio", "pontos"),
+                            ("ic_inf", "IC inf", "Grupo B: redução, IC 95% inferior", "pontos"),
+                            ("ic_sup", "IC sup", "Grupo B: redução, IC 95% superior", "pontos")]:
+    reg("campanha_b", chave, rot, round(float(b_desafio[col]), 1), C.format("recortes"), un)
 
 # ---------- 6. saídas versionadas dos notebooks (threshold, ROI e alternativas)
 NB = json.loads((RAIZ / "notebooks" / "05_campanha_e_roi.ipynb").read_text(encoding="utf-8"))
