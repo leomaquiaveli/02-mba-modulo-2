@@ -26,7 +26,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - [x] **1.** `src/board_deck_numeros.py` gera `numeros.json` e `numeros.md` (inclui Fase 6). Reconciliar 2.532 (Fase 1) com 2.517 (professor). Nenhum número digitado à mão.
 - [x] **2.** Slide 2, quem cancela: 6 segmentos descritos como pessoas, antes e depois da correção, faixa "sem treino na janela" e 3 clientes reais (linha, score, segmento, decisão).
 - [x] **3.** Slides 1 e 3: diagnóstico e Caminho A × B, com o alcance real de cada um.
-- [ ] **4.** Slides 4 e 5: recomendação, threshold, marcos das 10 semanas, intervenção por segmento, ROI em 3 cenários, custo de IA e KPIs, mensagem gerada (Fase 6).
+- [x] **4.** Slides 4 e 5: recomendação, threshold, marcos das 10 semanas, intervenção por segmento, ROI em 3 cenários, custo de IA e KPIs, mensagem gerada (Fase 6).
 - [ ] **5.** Slide 6: 3 ou 4 riscos com sinal de alerta, plano B e efeito da premissa mais frágil.
 - [ ] **6.** Deck em HTML e PPTX. Conferência visual e teste dos 10 segundos. Inclui `python-pptx` no `requirements.txt`.
 - [ ] **7.** Anexo A (diário de decisões, 5 a 8 entradas) e Anexo B (registro de uso de IA). Link para `fase5_roi.xlsx`.
@@ -45,6 +45,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 | 15/12 | Bernardo manda seguir para o passo 1 | Script e tabela de números com origem |
 | 15/12 | Bernardo manda seguir para o passo 2 | Slide 2 e três clientes reais |
 | 15/12 | Bernardo manda seguir para o passo 3 | Slides 1 e 3 |
+| 15/12 | Bernardo manda seguir para o passo 4 | Slides 4 e 5 |
 
 ## Registro de execução
 
@@ -52,3 +53,4 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - **Passo 1 (15/12):** `src/board_deck_numeros.py` grava `numeros.json` e `numeros.md` (101 números, só agregados). Conferências contra o enunciado: 14.753 ativos, churn de abril (1.154/14.237) e setembro (714/14.319), 3.389 saídas de junho a setembro (2.271 loja, 1.118 site). Reconciliação: 2.517 (professor) corrige só o fuso; 2.532 (grupo) também remove duplicatas. A planilha `fase5_roi.xlsx` não guarda valores calculados, por isso o ROI é lido das saídas versionadas do notebook 05.
 - **Passo 2 (15/12):** `src/board_deck_slides.py` monta o slide 2 (6 segmentos, faixa "não acordar", antes e depois do Artefato 1) e o anexo dos 3 clientes (linhas 5.457, 2.441 e 2.185 da fila). Prévia em `relatorios/board_deck/slides.md`. A confirmar pelo grupo: critério de valor (margem mensal em risco) e a escolha dos 3 clientes.
 - **Passo 3 (15/12):** slides 1 (diagnóstico) e 3 (Caminho A × B) em `board_deck_slides.py`. Perdas por mês: 924 (média real de 2026), no lugar da aproximação 6,6% × 14.753. Fatos sobre o Strava vêm do enunciado do case.
+- **Passo 4 (15/12):** slides 4 (recomendação, threshold, objeção, marcos) e 5 (intervenção por segmento, ROI em 3 cenários, KPIs, mensagem). A confirmar pelo grupo: recomendação e threshold; alinhar o critério de exclusão da pausa (195 no retrato de 30/09 x projeção de 2.455).

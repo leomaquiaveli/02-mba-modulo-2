@@ -226,6 +226,11 @@ for chave, pad, rot, unidade in [
     m = re.search(pad, saida(51))
     reg("roi", chave, rot, float(m[1]), nb(51), unidade)
 
+for chave, inicio, rot in [
+        ("ganho_desafio_todos", "desafio para todos os elegíveis", "Ganho com desafio para todos os elegíveis (6 meses)"),
+        ("ganho_cupom_top10", "cupom no top 10%, desafio no resto", "Ganho com cupom no top 10% e desafio no resto (6 meses)")]:
+    reg("apostas", chave, rot, linha(25, inicio, 1)[0], nb(25), "R$")
+
 # ---------- 7. Fase 6 (GenAI)
 custos = pd.read_csv(RAIZ / "relatorios" / "exemplos_genai" / "custos_geracao.csv")
 FASE6 = pd.read_parquet(SAIDAS / "fila_retencao_20260930.parquet")

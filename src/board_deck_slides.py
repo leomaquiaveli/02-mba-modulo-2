@@ -186,6 +186,127 @@ def slide3():
 slide1()
 slide3()
 slide2()
+# ---------- slide 4 · recomendação
+def slide4():
+    fase5 = (PASTA.parent / "fase5_roi_resumo.md").read_text(encoding="utf-8")
+    assert "4,0% no controle; 1,1% a 2,1% com mensagem" in fase5
+    mil = lambda v: f"R$ {br(v / 1000, 1)} mil"
+    grupo_b = [r for r in D["campanha"]["geral"] if r["desfecho"] == "saiu" and r["braço"] == "desafio"]
+    assert grupo_b, "campanha: resultado geral do desafio não encontrado"
+    SLIDES.append({
+        "n": 4,
+        "pergunta": "O que vocês propõem?",
+        "titulo": "Agir antes com o desafio, sem desconto, e testar no cancelamento antes de investir",
+        "blocos": [
+            {"tipo": "lista", "titulo": "Três argumentos", "itens": [
+                f"O desafio tem efeito medido em sorteio e custa só o envio: {mil(n('apostas.b_receita'))} "
+                f"preservados em 6 meses, alcançando {br(n('fila.elegiveis'))}.",
+                f"Cupom não entra: no top 10% ele baixa o ganho de {mil(n('apostas.ganho_desafio_todos'))} para "
+                f"{mil(n('apostas.ganho_cupom_top10'))}.",
+                "Mensagem pode acordar quem estava parado: \"Sem treino na janela\" e \"Afastando-se\" ficam de fora.",
+            ]},
+            {"tipo": "tabela", "cab": ["Camada", "Quem", "O quê"], "linhas": [
+                ["Base", f"{br(n('fila.elegiveis'))} elegíveis: {br(n('fila.trilha_desafio'))} recebem e "
+                         f"{br(n('fila.trilha_sem_mensagem_controle_'))} ficam sem mensagem, para medir",
+                 "Desafio por push e e-mail"],
+                ["Alto toque (teste)", f"Risco a partir de {br(n('threshold.top10_corte'), 1)}% (top 10%): "
+                                       f"{br(n('fila.teste_cs'))} com CS e {br(n('fila.teste_controle'))} em controle",
+                 "Contato do CS"],
+                ["Teste no cancelamento", "Quem desliga a renovação, metade em controle",
+                 "Pausa na tela do site e push no intervalo da loja"],
+                ["Fora", f"{br(n('fila.trilha_sem_contato'))} parados e {br(n('fila.trilha_pagamento'))} com "
+                         f"cobrança recusada", "Nenhuma mensagem; os recusados vão para recuperação de pagamento"],
+            ]},
+            {"tipo": "destaque", "titulo": "Threshold e preço do erro",
+             "texto": f"No top 10%, {br(n('threshold.top10_precisao'), 1)}% dos apontados saíram e o corte pegou "
+                      f"{br(n('threshold.top10_recall'), 1)}% das saídas (controle de 31/07). Aceitamos deixar a maior "
+                      f"parte das saídas fora do alto toque: o CS custa R$ 18 por contato e todos os elegíveis já "
+                      f"recebem o desafio. O top 20% mediria melhor, mas passaria a capacidade do CS."},
+            {"tipo": "destaque", "titulo": "A objeção mais forte: agir antes gasta contato com quem ficaria de qualquer jeito",
+             "texto": "Sem oferta, o contato custa o envio. E esperar o cancelamento não se mostrou melhor: entre quem "
+                      "já tinha desligado, 4,0% religaram no controle e 1,1% a 2,1% com mensagem."},
+            {"tipo": "tabela", "cab": ["Marco (nov. e dez.)", "O que estará pronto"], "linhas": [
+                ["Semana 2", "Base pontuada de novo, envios rodando, custo de IA medido; parar se os contatados desligarem mais"],
+                ["Semana 6", "Leitura do teste de pausa; encerrar se não reverter mais que o controle"],
+                ["Semana 8", "Saída do grupo B contra o controle e efeito do CS"],
+                ["Semana 10", "Payback e decisão: manter, ajustar ou parar"],
+            ]},
+        ],
+        "rodape": "O efeito do desafio é o medido numa campanha só (51 dias). CS e pausa são hipóteses em teste. "
+                  "Recomendação proposta pela análise; a decisão é do grupo.",
+        "fontes": ["notebooks/05_campanha_e_roi.ipynb (células 25, 29, 33, 40); relatorios/fase5_roi_resumo.md"],
+    })
+
+
+# ---------- slide 5 · plano, ROI e métricas
+def slide5():
+    mil = lambda v: f"R$ {br(v / 1000, 1)} mil"
+    fase6 = (PASTA.parent / "fase6_genai_comunicacao.md").read_text(encoding="utf-8")
+    revisada = re.search(r"\| Indoor \| ([^|]+) \| ([^|]+) \| ([^|]+) \|", fase6)
+    assert revisada, "fase6: mensagem revisada de Indoor não encontrada"
+    exemplos = json.loads((PASTA.parent / "exemplos_genai" / "mensagens_geradas.json").read_text(encoding="utf-8"))
+    indoor = next(e for e in exemplos["exemplos"] if e["briefing"].get("segmento") == "Regulares do app · indoor")
+    cliente = next(c for c in D["clientes"] if c["segmento"] == "Regulares do app · indoor")
+    cen = ["pessimista", "realista", "otimista"]
+    linha = lambda rot, chave, f: [rot] + [f(n(f"roi.{chave}_{c}")) for c in cen]
+    SLIDES.append({
+        "n": 5,
+        "pergunta": "Quanto custa, quanto volta e como acompanhamos?",
+        "titulo": f"Custa {mil(n('roi.custo_total_realista'))} em dois meses e preserva "
+                  f"{mil(n('roi.receita_realista'))} no cenário realista; só o desafio já paga",
+        "blocos": [
+            {"tipo": "tabela",
+             "cab": ["Segmento", "Sinal e gatilho", "Canal e oferta", "Resposta esperada"],
+             "linhas": [
+                 ["Recém-chegados", "Hábito frágil; renovação no prazo de 60 dias", "Push e e-mail: desafio, primeiro passo", "Até a semana 8"],
+                 ["Regulares · ar livre", "Elegível do grupo B", "Push e e-mail: desafio, nova rota", "Até a semana 8"],
+                 ["Regulares · indoor", "Elegível do grupo B", "Push e e-mail: desafio, variar o treino", "Até a semana 8"],
+                 ["Regulares do relógio", "Elegível do grupo B", "Push e e-mail: desafio ligado ao relógio", "Até a semana 8"],
+                 ["Top 10% de risco (qualquer um acima)", f"Risco a partir de {br(n('threshold.top10_corte'), 1)}%",
+                  "CS (teste) além do desafio", "Semana 8"],
+                 ["Desligou a renovação", "Aviso de renovação desligada", "Site: tela de pausa. Loja: push de pausa (teste)", "Semana 6"],
+                 ["Afastando-se e Sem treino", "Parados", "Nenhuma mensagem; testar à parte depois", "-"],
+             ]},
+            {"tipo": "tabela", "cab": ["Novembro e dezembro"] + [c.capitalize() for c in cen], "linhas": [
+                linha("Saídas evitadas", "saidas_evitadas", lambda v: br(v)),
+                linha("Receita preservada (6 meses)", "receita", mil),
+                linha("Custo total", "custo_total", mil),
+                linha("Ganho líquido", "ganho", mil),
+                linha("ROI (ganho ÷ custo)", "roi", lambda v: f"{br(v, 1)}x"),
+                linha("Payback", "payback", lambda v: f"{br(v)} " + ("mês" if v == 1 else "meses")),
+            ]},
+            {"tipo": "destaque", "titulo": "Custo e orçamento (realista)",
+             "texto": f"CS {mil(n('roi.custo_cs_realista'))}, infraestrutura {mil(n('roi.custo_infra_realista'))}, IA "
+                      f"R$ {br(n('roi.custo_ia_realista'))} e envios R$ {br(n('roi.custo_envios_realista'))}: "
+                      f"{mil(n('roi.custo_mes_realista'))} por mês, dentro de {mil(n('case.orcamento'))}. Só com o "
+                      f"efeito medido o ganho é {mil(n('roi.so_desafio'))}; o plano se paga com o desafio a partir de "
+                      f"{br(n('roi.break_even'), 1)}% de redução da saída."},
+            {"tipo": "lista", "titulo": "Métricas e gatilhos", "itens": [
+                "Saída do grupo B contra o controle: meta de 4 pontos; alerta abaixo de 2 (semana 8).",
+                "Desligamento da renovação, contatados x controle: parar se os contatados desligarem mais (semanas 2 e 4).",
+                "Reversão pela pausa: 5 pontos a mais; encerrar se não passar do controle (semana 6).",
+                "Efeito do CS: precisa de 11 pontos para se pagar (semana 8).",
+                "Churn do grupo B (mensal) e payback em até 2 meses; reavaliação do plano na semana 10.",
+            ]},
+            {"tipo": "destaque",
+             "titulo": f"Mensagem do app para o cliente da linha {br(cliente['linha_da_fila'])} "
+                       f"(Regulares indoor, score {br(cliente['score_60d_pct'], 1)}%)",
+             "texto": f"Gerada (push): \"{indoor['mensagens']['push']}\" Revisada para uso (push): "
+                      f"\"{revisada[1].strip()}\" E-mail: \"{revisada[3].strip()}\" O texto adaptado ou o padrão "
+                      f"sai do sorteio do teste A/B; nada foi disparado."},
+        ],
+        "rodape": "Premissas do grupo: efeito do CS (+5 p.p.) e da pausa (+5 p.p.) no realista, IA a US$ 2 e US$ 10 "
+                  "por milhão de tokens, R$ 500/mês de infraestrutura. A geração atual roda em modelo local, sem "
+                  "tarifa; a premissa de R$ 116 fica até definir o modelo de produção. "
+                  f"Alcance da pausa: a projeção de {br(n('apostas.a_alcance'))} inclui fluxo futuro; no retrato de 30/09, "
+                  f"com as exclusões, são {br(n('genai.pausa_elegiveis'))} (critérios a alinhar). Planilha com fórmulas: "
+                  "relatorios/fase5_roi.xlsx.",
+        "fontes": ["notebooks/05_campanha_e_roi.ipynb (célula 49); notebooks/06 e relatorios/fase6_genai_comunicacao.md"],
+    })
+
+
+slide4()
+slide5()
 
 # ---------- gravação
 SLIDES.sort(key=lambda s: s["n"])

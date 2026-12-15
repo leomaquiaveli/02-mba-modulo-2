@@ -687,6 +687,20 @@
    "unidade": "%",
    "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
   },
+  "apostas.ganho_desafio_todos": {
+   "secao": "apostas",
+   "rotulo": "Ganho com desafio para todos os elegíveis (6 meses)",
+   "valor": 44103.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 25"
+  },
+  "apostas.ganho_cupom_top10": {
+   "secao": "apostas",
+   "rotulo": "Ganho com cupom no top 10% e desafio no resto (6 meses)",
+   "valor": 24194.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 25"
+  },
   "genai.ab_padrao": {
    "secao": "genai",
    "rotulo": "Teste A/B de texto: braço padrão",

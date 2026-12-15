@@ -134,6 +134,8 @@ Arquivo gerado por `src/board_deck_numeros.py`. Não editar à mão.
 | `apostas.b_alcance` | Caminho B: alcance | 6.517 | pessoas | notebooks/05_campanha_e_roi.ipynb, saída da célula 43 |
 | `apostas.b_receita` | Caminho B: receita preservada com o efeito medido | 44.168 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 43 |
 | `apostas.a_alcance_site` | Caminho A: alcance com tela própria (site) | 584 | pessoas | notebooks/05_campanha_e_roi.ipynb, saída da célula 43 |
+| `apostas.ganho_desafio_todos` | Ganho com desafio para todos os elegíveis (6 meses) | 44.103 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 25 |
+| `apostas.ganho_cupom_top10` | Ganho com cupom no top 10% e desafio no resto (6 meses) | 24.194 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 25 |
 
 ## genai
 
