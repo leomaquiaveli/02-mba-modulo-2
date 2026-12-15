@@ -147,14 +147,14 @@ Arquivo gerado por `src/board_deck_numeros.py`. Não editar à mão.
 
 Origem: `dados/processados/segmentos_20260930.parquet`, `segmentos_20260731.parquet` (churn real) e `saidas/scores_20260930.parquet`.
 
-| segmento | pagantes | pct_base | pct_anual | pct_loja | tempo_casa_mediano_meses | idade_mediana | canal_aquisicao_principal | canal_aquisicao_pct | motivacao_principal | treinos_mes_mediana | dias_desde_ult_treino_mediana | pct_ar_livre | pct_relogio | churn_real_60d_pct | prob_media_60d_pct | saidas_esperadas_60d |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Regulares do relógio | 3756 | 25.5 | 49 | 71 | 10.1 | 47 | organico | 32 | saude_clinica | 10.3 | 2 | 52 | 78 | 7.6 | 8.4 | 317 |
-| Regulares do app · ar livre | 3540 | 24.0 | 52 | 71 | 10.0 | 47 | organico | 32 | desempenho | 10.7 | 1 | 80 | 0 | 8.0 | 8.8 | 310 |
-| Regulares do app · indoor | 2756 | 18.7 | 49 | 70 | 9.8 | 47 | organico | 31 | bem_estar | 9.7 | 2 | 15 | 0 | 6.5 | 7.7 | 213 |
-| Afastando-se | 2246 | 15.2 | 87 | 69 | 9.0 | 47 | organico | 32 | desempenho | 1.0 | 23 | 66 | 33 | 20.6 | 20.9 | 470 |
-| Recém-chegados em ritmo de subida | 1718 | 11.6 | 44 | 70 | 0.9 | 46 | organico | 29 | peso_estetica | 4.0 | 1 | 53 | 28 | 9.7 | 11.1 | 190 |
-| Sem treino na janela | 737 | 5.0 | 100 | 70 | 15.7 | 47 | organico | 30 | desempenho | 0.0 | 92 | - | - | 19.0 | 16.0 | 118 |
+| segmento | pagantes | pct_base | pct_anual | pct_loja | tempo_casa_mediano_meses | idade_mediana | canal_aquisicao_principal | canal_aquisicao_pct | motivacao_principal | treinos_mes_mediana | dias_desde_ult_treino_mediana | pct_ar_livre | pct_relogio | churn_real_60d_pct | prob_media_60d_pct | saidas_esperadas_60d | margem_mensal_em_risco |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Regulares do relógio | 3756 | 25.5 | 49 | 71 | 10.1 | 47 | organico | 32 | saude_clinica | 10.3 | 2 | 52 | 78 | 7.6 | 8.4 | 317 | 9470 |
+| Regulares do app · ar livre | 3540 | 24.0 | 52 | 71 | 10.0 | 47 | organico | 32 | desempenho | 10.7 | 1 | 80 | 0 | 8.0 | 8.8 | 310 | 9253 |
+| Regulares do app · indoor | 2756 | 18.7 | 49 | 70 | 9.8 | 47 | organico | 31 | bem_estar | 9.7 | 2 | 15 | 0 | 6.5 | 7.7 | 213 | 6348 |
+| Afastando-se | 2246 | 15.2 | 87 | 69 | 9.0 | 47 | organico | 32 | desempenho | 1.0 | 23 | 66 | 33 | 20.6 | 20.9 | 470 | 9743 |
+| Recém-chegados em ritmo de subida | 1718 | 11.6 | 44 | 70 | 0.9 | 46 | organico | 29 | peso_estetica | 4.0 | 1 | 53 | 28 | 9.7 | 11.1 | 190 | 5785 |
+| Sem treino na janela | 737 | 5.0 | 100 | 70 | 15.7 | 47 | organico | 30 | desempenho | 0.0 | 92 | - | - | 19.0 | 16.0 | 118 | 2134 |
 
 ## Treinos em setembro por pagante: variantes de contagem
 
@@ -165,3 +165,13 @@ A correção do professor cita 2.517 pagantes com 1 a 4 treinos; a Fase 1 regist
 | bruto, sem ajuste de fuso | 1.696 | 2.519 | 10.538 |
 | bruto, com o fuso do Garmin corrigido | 1.698 | 2.517 | 10.538 |
 | limpo (fuso + duplicatas), usado pelo grupo | 1.698 | 2.532 | 10.523 |
+
+## Três clientes reais
+
+Origem: `saidas/fila_retencao_20260930.parquet` (linha 1 é a primeira linha do arquivo).
+
+| linha_da_fila | score_60d_pct | segmento | corte | acao | regra_de_escolha |
+|---|---|---|---|---|---|
+| 5.457 | 47,9 | Regulares do app · ar livre | dentro | desafio por push e e-mail, mais contato do CS (teste) | maior risco no braço com CS |
+| 2.441 | 10,4 | Regulares do app · indoor | fora (abaixo do corte) | desafio por push e e-mail | risco mediano entre quem recebe só o desafio |
+| 2.185 | 53 | Afastando-se | fora (segmento excluído) | nenhuma mensagem | maior risco entre os que ficam sem contato |

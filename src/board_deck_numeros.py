@@ -103,6 +103,10 @@ assert len(canais_site) == 2, canais_site
 x = seg.merge(sc[["user_id", "prob_churn_60d", "grupo"]], on="user_id", validate="1:1")
 assert len(x) == 14753
 x["loja"] = x.canal_cobranca.isin(["app_store", "google_play"])
+# margem mensal líquida por pagante: mensalidade líquida (premissas.md) ou anuidade/12 sem a taxa do canal
+TAXA = {"app_store": 0.15, "google_play": 0.15, "web_cartao": 0.035, "web_pix": 0.0099}
+x["margem_mes"] = np.where(x.plano_atual == "anual", 299.90 * (1 - x.canal_cobranca.map(TAXA)) / 12,
+                           x.canal_cobranca.map(margem)) - 4.20
 segmentos = []
 for nome, g in x.groupby("segmento"):
     real = s31[s31.segmento == nome].churn_60d
@@ -124,6 +128,7 @@ for nome, g in x.groupby("segmento"):
         "churn_real_60d_pct": round(float(real.mean()) * 100, 1),
         "prob_media_60d_pct": round(float(g.prob_churn_60d.mean()) * 100, 1),
         "saidas_esperadas_60d": round(float(g.prob_churn_60d.sum())),
+        "margem_mensal_em_risco": round(float((g.prob_churn_60d * g.margem_mes).sum())),
     })
 segmentos.sort(key=lambda s: -s["pagantes"])
 assert sum(s["pagantes"] for s in segmentos) == 14753
@@ -261,11 +266,36 @@ variantes = {
 assert variantes["bruto, com o fuso do Garmin corrigido"]["1 a 4"] == 2517
 assert variantes["limpo (fuso + duplicatas), usado pelo grupo"]["1 a 4"] == 2532
 
-# ---------- gravação
-DESTINO.mkdir(parents=True, exist_ok=True)
+# ---------- 9. três clientes reais da fila de 30/09 (só linha, score, segmento e decisão)
+f = fila.reset_index(drop=True)
+assert f.user_id.is_unique
+corte = NUM["threshold.top10_corte"]["valor"] / 100
+
+
+def cliente(linhas, regra, acao):
+    i = linhas.index[0]
+    r = f.loc[i]
+    return {"linha_da_fila": int(i) + 1, "score_60d_pct": round(float(r.prob_churn_60d) * 100, 1),
+            "segmento": r.segmento, "corte": "dentro" if (r.elegivel and r.prob_churn_60d >= corte) else
+            ("fora (abaixo do corte)" if r.elegivel else "fora (segmento excluído)"),
+            "acao": acao, "regra_de_escolha": regra}
+
+
+ordem = f.sort_values("prob_churn_60d", ascending=False, kind="stable")
+meio = f[(f.trilha == "desafio") & (f.teste_alto_toque == "fora")].sort_values("prob_churn_60d", kind="stable")
+clientes = [
+    cliente(ordem[ordem.teste_alto_toque == "cs"], "maior risco no braço com CS",
+            "desafio por push e e-mail, mais contato do CS (teste)"),
+    cliente(meio.iloc[[len(meio) // 2]], "risco mediano entre quem recebe só o desafio",
+            "desafio por push e e-mail"),
+    cliente(ordem[ordem.trilha == "sem contato"], "maior risco entre os que ficam sem contato",
+            "nenhuma mensagem"),
+]
+
+# ---------- gravaçãoDESTINO.mkdir(parents=True, exist_ok=True)
 pacote = {"data_de_corte": "2026-09-30", "numeros": NUM, "segmentos": segmentos,
           "mensal": mensal.round(2).to_dict("records"), "campanha": campanha,
-          "reconciliacao_setembro": variantes}
+          "reconciliacao_setembro": variantes, "clientes": clientes}
 (DESTINO / "numeros.json").write_text(json.dumps(pacote, ensure_ascii=False, indent=1, default=float) + "\n",
                                       encoding="utf-8", newline="\n")
 
@@ -294,6 +324,10 @@ md += ["", "## Treinos em setembro por pagante: variantes de contagem", "",
        "treino gravadas pelo app e pelo relógio, e é o valor adotado pelo grupo.", "",
        "| Variante | 0 | 1 a 4 | 5 ou mais |", "|---|---:|---:|---:|"]
 md += [f"| {k} | {br(v['0'])} | {br(v['1 a 4'])} | {br(v['5 ou mais'])} |" for k, v in variantes.items()]
+md += ["", "## Três clientes reais", "",
+       "Origem: `saidas/fila_retencao_20260930.parquet` (linha 1 é a primeira linha do arquivo).", "",
+       "| " + " | ".join(clientes[0]) + " |", "|" + "---|" * len(clientes[0])]
+md += ["| " + " | ".join(br(v) if not isinstance(v, str) else v for v in c.values()) + " |" for c in clientes]
 (DESTINO / "numeros.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
 
 print(f"{len(NUM)} números gravados em relatorios/board_deck/")

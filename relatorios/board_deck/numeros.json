@@ -727,7 +727,8 @@
    "pct_relogio": 78,
    "churn_real_60d_pct": 7.6,
    "prob_media_60d_pct": 8.4,
-   "saidas_esperadas_60d": 317
+   "saidas_esperadas_60d": 317,
+   "margem_mensal_em_risco": 9470
   },
   {
    "segmento": "Regulares do app · ar livre",
@@ -746,7 +747,8 @@
    "pct_relogio": 0,
    "churn_real_60d_pct": 8.0,
    "prob_media_60d_pct": 8.8,
-   "saidas_esperadas_60d": 310
+   "saidas_esperadas_60d": 310,
+   "margem_mensal_em_risco": 9253
   },
   {
    "segmento": "Regulares do app · indoor",
@@ -765,7 +767,8 @@
    "pct_relogio": 0,
    "churn_real_60d_pct": 6.5,
    "prob_media_60d_pct": 7.7,
-   "saidas_esperadas_60d": 213
+   "saidas_esperadas_60d": 213,
+   "margem_mensal_em_risco": 6348
   },
   {
    "segmento": "Afastando-se",
@@ -784,7 +787,8 @@
    "pct_relogio": 33,
    "churn_real_60d_pct": 20.6,
    "prob_media_60d_pct": 20.9,
-   "saidas_esperadas_60d": 470
+   "saidas_esperadas_60d": 470,
+   "margem_mensal_em_risco": 9743
   },
   {
    "segmento": "Recém-chegados em ritmo de subida",
@@ -803,7 +807,8 @@
    "pct_relogio": 28,
    "churn_real_60d_pct": 9.7,
    "prob_media_60d_pct": 11.1,
-   "saidas_esperadas_60d": 190
+   "saidas_esperadas_60d": 190,
+   "margem_mensal_em_risco": 5785
   },
   {
    "segmento": "Sem treino na janela",
@@ -822,7 +827,8 @@
    "pct_relogio": null,
    "churn_real_60d_pct": 19.0,
    "prob_media_60d_pct": 16.0,
-   "saidas_esperadas_60d": 118
+   "saidas_esperadas_60d": 118,
+   "margem_mensal_em_risco": 2134
   }
  ],
  "mensal": [
@@ -1503,5 +1509,31 @@
    "1 a 4": 2532,
    "5 ou mais": 10523
   }
- }
+ },
+ "clientes": [
+  {
+   "linha_da_fila": 5457,
+   "score_60d_pct": 47.9,
+   "segmento": "Regulares do app · ar livre",
+   "corte": "dentro",
+   "acao": "desafio por push e e-mail, mais contato do CS (teste)",
+   "regra_de_escolha": "maior risco no braço com CS"
+  },
+  {
+   "linha_da_fila": 2441,
+   "score_60d_pct": 10.4,
+   "segmento": "Regulares do app · indoor",
+   "corte": "fora (abaixo do corte)",
+   "acao": "desafio por push e e-mail",
+   "regra_de_escolha": "risco mediano entre quem recebe só o desafio"
+  },
+  {
+   "linha_da_fila": 2185,
+   "score_60d_pct": 53.0,
+   "segmento": "Afastando-se",
+   "corte": "fora (segmento excluído)",
+   "acao": "nenhuma mensagem",
+   "regra_de_escolha": "maior risco entre os que ficam sem contato"
+  }
+ ]
 }
