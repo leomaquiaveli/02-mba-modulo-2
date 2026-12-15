@@ -28,7 +28,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - [x] **3.** Slides 1 e 3: diagnóstico e Caminho A × B, com o alcance real de cada um.
 - [x] **4.** Slides 4 e 5: recomendação, threshold, marcos das 10 semanas, intervenção por segmento, ROI em 3 cenários, custo de IA e KPIs, mensagem gerada (Fase 6).
 - [x] **5.** Slide 6: 3 ou 4 riscos com sinal de alerta, plano B e efeito da premissa mais frágil.
-- [ ] **6.** Deck em HTML e PPTX. Conferência visual e teste dos 10 segundos. Inclui `python-pptx` no `requirements.txt`.
+- [x] **6.** Deck em HTML e PPTX. Conferência visual e teste dos 10 segundos. Inclui `python-pptx` no `requirements.txt`.
 - [ ] **7.** Anexo A (diário de decisões, 5 a 8 entradas) e Anexo B (registro de uso de IA). Link para `fase5_roi.xlsx`.
 - [ ] **8.** `RELATORIO_TECNICO_FINAL.md`: tom objetivo, sem emojis, cada número com seu notebook.
 - [ ] **9.** Revisão contra a Correção G04 e o checklist do guia.
@@ -47,6 +47,7 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 | 15/12 | Bernardo manda seguir para o passo 3 | Slides 1 e 3 |
 | 15/12 | Bernardo manda seguir para o passo 4 | Slides 4 e 5 |
 | 15/12 | Bernardo manda seguir para o passo 5 | Slide 6 |
+| 15/12 | Bernardo manda seguir para o passo 6 | Deck em HTML e PPTX |
 
 ## Registro de execução
 
@@ -56,3 +57,4 @@ Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo
 - **Passo 3 (15/12):** slides 1 (diagnóstico) e 3 (Caminho A × B) em `board_deck_slides.py`. Perdas por mês: 924 (média real de 2026), no lugar da aproximação 6,6% × 14.753. Fatos sobre o Strava vêm do enunciado do case.
 - **Passo 4 (15/12):** slides 4 (recomendação, threshold, objeção, marcos) e 5 (intervenção por segmento, ROI em 3 cenários, KPIs, mensagem). A confirmar pelo grupo: recomendação e threshold; alinhar o critério de exclusão da pausa (195 no retrato de 30/09 x projeção de 2.455).
 - **Passo 5 (15/12):** slide 6 com 4 riscos (impacto em R$, sinal de alerta, plano B) e a premissa mais frágil (efeito do desafio). A conferir antes do lançamento: LGPD e disponibilidade da pausa nas lojas.
+- **Passo 6 (15/12):** `src/board_deck_render.py` gera `deck.html` e `deck.pptx` com as mesmas caixas: 6 slides e 2 anexos (perfil dos segmentos; 3 clientes e mensagem). Conferido: PPTX exportado pelo PowerPoint, sem texto cortado; HTML sem estouro de caixa no navegador. `python-pptx` incluído no `requirements.txt`. O teste dos 10 segundos precisa de alguém de fora do trabalho.
