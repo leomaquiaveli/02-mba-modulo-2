@@ -142,3 +142,22 @@ _Premissas do grupo: efeito do CS (+5 p.p.) e da pausa (+5 p.p.) no realista, IA
 
 Fontes: notebooks/05_campanha_e_roi.ipynb (célula 49); notebooks/06 e relatorios/fase6_genai_comunicacao.md
 
+## Slide 6 · O que pode dar errado e qual é o plano B?
+
+**Mesmo com metade do efeito do desafio, o plano ainda ganha R$ 26,9 mil**
+
+| Risco | Impacto no ganho realista | Sinal de alerta | Plano B |
+|---|---|---|---|
+| O desafio render menos que na campanha de agosto | Ganho cai de R$ 46,8 mil para R$ 25,4 mil no limite inferior do intervalo | Semana 8: menos de 2 pontos contra o controle | Cortar o CS, manter o desafio (custo quase zero) e testar o texto adaptado |
+| A mensagem acordar quem ficaria | Pode zerar o ganho do contato; na campanha, parados reagiram mal | Semanas 2 e 4: contatados desligam a renovação mais que o controle | Parar os envios do segmento afetado e ampliar a lista de exclusão |
+| A operação executar só parte da fila | Ganho cai de R$ 46,8 mil para R$ 22,9 mil | Semana 2: envios abaixo do previsto | Priorizar do maior risco para o menor |
+| O modelo envelhecer (dado de 30/09) | Com saída do grupo B entre 11% e 16%, o ganho vai de R$ 39,0 mil a R$ 53,5 mil | Saída do controle fora dessa faixa | Pontuar de novo antes de cada envio e recalibrar o nível |
+
+**A premissa mais frágil.** O efeito do desafio vem de uma única campanha, de 51 dias. O plano se paga com ele a partir de 5,9% de redução da saída (medido: 33%). CS e pausa sem efeito reduzem o ganho para R$ 32,7 mil.
+
+**Por que estes quatro.** São os que mudam a decisão ou o ganho. O preço da IA ficou de fora: dez vezes mais caro quase não altera o resultado. LGPD e disponibilidade da pausa nas lojas são condições para lançar, a conferir antes do primeiro envio.
+
+_Sensibilidade do cenário realista, uma premissa por vez. O controle de 10% sem mensagem é o que permite ver os alertas._
+
+Fontes: notebooks/05_campanha_e_roi.ipynb (célula 51); relatorios/fase5_roi_resumo.md
+

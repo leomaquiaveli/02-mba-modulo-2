@@ -231,6 +231,16 @@ for chave, inicio, rot in [
         ("ganho_cupom_top10", "cupom no top 10%, desafio no resto", "Ganho com cupom no top 10% e desafio no resto (6 meses)")]:
     reg("apostas", chave, rot, linha(25, inicio, 1)[0], nb(25), "R$")
 
+# sensibilidade do ganho realista (cada premissa em um extremo)
+for chave, inicio, col, rot in [
+        ("desafio_ic_inferior", "efeito do desafio: limite inferior / superior do IC", 0, "Ganho com o efeito do desafio no limite inferior do IC"),
+        ("desafio_metade", "efeito do desafio: metade / medido", 0, "Ganho com metade do efeito do desafio"),
+        ("metade_fila", "execução: metade da fila / toda", 0, "Ganho executando metade da fila"),
+        ("saida_11", "nível de saída do grupo B: 11% / 16% (base 13,7%)", 0, "Ganho com saída do grupo B em 11%"),
+        ("saida_16", "nível de saída do grupo B: 11% / 16% (base 13,7%)", 1, "Ganho com saída do grupo B em 16%")]:
+    v = linha(51, inicio, 3)          # extremo 1, extremo 2, amplitude
+    reg("sensibilidade", chave, rot, v[col], nb(51), "R$")
+
 # ---------- 7. Fase 6 (GenAI)
 custos = pd.read_csv(RAIZ / "relatorios" / "exemplos_genai" / "custos_geracao.csv")
 FASE6 = pd.read_parquet(SAIDAS / "fila_retencao_20260930.parquet")

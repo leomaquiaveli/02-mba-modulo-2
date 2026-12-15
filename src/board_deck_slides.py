@@ -308,6 +308,55 @@ def slide5():
 slide4()
 slide5()
 
+# ---------- slide 6 · riscos e plano B
+def slide6():
+    fase5 = (PASTA.parent / "fase5_roi_resumo.md").read_text(encoding="utf-8")
+    assert "51 dias" in fase5 and "medida: 33%" in fase5
+    mil = lambda v: f"R$ {br(v / 1000, 1)} mil"
+    base = n("roi.ganho_realista")
+    cai = lambda v: f"Ganho cai de {mil(base)} para {mil(v)}"
+    SLIDES.append({
+        "n": 6,
+        "pergunta": "O que pode dar errado e qual é o plano B?",
+        "titulo": f"Mesmo com metade do efeito do desafio, o plano ainda ganha "
+                  f"{mil(n('sensibilidade.desafio_metade'))}",
+        "blocos": [
+            {"tipo": "tabela", "cab": ["Risco", "Impacto no ganho realista", "Sinal de alerta", "Plano B"], "linhas": [
+                ["O desafio render menos que na campanha de agosto",
+                 f"{cai(n('sensibilidade.desafio_ic_inferior'))} no limite inferior do intervalo",
+                 "Semana 8: menos de 2 pontos contra o controle",
+                 "Cortar o CS, manter o desafio (custo quase zero) e testar o texto adaptado"],
+                ["A mensagem acordar quem ficaria",
+                 "Pode zerar o ganho do contato; na campanha, parados reagiram mal",
+                 "Semanas 2 e 4: contatados desligam a renovação mais que o controle",
+                 "Parar os envios do segmento afetado e ampliar a lista de exclusão"],
+                ["A operação executar só parte da fila",
+                 cai(n("sensibilidade.metade_fila")),
+                 "Semana 2: envios abaixo do previsto",
+                 "Priorizar do maior risco para o menor"],
+                ["O modelo envelhecer (dado de 30/09)",
+                 f"Com saída do grupo B entre 11% e 16%, o ganho vai de {mil(n('sensibilidade.saida_11'))} a "
+                 f"{mil(n('sensibilidade.saida_16'))}",
+                 "Saída do controle fora dessa faixa",
+                 "Pontuar de novo antes de cada envio e recalibrar o nível"],
+            ]},
+            {"tipo": "destaque", "titulo": "A premissa mais frágil",
+             "texto": f"O efeito do desafio vem de uma única campanha, de 51 dias. O plano se paga com ele a partir de "
+                      f"{br(n('roi.break_even'), 1)}% de redução da saída (medido: 33%). CS e pausa sem efeito "
+                      f"reduzem o ganho para {mil(n('roi.so_desafio'))}."},
+            {"tipo": "destaque", "titulo": "Por que estes quatro",
+             "texto": "São os que mudam a decisão ou o ganho. O preço da IA ficou de fora: dez vezes mais caro quase "
+                      "não altera o resultado. LGPD e disponibilidade da pausa nas lojas são condições para lançar, a "
+                      "conferir antes do primeiro envio."},
+        ],
+        "rodape": "Sensibilidade do cenário realista, uma premissa por vez. O controle de 10% sem mensagem é o que "
+                  "permite ver os alertas.",
+        "fontes": ["notebooks/05_campanha_e_roi.ipynb (célula 51); relatorios/fase5_roi_resumo.md"],
+    })
+
+
+slide6()
+
 # ---------- gravação
 SLIDES.sort(key=lambda s: s["n"])
 (PASTA / "slides.json").write_text(json.dumps(SLIDES, ensure_ascii=False, indent=1) + "\n",

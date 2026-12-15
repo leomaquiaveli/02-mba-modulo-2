@@ -701,6 +701,41 @@
    "unidade": "R$",
    "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 25"
   },
+  "sensibilidade.desafio_ic_inferior": {
+   "secao": "sensibilidade",
+   "rotulo": "Ganho com o efeito do desafio no limite inferior do IC",
+   "valor": 25440.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
+  },
+  "sensibilidade.desafio_metade": {
+   "secao": "sensibilidade",
+   "rotulo": "Ganho com metade do efeito do desafio",
+   "valor": 26935.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
+  },
+  "sensibilidade.metade_fila": {
+   "secao": "sensibilidade",
+   "rotulo": "Ganho executando metade da fila",
+   "valor": 22906.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
+  },
+  "sensibilidade.saida_11": {
+   "secao": "sensibilidade",
+   "rotulo": "Ganho com saída do grupo B em 11%",
+   "valor": 38977.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
+  },
+  "sensibilidade.saida_16": {
+   "secao": "sensibilidade",
+   "rotulo": "Ganho com saída do grupo B em 16%",
+   "valor": 53485.0,
+   "unidade": "R$",
+   "origem": "notebooks/05_campanha_e_roi.ipynb, saída da célula 51"
+  },
   "genai.ab_padrao": {
    "secao": "genai",
    "rotulo": "Teste A/B de texto: braço padrão",

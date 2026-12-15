@@ -137,6 +137,16 @@ Arquivo gerado por `src/board_deck_numeros.py`. Não editar à mão.
 | `apostas.ganho_desafio_todos` | Ganho com desafio para todos os elegíveis (6 meses) | 44.103 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 25 |
 | `apostas.ganho_cupom_top10` | Ganho com cupom no top 10% e desafio no resto (6 meses) | 24.194 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 25 |
 
+## sensibilidade
+
+| Chave | Número | Valor | Unidade | Origem |
+|---|---|---:|---|---|
+| `sensibilidade.desafio_ic_inferior` | Ganho com o efeito do desafio no limite inferior do IC | 25.440 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 51 |
+| `sensibilidade.desafio_metade` | Ganho com metade do efeito do desafio | 26.935 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 51 |
+| `sensibilidade.metade_fila` | Ganho executando metade da fila | 22.906 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 51 |
+| `sensibilidade.saida_11` | Ganho com saída do grupo B em 11% | 38.977 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 51 |
+| `sensibilidade.saida_16` | Ganho com saída do grupo B em 16% | 53.485 | R$ | notebooks/05_campanha_e_roi.ipynb, saída da célula 51 |
+
 ## genai
 
 | Chave | Número | Valor | Unidade | Origem |
