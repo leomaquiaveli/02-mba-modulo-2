@@ -1,0 +1,48 @@
+# Frente 4 · Board Deck e relatório técnico final (Issue #5): plano e registro
+
+Branch de trabalho: `artefatos-bernardo2`. Execução local, um commit por passo. Nada é enviado ao repositório sem acordo do grupo. Se o grupo concordar, este arquivo vira a descrição do PR e é removido na abertura dele.
+
+## Premissas
+
+- **Fontes permitidas:** somente o que o grupo construiu a partir das Issues e que está na `develop` (Fases 1 a 6, notebooks 01 a 06, `src/`, `decisoes.md`, `relatorios/`). Nada anterior à reconstrução de 12/12.
+- **Fases 1 a 4 são válidas** (decisão do Bernardo, 15/12). O PR #9 (Fase 6, GenAI) foi aprovado e entrou na `develop`.
+- **Frase de 24/11 e threshold anterior à aula do César ficam de fora.** O threshold do deck é o atual do grupo (Fases 4 e 5).
+- **Guia do Artefato 2:** vale só como estrutura (6 slides, perguntas do Conselho, itens de autoria). Os trechos sobre o arquivo do Artefato 1 não se aplicam: a base é a da Vitaliza.
+- **Critério de aceite:** Correção G04 do professor. Contagem de treinos com todas as origens, K-Means, segmentos descritos como pessoas, cada número ligado a código versionado, nenhuma afirmação sem evidência, documentos revisados por outro integrante, IA como ferramenta e o grupo decidindo.
+- **Formatos:** deck em HTML e PPTX, gerados do mesmo `numeros.json`. Relatório técnico e anexos entram nesta rodada.
+- **Regras do repositório (AGENTS.md):** sem dados individuais nem caminhos locais no Git, mostrar números intermediários, registrar decisões em `decisoes.md`, nenhuma informação posterior a 30/09/2026.
+- **Decisões do grupo ainda em aberto** entram no deck marcadas como "a confirmar pelo grupo". A IA propõe, o grupo decide.
+
+## Entregas (pasta `relatorios/board_deck/`)
+
+- `numeros.json` e `numeros.md`: cada número do deck com a origem (notebook, célula ou arquivo).
+- `deck.html` e `deck.pptx`: 6 slides.
+- `anexo_a_diario_de_decisoes.md`, `anexo_b_uso_de_ia.md`.
+- `relatorios/RELATORIO_TECNICO_FINAL.md`.
+
+## Passos
+
+- [x] **0.** Este `todo.md`: premissas, plano e registro das interações.
+- [ ] **1.** `src/board_deck_numeros.py` gera `numeros.json` e `numeros.md` (inclui Fase 6). Reconciliar 2.532 (Fase 1) com 2.517 (professor). Nenhum número digitado à mão.
+- [ ] **2.** Slide 2, quem cancela: 6 segmentos descritos como pessoas, antes e depois da correção, faixa "sem treino na janela" e 3 clientes reais (linha, score, segmento, decisão).
+- [ ] **3.** Slides 1 e 3: diagnóstico e Caminho A × B, com o alcance real de cada um.
+- [ ] **4.** Slides 4 e 5: recomendação, threshold, marcos das 10 semanas, intervenção por segmento, ROI em 3 cenários, custo de IA e KPIs, mensagem gerada (Fase 6).
+- [ ] **5.** Slide 6: 3 ou 4 riscos com sinal de alerta, plano B e efeito da premissa mais frágil.
+- [ ] **6.** Deck em HTML e PPTX. Conferência visual e teste dos 10 segundos. Inclui `python-pptx` no `requirements.txt`.
+- [ ] **7.** Anexo A (diário de decisões, 5 a 8 entradas) e Anexo B (registro de uso de IA). Link para `fase5_roi.xlsx`.
+- [ ] **8.** `RELATORIO_TECNICO_FINAL.md`: tom objetivo, sem emojis, cada número com seu notebook.
+- [ ] **9.** Revisão contra a Correção G04 e o checklist do guia.
+- [ ] **10.** Descrição do PR pronta, sem abrir e sem enviar.
+
+## Registro das interações
+
+| Data | Interação | Resultado |
+|---|---|---|
+| 15/12 | Bernardo pede para executar a Issue #5 em branch local, com plano, passo a passo e este registro | Plano montado a partir da Issue #5, do guia do Artefato 2 e da `develop` |
+| 15/12 | Bernardo define as premissas: ignorar o arquivo do Artefato 1 e tudo anterior a 12/12, usar só a `develop` e PRs posteriores, com a Correção G04 como critério | Plano refeito com essas fontes |
+| 15/12 | Bernardo aprova o PR do Marcelo (#9) e responde: Fases 1 a 4 válidas, frase de 24/11 e threshold anterior fora, formato HTML e PPTX, relatório e anexos nesta rodada | Branch atualizada com a `develop` (`8422053`); plano ajustado |
+| 15/12 | Bernardo aprova o plano e a instalação de `python-pptx` | Início da execução pelo passo 0 |
+
+## Registro de execução
+
+- **Passo 0 (15/12):** `todo.md` criado a partir do plano aprovado.
