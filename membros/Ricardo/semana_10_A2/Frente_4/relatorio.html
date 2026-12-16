@@ -1,0 +1,292 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Vitaliza | Relatório técnico</title><style>body{margin:auto;padding:4vw;max-width:920px;font:18px/1.55 Arial;color:#10343d;background:#faf9f3}a,h2{color:#006b60}h2{margin-top:2em}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px solid #aac4bb;padding:9px}th{background:#10343d;color:white}h1{line-height:1.1}</style><a href="index.html">← Entregáveis</a>
+<h1 id="vitaliza-relatório-técnico-de-retenção">Vitaliza | Relatório
+técnico de retenção</h1>
+<p>Grupo 04 · MBA Inteli · Módulo 2 · Corte em 30/09/2026</p>
+<h2 id="decisão-para-o-conselho">Decisão para o Conselho</h2>
+<p>Recomendamos testar um desafio sem desconto enquanto a renovação está
+ligada. Oferecer pausa no cancelamento em um experimento separado. A
+autorização solicitada cobre R$ 7,1 mil em 60 dias. O cenário central
+estima ganho líquido de R$ 46,8 mil em seis meses. Se apenas o desafio
+funcionar como previsto, restam R$ 32,7 mil após todos os custos. As
+duas estimativas dependem da repetição do efeito de uma única
+campanha.</p>
+<p><a
+href="board.html">Apresentação
+ao Conselho</a> · <a
+href="a1.html">A1
+executivo</a> · <a href="fase5_roi.xlsx">Planilha com fórmulas</a></p>
+<h2 id="diagnóstico-e-unidade-de-análise">1. Diagnóstico e unidade de
+análise</h2>
+<p>O churn mensal divide perdas no mês por ativos no início. A média
+subiu de 5,6% em 2025 para 6,6% entre janeiro e setembro de 2026. O guia
+V1 (passo 2) aproxima o volume em 970 perdas mensais. Ao CAC médio de R$
+118, a reposição hipotética custa R$ 114.460 por mês. Essa conta não
+entra no ROI. As lojas concentram 70,2% da cobrança e limitam o acesso à
+tela de cancelamento.</p>
+<p>Fontes disponíveis no projeto: <a
+href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/documentos/enunciado_e_guias/premissas.md">premissas, seções 1
+e 3</a>, <a
+href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/documentos/enunciado_e_guias/Passo_a_passo_Board_Deck_Vitaliza_Artefato_2_v1.pdf">guia
+V1</a> e <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/02_exploracao_assinantes.ipynb">notebook
+02, contrato</a>.</p>
+<p>A <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase1_preparacao_resumo.md">fase 1</a> registra a correção
+dos itens 2.1 e 3.1 do A1. O agregado mensal omitia treinos de relógio.
+O <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/01_preparacao_uso_e_base.ipynb">notebook 01</a>
+recompôs atividades de julho a setembro, ajustou horários para Brasília
+e preservou os pagantes sem treino. A situação histórica vem de eventos
+de assinatura. O retrato exportado em outubro não reconstrói o passado.
+Os critérios estão em <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/decisoes.md">decisões</a>.</p>
+<h2 id="quem-cancela-e-quanto-representa">2. Quem cancela e quanto
+representa</h2>
+<p>O <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/03_segmentacao_kmeans.ipynb">notebook 03</a>,
+células 19 e 27 por índice iniciado em zero, distingue perfil no corte e
+saídas históricas. Dos 14.753 pagantes, 737 ficaram sem treino. Os
+outros 14.016 formam cinco grupos por K-Means. Frequência, duração,
+regularidade, tendência, recência, ambiente, relógio e sessões passam
+por tratamento de extremos, log quando assimétricas e padronização. Com
+quatro grupos, o aplicativo reunia treino interno e externo. A quinta
+divisão permite adaptar o desafio. O sexto segmento segue uma regra de
+ausência de treino.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Segmento</th>
+<th style="text-align: right;">Pagantes em setembro</th>
+<th style="text-align: right;">Mensais</th>
+<th style="text-align: right;">Preço equivalente por mês</th>
+<th style="text-align: right;">Churn histórico em 60 dias</th>
+<th style="text-align: right;">Saídas históricas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Afastando-se</td>
+<td style="text-align: right;">2.246</td>
+<td style="text-align: right;">13,0%</td>
+<td style="text-align: right;">R$ 26,93</td>
+<td style="text-align: right;">20,6%</td>
+<td style="text-align: right;">484</td>
+</tr>
+<tr class="even">
+<td>Sem treino</td>
+<td style="text-align: right;">737</td>
+<td style="text-align: right;">0,4%</td>
+<td style="text-align: right;">R$ 25,05</td>
+<td style="text-align: right;">19,0%</td>
+<td style="text-align: right;">144</td>
+</tr>
+<tr class="odd">
+<td>Recém-chegados</td>
+<td style="text-align: right;">1.718</td>
+<td style="text-align: right;">55,9%</td>
+<td style="text-align: right;">R$ 33,33</td>
+<td style="text-align: right;">9,7%</td>
+<td style="text-align: right;">116</td>
+</tr>
+<tr class="even">
+<td>App ao ar livre</td>
+<td style="text-align: right;">3.540</td>
+<td style="text-align: right;">48,2%</td>
+<td style="text-align: right;">R$ 32,18</td>
+<td style="text-align: right;">8,0%</td>
+<td style="text-align: right;">276</td>
+</tr>
+<tr class="odd">
+<td>Relógio</td>
+<td style="text-align: right;">3.756</td>
+<td style="text-align: right;">51,0%</td>
+<td style="text-align: right;">R$ 32,59</td>
+<td style="text-align: right;">7,6%</td>
+<td style="text-align: right;">279</td>
+</tr>
+<tr class="even">
+<td>App indoor</td>
+<td style="text-align: right;">2.756</td>
+<td style="text-align: right;">50,8%</td>
+<td style="text-align: right;">R$ 32,57</td>
+<td style="text-align: right;">6,5%</td>
+<td style="text-align: right;">170</td>
+</tr>
+</tbody>
+</table>
+<p>Estimativa própria de valor por assinante com os preços do enunciado
+e a fração mensal m da célula 19. Calculamos m × 39,90 + (1 − m) ×
+299,90 / 12. A média usa percentuais arredondados e ignora cupons, taxas
+e custos. A planilha de retorno usa margens específicas. As 1.469 saídas
+pertencem à coorte de 31/07 acompanhada até 29/09. Multiplicar o churn
+pela base de setembro misturaria coortes.</p>
+<p>A <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase3_segmentos_resumo.md">tabela de transição do A1</a>
+mostra que 59% dos 5.391 Entusiastas Oscilantes eram regulares do
+relógio. Com 10,3 treinos mensais e 11 sessões em 90 dias, esses
+usuários ilustram por que abrir pouco o app é insuficiente para
+diagnosticar abandono.</p>
+<h2 id="risco-corte-e-capacidade">3. Risco, corte e capacidade</h2>
+<p>O <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/04_modelo_churn.ipynb">notebook 04</a>
+treinou a regressão logística com retratos de março a maio, validou em
+31/07 e pontuou em 30/09 para prever até 29/11. A janela de validação
+inclui a campanha de agosto. A <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase4_modelo_resumo.md">tabela
+de validação</a> separa A, com renovação desligada e vencimento próximo,
+B, com renovação ligada e vencimento na janela, e C, com vencimento
+posterior. As regras contratuais explicam parte da AUC de 0,93 na base
+total. Em B, a AUC é 0,68 e o décimo superior captura 26% das
+saídas.</p>
+<p>Após as exclusões de campanha, vale a tabela do <a
+href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/05_campanha_e_roi.ipynb">notebook 05</a>, § 7.4,
+célula 29. As métricas são de validação e os volumes são de
+setembro.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Fração elegível</th>
+<th style="text-align: right;">Corte aproximado</th>
+<th style="text-align: right;">Precisão</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">Pessoas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10%</td>
+<td style="text-align: right;">21,8%</td>
+<td style="text-align: right;">27,5%</td>
+<td style="text-align: right;">21,6%</td>
+<td style="text-align: right;">652</td>
+</tr>
+<tr class="even">
+<td>20%</td>
+<td style="text-align: right;">17,6%</td>
+<td style="text-align: right;">23,2%</td>
+<td style="text-align: right;">36,3%</td>
+<td style="text-align: right;">1.303</td>
+</tr>
+</tbody>
+</table>
+<p>Dobrar a fila alcançaria mais 14,7 pontos percentuais das saídas, com
+menor precisão. O teste de atendimento limita o custo enquanto seu
+efeito é incerto. A cada 100 selecionados no décimo superior, cerca de
+28 saíram na validação. A cada 100 saídas elegíveis, a fila identificou
+cerca de 22. Essa interpretação deriva da tabela e não reproduz o chat
+da aula.</p>
+<h2 id="ação-teste-e-limites">4. Ação, teste e limites</h2>
+<p>O notebook 05, §§ 4 a 8, acompanha por 51 dias a campanha sorteada em
+10/08. Em B, saíram 11,4% no controle, 7,6% com desafio, 6,4% com cupom
+e 8,9% com conteúdo. A redução do desafio foi de 3,8 pontos ou cerca de
+33% relativos. O cupom não cobriu o custo adicional sob a premissa de
+desconto cheio. Entre os sem treino, sair ou desligar a renovação passou
+de 9% para 32% a 36% com mensagem. Esse desfecho combinado difere da
+saída efetiva. Excluir também quem se afasta é uma precaução. Não há
+efeito confiável por segmento.</p>
+<ul>
+<li><strong>B.</strong> Recalcular risco e elegibilidade antes da
+execução. A base de setembro soma 990 novos, 1.882 do app ao ar livre,
+1.545 indoor e 2.100 de relógio (aba Base). Dos 6.517, sortear 652 fora
+do topo para não receber mensagem. Entre os 5.865 com desafio, os 652 do
+topo se dividem igualmente entre desafio isolado e desafio com
+atendimento. Comparar o desafio apenas fora do topo e o atendimento
+apenas dentro dele.</li>
+<li><strong>A.</strong> A projeção contratual deixa 231 dos 702 da fila
+inicial ainda ativos em 01/11. Testar pausa no fluxo de novos
+desligamentos com metade em controle. O site permite oferta em tela. Nas
+lojas, usar push após o aviso. Separar os 23 casos de cobrança recusada
+para recuperação de pagamento (<a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase5_roi_resumo.md">resumo da
+fase 5</a>, § 1).</li>
+<li><strong>Mensuração proposta.</strong> Registrar o sorteio e comparar
+por grupo de origem. Medir saídas por pessoa alocada no mesmo horizonte,
+desligamentos, reversões e custo. Estimar intervalos de confiança para
+diferenças de proporções. Se a amostra não distinguir benefício de dano,
+adiar a expansão. Reavaliar anuais no vencimento.</li>
+</ul>
+<h2 id="viabilidade-e-governança">5. Viabilidade e governança</h2>
+<p>Notebook 05, §§ 9.1 a 9.5, células 47 e 49 e abas Cenarios e
+Sensibilidade. A campanha de novembro e dezembro custa R$ 7.055 pelos
+componentes arredondados. São 326 atendimentos a R$ 18, R$ 1.000 de
+infraestrutura, R$ 116 de IA e R$ 71 de envios. Mesmo concentrado em um
+mês, o total fica abaixo de R$ 40 mil.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cenário</th>
+<th style="text-align: right;">Saídas evitadas</th>
+<th style="text-align: right;">Valor preservado em seis meses</th>
+<th style="text-align: right;">Ganho líquido</th>
+<th style="text-align: right;">ROI líquido</th>
+<th style="text-align: right;">Retorno</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pessimista</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">R$ 18,4 mil</td>
+<td style="text-align: right;">R$ 11,3 mil</td>
+<td style="text-align: right;">1,6×</td>
+<td style="text-align: right;">2 meses</td>
+</tr>
+<tr class="even">
+<td>Realista</td>
+<td style="text-align: right;">321</td>
+<td style="text-align: right;">R$ 53,9 mil</td>
+<td style="text-align: right;">R$ 46,8 mil</td>
+<td style="text-align: right;">6,6×</td>
+<td style="text-align: right;">1 mês</td>
+</tr>
+<tr class="odd">
+<td>Otimista</td>
+<td style="text-align: right;">530</td>
+<td style="text-align: right;">R$ 89,5 mil</td>
+<td style="text-align: right;">R$ 82,4 mil</td>
+<td style="text-align: right;">11,7×</td>
+<td style="text-align: right;">1 mês</td>
+</tr>
+</tbody>
+</table>
+<p>O ROI divide ganho líquido pelo custo. A projeção central soma R$
+39.751,60 de desafio, R$ 2.682,90 de atendimento e R$ 11.431,70 de
+pausa, com arredondamento. Os dois últimos dependem de hipóteses de
+redução de 5 pontos e recuperação de 5%, respectivamente. Sem ambos, o
+desafio cobre todo o custo a partir de 5,9% de redução relativa. Com
+horizonte de três ou doze meses, o ganho calculado varia de R$ 26.927 a
+R$ 76.213 (§ 9.3).</p>
+<p>A <a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase6_genai_comunicacao.md">fase 6</a> documenta o <a
+href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/06_genai_briefing_retencao.ipynb">notebook 06</a>. O
+Qwen local consumiu 3.409 tokens no desafio e 620 na pausa, sem tarifa
+de API. A reserva de produção considera geração por contato. O teste
+reutiliza peças e ainda exige medir processamento, energia e revisão. A
+<a href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/exemplos_genai/mensagens_geradas.json">saída original</a>
+inclui “Participe do Desafio Vitaliza!”. Revisar promessas de
+funcionalidades e comunidade antes de enviar.</p>
+<p>O slide 6 operacionaliza os gatilhos do <a
+href="https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase5_roi_resumo.md">resumo da fase 5</a>, §§ 3 e 6. Na semana 2,
+suspender contatos prejudiciais e medir IA. Na 6, encerrar pausa sem
+aumento da reversão. Na 8, revisar o desafio abaixo de 2 pontos de
+redução e comparar atendimento com controle. Na 10, conferir prazo de
+retorno e impedir expansão do atendimento abaixo de 11 pontos de
+redução, seu equilíbrio estimado.</p>
+<h2 id="evidências-para-a-revisão-do-grupo">6. Evidências para a revisão
+do grupo</h2>
+<p>A conferência usou resultados gravados nos notebooks e relatórios da
+revisão 8422053. A reprodução integral depende dos dados privados e da
+execução sequencial dos notebooks 01 a 06. Manter dados individuais fora
+do repositório público.</p>
+<p>Para concluir os anexos do guia V1, conferir a devolutiva original,
+recuperar a frase de 24/11 e o corte defendido antes de 26/11. Em
+ambiente privado, selecionar três linhas verificáveis da fila gerada no
+§ 7.6, registrar posição, segmento, risco, decisão e ação, e capturar a
+mensagem do aplicativo para um desses casos. O texto agregado acima não
+comprova esses registros.</p>
