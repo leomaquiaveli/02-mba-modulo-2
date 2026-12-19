@@ -33,7 +33,7 @@ Crie o arquivo `.env` na pasta do projeto com uma das opções:
 - **API compatível com OpenAI** (inclusive um llama-server local): `GENAI_URL` (endereço completo de
   `chat/completions`), `GENAI_MODEL` e, se precisar, `GENAI_API_KEY`.
 
-O prompt leva segmento, score e hábitos de treino do cliente. Não leva identificador, nome nem forma
+O prompt leva segmento, score, tempo de casa, objetivo declarado e hábitos de treino do cliente. Não leva identificador, nome nem forma
 de pagamento.
 
 ## Código
