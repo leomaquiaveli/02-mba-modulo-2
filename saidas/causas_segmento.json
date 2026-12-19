@@ -1,0 +1,249 @@
+{
+  "Afastando-se": {
+    "pessoas_retrato": 837,
+    "churn_pct": 28.6,
+    "comentarios": 28,
+    "categorias_pct": {
+      "problema com o produto": 21.0,
+      "mesmice": 21.0,
+      "objetivo com data cumprido": 18.0,
+      "desânimo ou pausa": 18.0,
+      "mudança de vida ou lesão": 14.0,
+      "outro texto": 7.0
+    },
+    "preco_marcado_pct": 42,
+    "evento_no_cadastro_pct": 18.5,
+    "teste_evento": {
+      "com_evento": 134,
+      "sem_evento": 598,
+      "com_pct": 30.6,
+      "sem_pct": 29.3,
+      "diferenca_pp": 1.3,
+      "ic95_pp": [
+        -7.3,
+        9.9
+      ]
+    },
+    "dias_sem_treino": [
+      19.3,
+      15.2
+    ],
+    "meses_de_casa": [
+      5.0,
+      6.7
+    ],
+    "na_fila_setembro": 304,
+    "por_braco_para_3pp": 3439
+  },
+  "Recém-chegados em ritmo de subida": {
+    "pessoas_retrato": 2542,
+    "churn_pct": 21.1,
+    "comentarios": 62,
+    "categorias_pct": {
+      "objetivo com data cumprido": 37.0,
+      "problema com o produto": 23.0,
+      "mesmice": 15.0,
+      "desânimo ou pausa": 15.0,
+      "mudança de vida ou lesão": 10.0,
+      "outro texto": 2.0
+    },
+    "preco_marcado_pct": 49,
+    "evento_no_cadastro_pct": 19.4,
+    "teste_evento": {
+      "com_evento": 415,
+      "sem_evento": 1708,
+      "com_pct": 29.2,
+      "sem_pct": 18.9,
+      "diferenca_pp": 10.3,
+      "ic95_pp": [
+        5.6,
+        15.1
+      ]
+    },
+    "dias_sem_treino": [
+      1.8,
+      1.5
+    ],
+    "meses_de_casa": [
+      1.8,
+      2.4
+    ],
+    "na_fila_setembro": 993,
+    "por_braco_para_3pp": 2744
+  },
+  "Regulares do app · ar livre": {
+    "pessoas_retrato": 5670,
+    "churn_pct": 18.5,
+    "comentarios": 124,
+    "categorias_pct": {
+      "objetivo com data cumprido": 69.0,
+      "problema com o produto": 10.0,
+      "mudança de vida ou lesão": 10.0,
+      "mesmice": 5.0,
+      "desânimo ou pausa": 5.0,
+      "outro texto": 2.0
+    },
+    "preco_marcado_pct": 35,
+    "evento_no_cadastro_pct": 14.1,
+    "teste_evento": {
+      "com_evento": 392,
+      "sem_evento": 2185,
+      "com_pct": 23.2,
+      "sem_pct": 18.2,
+      "diferenca_pp": 5.0,
+      "ic95_pp": [
+        0.5,
+        9.5
+      ]
+    },
+    "dias_sem_treino": [
+      3.9,
+      2.6
+    ],
+    "meses_de_casa": [
+      9.3,
+      14.1
+    ],
+    "na_fila_setembro": 1890,
+    "por_braco_para_3pp": 2458
+  },
+  "Regulares do app · indoor": {
+    "pessoas_retrato": 4186,
+    "churn_pct": 14.0,
+    "comentarios": 70,
+    "categorias_pct": {
+      "objetivo com data cumprido": 67.0,
+      "mudança de vida ou lesão": 17.0,
+      "desânimo ou pausa": 14.0,
+      "problema com o produto": 1.0
+    },
+    "preco_marcado_pct": 39,
+    "evento_no_cadastro_pct": 10.5,
+    "teste_evento": {
+      "com_evento": 216,
+      "sem_evento": 1668,
+      "com_pct": 28.2,
+      "sem_pct": 15.3,
+      "diferenca_pp": 12.9,
+      "ic95_pp": [
+        6.6,
+        19.1
+      ]
+    },
+    "dias_sem_treino": [
+      4.5,
+      2.9
+    ],
+    "meses_de_casa": [
+      10.1,
+      13.6
+    ],
+    "na_fila_setembro": 1550,
+    "por_braco_para_3pp": 1904
+  },
+  "Regulares do relógio": {
+    "pessoas_retrato": 5789,
+    "churn_pct": 15.9,
+    "comentarios": 134,
+    "categorias_pct": {
+      "objetivo com data cumprido": 68.0,
+      "mudança de vida ou lesão": 10.0,
+      "problema com o produto": 10.0,
+      "desânimo ou pausa": 8.0,
+      "mesmice": 4.0
+    },
+    "preco_marcado_pct": 41,
+    "evento_no_cadastro_pct": 13.1,
+    "teste_evento": {
+      "com_evento": 380,
+      "sem_evento": 2236,
+      "com_pct": 23.7,
+      "sem_pct": 16.4,
+      "diferenca_pp": 7.3,
+      "ic95_pp": [
+        2.7,
+        11.8
+      ]
+    },
+    "dias_sem_treino": [
+      4.0,
+      2.6
+    ],
+    "meses_de_casa": [
+      10.5,
+      14.3
+    ],
+    "na_fila_setembro": 2106,
+    "por_braco_para_3pp": 2141
+  },
+  "Sem treino na janela": {
+    "pessoas_retrato": 197,
+    "churn_pct": 23.9,
+    "comentarios": 22,
+    "categorias_pct": {
+      "desânimo ou pausa": 59.0,
+      "mesmice": 14.0,
+      "problema com o produto": 9.0,
+      "objetivo com data cumprido": 9.0,
+      "mudança de vida ou lesão": 9.0
+    },
+    "preco_marcado_pct": 47,
+    "evento_no_cadastro_pct": 29.9,
+    "teste_evento": {
+      "com_evento": 47,
+      "sem_evento": 109,
+      "com_pct": 29.8,
+      "sem_pct": 24.8,
+      "diferenca_pp": 5.0,
+      "ic95_pp": [
+        -10.4,
+        20.4
+      ]
+    },
+    "dias_sem_treino": [
+      92.0,
+      92.0
+    ],
+    "meses_de_casa": [
+      18.3,
+      21.0
+    ],
+    "na_fila_setembro": 85,
+    "por_braco_para_3pp": 3024
+  },
+  "evento_geral": {
+    "todos": {
+      "com_evento": 1325,
+      "sem_evento": 7190,
+      "com_pct": 26.3,
+      "sem_pct": 18.5,
+      "diferenca_pp": 7.9,
+      "ic95_pp": [
+        5.3,
+        10.4
+      ]
+    },
+    "menos de 6 meses": {
+      "com_evento": 775,
+      "sem_evento": 3528,
+      "com_pct": 32.9,
+      "sem_pct": 21.1,
+      "diferenca_pp": 11.8,
+      "ic95_pp": [
+        8.2,
+        15.3
+      ]
+    },
+    "6 meses ou mais": {
+      "com_evento": 595,
+      "sem_evento": 4153,
+      "com_pct": 16.5,
+      "sem_pct": 16.0,
+      "diferenca_pp": 0.5,
+      "ic95_pp": [
+        -2.7,
+        3.7
+      ]
+    }
+  }
+}

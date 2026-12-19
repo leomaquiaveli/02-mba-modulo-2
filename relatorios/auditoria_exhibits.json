@@ -1,6 +1,6 @@
 {
   "status": "passed_with_warnings",
-  "data_dir": "/home/admin/Projects/02-inteli-mba-modulo-02/documentos/exhibits-m2",
+  "data_dir": "dados/brutos",
   "cutoff": "2026-09-30",
   "inventory": [
     {

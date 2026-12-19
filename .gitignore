@@ -17,10 +17,25 @@ dist/
 .DS_Store
 *.log
 
-# Exhibits M2: dados e arquivos auxiliares não versionados.
+# Base bruta do case (Exhibits M2): nunca versionar. O repositório é público e os dados do case não podem ser publicados.
+# Cada integrante guarda a base em dados/brutos/ (ou na cópia antiga documentos/exhibits-m2/, também ignorada).
 documentos/exhibits-m2/
 
 # Proteção de Credenciais e Tokens
 *.token
 *.key
 *.pem
+
+# Dados locais do grupo (nunca versionar): brutos e processados
+dados/
+saidas/*.parquet
+saidas/*.csv
+saidas/inventario.md
+
+# Fora do repositório público (pedido do PR): correção do professor, binário do K-Means e versão anterior do churn
+documentos/enunciado_e_guias/Corre*o G04*Case Vitaliza*.md
+saidas/*.joblib
+arquivo_versao_anterior/
+
+# cópias executadas por src/preparar_dados.py
+saidas/notebooks_executados/

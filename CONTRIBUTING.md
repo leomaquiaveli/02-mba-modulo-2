@@ -1,79 +1,59 @@
-# Guia de contribuição
+# Como contribuir
 
-## Antes de começar
+## Branches
 
-1. Leia o [README principal](./README.md).
-2. Escolha uma tarefa em [`01_gerenciamento_de_tarefas/`](./01_gerenciamento_de_tarefas/).
-3. Confirme a fonte oficial e a data de corte.
-4. Abra uma branch curta e descritiva.
+| Branch | Para quê | Quem escreve |
+|---|---|---|
+| `main` | Versão entregue. É o que o professor vê. | Ninguém direto. Recebe só a `release` revisada. |
+| `develop` | Versão de trabalho do grupo. | Ninguém direto. Recebe pull requests revisados. |
+| `release/vX.Y` | Fechamento de uma entrega (ex.: `release/v1.0`). | Quem coordena a entrega. |
+| sua branch | Uma tarefa (ex.: `feat/campanha-uplift`, `chore/higiene-repo-e-governanca`). | Você. |
 
-Exemplos:
+## Os 5 passos
 
 ```bash
-git switch -c docs/aula-01
-git switch -c feat/auditoria-coorte
-git switch -c analysis/hipotese-preco
+# 1. Comece da develop atualizada
+git switch develop
+git pull origin develop
+
+# 2. Crie a branch da sua tarefa
+git switch -c feat/nome-da-tarefa
+
+# 3. Trabalhe e faça commits pequenos, adicionando só os seus arquivos (nunca "git add .")
+git add notebooks/05_campanha_uplift.ipynb relatorios/fase5_campanha_resumo.md
+git commit -m "feat(notebooks): mede o efeito de cada braco da campanha" -m "- teste de proporcoes por braco e por segmento"
+
+# 4. Envie a branch
+git push -u origin feat/nome-da-tarefa
+
+# 5. Abra o pull request para a develop no GitHub e peça a revisão de outro integrante
 ```
 
-## O que pode entrar no Git
+**Na descrição do pull request, responda:** o que mudou, como os números foram conferidos e o que ficou pendente.
+**Revisão:** quem revisa confere se os números batem com os notebooks e se nada da lista abaixo entrou.
 
-- Markdown e diagramas Mermaid;
-- scripts e notebooks sem dados pessoais embutidos;
-- schemas e contratos;
-- testes;
-- gráficos e tabelas agregadas;
-- relatórios de auditoria sem registros individuais.
+**Para trazer o que os colegas já juntaram na `develop`:** `git fetch origin` e `git merge origin/develop`.
+Use `merge`, não `rebase`, e **nunca** `git push --force`.
 
-## O que não pode entrar
+## Padrão de commit
 
-- CSVs e Parquet brutos;
-- ZIPs dos heatmaps;
-- e-mails, textos de clientes ou identificadores completos;
-- credenciais, tokens e arquivos `.env`;
-- resultados inventados ou ainda não executados.
+- **Formato:** `tipo(escopo): o que foi feito` no título, em minúsculas e no presente, com até 72 caracteres, e um tópico (`- ...`) por alteração na descrição.
+- **Tipos:**
+  - `feat`: análise ou conteúdo novo;
+  - `fix`: correção de número, link ou código;
+  - `docs`: texto;
+  - `chore`: organização e limpeza;
+  - `refactor`: reestruturação sem mudar o resultado.
+- **Escopos comuns:** `notebooks`, `src`, `relatorios`, `artefatos`, `dados`, `docs`.
 
-## Padrão de análise
+## O que nunca entra num commit
 
-Toda entrega analítica deve declarar:
+- Dados brutos (`dados/`, `documentos/exhibits-m2/`) ou arquivos com uma linha por usuário. O repositório é público.
+- Senhas, tokens, chaves de API e o `.env`.
+- Caminhos absolutos da sua máquina (os que começam pela letra do disco ou pela sua pasta de usuário). Use caminhos relativos à raiz do projeto.
+- Números escritos à mão no código ou no texto sem o notebook que os gera.
 
-- pergunta de negócio;
-- população e período;
-- arquivos e colunas usados;
-- tratamento de tempo, ausentes e categorias;
-- método e baseline;
-- métrica e incerteza;
-- resultado;
-- limitação;
-- comando para reprodução.
+## Toda entrega analítica declara
 
-## Commits
-
-Prefira um commit por mudança coerente.
-
-```text
-docs(aula-01): integrar CREATE e CRISP-DM ao case Vitaliza
-feat(auditoria): validar coorte ativa e registros pós-corte
-analysis(churn): testar hipótese de reajuste do plano mensal
-```
-
-Evite mensagens como `update`, `ajustes`, `final` ou `coisas novas`.
-
-## Pull request
-
-A descrição deve responder:
-
-1. O que mudou?
-2. Por que mudou?
-3. Como foi validado?
-4. Que arquivos ou dados não foram incluídos?
-5. Existe decisão pendente da equipe?
-
-## Checklist
-
-- [ ] Links locais verificados.
-- [ ] Nenhum dado bruto entrou no diff.
-- [ ] Nenhum segredo entrou no diff ou no remote.
-- [ ] Datas e população estão explícitas.
-- [ ] Números têm fonte ou consulta.
-- [ ] Código foi executado no ambiente documentado.
-- [ ] Limitações foram registradas.
+pergunta de negócio · população e período · arquivos e colunas usados · tratamento de tempo e ausentes ·
+método e baseline · métrica e incerteza · resultado · limitação · como reproduzir.

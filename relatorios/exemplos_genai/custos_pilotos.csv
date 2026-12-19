@@ -1,0 +1,27 @@
+perfil,tentativa,seed,modelo,prompt,entrada,saida,tarifa_entrada_brl_m,tarifa_saida_brl_m,custo_brl,valido
+Padrão,1,43,Qwen2.5-1.5B-Instruct-Q4_K_M,v1,190,77,0.0,0.0,0.0,True
+Recém-chegados em ritmo de subida,1,53,Qwen2.5-1.5B-Instruct-Q4_K_M,v1,331,102,0.0,0.0,0.0,True
+Regulares do app · ar livre,1,63,Qwen2.5-1.5B-Instruct-Q4_K_M,v1,327,98,0.0,0.0,0.0,True
+Regulares do relógio,1,73,Qwen2.5-1.5B-Instruct-Q4_K_M,v1,335,119,0.0,0.0,0.0,True
+Regulares do app · indoor,1,83,Qwen2.5-1.5B-Instruct-Q4_K_M,v1,324,157,0.0,0.0,0.0,True
+Padrão,1,43,Qwen2.5-1.5B-Instruct-Q4_K_M,v2,214,43,0.0,0.0,0.0,True
+Recém-chegados em ritmo de subida,1,53,Qwen2.5-1.5B-Instruct-Q4_K_M,v2,322,76,0.0,0.0,0.0,False
+Recém-chegados em ritmo de subida,2,54,Qwen2.5-1.5B-Instruct-Q4_K_M,v2,322,33,0.0,0.0,0.0,False
+Recém-chegados em ritmo de subida,3,55,Qwen2.5-1.5B-Instruct-Q4_K_M,v2,322,61,0.0,0.0,0.0,True
+Regulares do app · ar livre,1,63,Qwen2.5-1.5B-Instruct-Q4_K_M,v2,322,62,0.0,0.0,0.0,True
+Regulares do relógio,1,73,Qwen2.5-1.5B-Instruct-Q4_K_M,v2,324,77,0.0,0.0,0.0,True
+Regulares do app · indoor,1,83,Qwen2.5-1.5B-Instruct-Q4_K_M,v2,316,40,0.0,0.0,0.0,True
+Padrão,1,43,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,172,91,0.0,0.0,0.0,True
+Recém-chegados em ritmo de subida,1,53,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,281,76,0.0,0.0,0.0,True
+Regulares do app · ar livre,1,63,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,281,113,0.0,0.0,0.0,True
+Regulares do relógio,1,73,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,284,144,0.0,0.0,0.0,False
+Regulares do relógio,2,74,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,284,274,0.0,0.0,0.0,False
+Regulares do relógio,3,75,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,284,134,0.0,0.0,0.0,False
+Regulares do relógio,4,76,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,284,213,0.0,0.0,0.0,False
+Regulares do relógio,5,77,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,284,96,0.0,0.0,0.0,True
+Regulares do app · indoor,1,83,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,275,115,0.0,0.0,0.0,False
+Regulares do app · indoor,2,84,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,275,129,0.0,0.0,0.0,False
+Regulares do app · indoor,3,85,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,275,70,0.0,0.0,0.0,False
+Regulares do app · indoor,4,86,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,275,248,0.0,0.0,0.0,False
+Regulares do app · indoor,5,87,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,275,242,0.0,0.0,0.0,False
+Regulares do app · indoor,6,88,Qwen2.5-1.5B-Instruct-Q4_K_M,v3,275,112,0.0,0.0,0.0,True
