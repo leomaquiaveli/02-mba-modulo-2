@@ -7,19 +7,20 @@ O grupo responde três perguntas: **quem sai, por quê e em quem vale a pena agi
 
 - **Base:** 14.753 pagantes em 30/09/2026 (data de corte).
 - **Horizonte de previsão:** 60 dias, até 29/11/2026.
-- **Entrega final:** Board Deck e relatório técnico, 18/12/2026.
+- **Entrega final (20/12/2026):** [Board Deck](artefatos_negocios/semana_10_A2/board.html), [relatório técnico](artefatos_tecnologia/semana_10_A2/RELATORIO_TECNICO_FINAL.md) e [aplicativo web](app/README.md).
 
 ## Onde está cada coisa
 
 | Pasta ou arquivo | O que tem |
 |---|---|
 | [`notebooks/`](notebooks/) | A análise completa, em ordem (ver abaixo). Cada número dos relatórios sai daqui. |
+| [`app/`](app/) | Aplicativo web: risco, decisão e mensagem por assinante. |
 | [`src/`](src/) | Funções usadas pelos notebooks (`retratos_churn.py`) e scripts de auditoria da base. |
 | [`relatorios/`](relatorios/) | Um resumo por fase (`faseN_*.md`) e as figuras (`figuras/`). |
 | [`decisoes.md`](decisoes.md) | Toda decisão de limpeza e de método: motivo, critério e linhas afetadas. |
 | [`saidas/`](saidas/) | Resultados agregados. Arquivos com uma linha por usuário ficam fora do Git. |
-| [`artefatos_negocios/`](artefatos_negocios/) | Entregas oficiais da trilha de negócios (A1 entregue; A2 em construção). |
-| [`artefatos_tecnologia/`](artefatos_tecnologia/) | Relatório técnico final (A2, em construção). |
+| [`artefatos_negocios/`](artefatos_negocios/) | Entregas oficiais da trilha de negócios (A1 e A2: deck, planilha e anexos). |
+| [`artefatos_tecnologia/`](artefatos_tecnologia/) | Relatório técnico final (A2) e o caminho para o app. |
 | [`documentos/enunciado_e_guias/`](documentos/enunciado_e_guias/) | Enunciado, dicionário de dados, premissas de negócio e guia do Board Deck. |
 | [`membros/`](membros/) | Rascunhos de cada integrante, fora das entregas. |
 | [`AGENTS.md`](AGENTS.md) | Regras do projeto para pessoas e agentes de código (dados, corte, comandos). |
@@ -35,7 +36,7 @@ O grupo responde três perguntas: **quem sai, por quê e em quem vale a pena agi
 | 4 · Modelo de churn (60 dias) | [`04_modelo_churn`](notebooks/04_modelo_churn.ipynb) | [fase 4](relatorios/fase4_modelo_resumo.md) | pronta |
 | 5 · Campanha, threshold e ROI | [`05_campanha_e_roi`](notebooks/05_campanha_e_roi.ipynb) | [fase 5](relatorios/fase5_roi_resumo.md) | pronta (issue #3) |
 | 6 · IA generativa (briefing e mensagens) | [`06_genai_briefing_retencao`](notebooks/06_genai_briefing_retencao.ipynb) e [app](app/README.md) | [fase 6](relatorios/fase6_genai_comunicacao.md) | pronta (issue #4) |
-| 7 · Board Deck e relatório técnico | — | [deck](membros/Ricardo/semana_10_A2/Frente_4/board.html) · [relatório](membros/Ricardo/semana_10_A2/Frente_4/RELATORIO_TECNICO_FINAL.md) | pronta (issue #5) |
+| 7 · Board Deck e relatório técnico | — | [deck](artefatos_negocios/semana_10_A2/board.html) · [relatório](artefatos_tecnologia/semana_10_A2/RELATORIO_TECNICO_FINAL.md) | pronta (issue #5) |
 
 O que cada fase concluiu, em uma linha:
 
