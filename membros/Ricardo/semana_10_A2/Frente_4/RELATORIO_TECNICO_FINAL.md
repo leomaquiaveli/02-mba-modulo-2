@@ -10,7 +10,7 @@ Recomendamos testar um desafio sem desconto enquanto a renovação está ligada.
 
 ## 1. Diagnóstico e unidade de análise
 
-O churn mensal divide perdas no mês por ativos no início. A média subiu de 5,6% em 2025 para 6,6% entre janeiro e setembro de 2026. O guia V1 (passo 2) aproxima o volume em 970 perdas mensais. Ao CAC médio de R$ 118, a reposição hipotética custa R$ 114.460 por mês. Essa conta não entra no ROI. As lojas concentram 70,2% da cobrança e limitam o acesso à tela de cancelamento.
+O churn mensal divide perdas no mês por ativos no início. A média subiu de 5,6% em 2025 para 6,6% entre janeiro e setembro de 2026. Em média, foram 924 perdas por mês de janeiro a setembro de 2026. Ao CAC médio de R$ 118, a reposição hipotética custa R$ 109.032 por mês. Essa conta não entra no ROI. As lojas concentram 70,2% da cobrança e limitam o acesso à tela de cancelamento.
 
 Fontes disponíveis no projeto: [premissas, seções 1 e 3](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/documentos/enunciado_e_guias/premissas.md), [guia V1](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/documentos/enunciado_e_guias/Passo_a_passo_Board_Deck_Vitaliza_Artefato_2_v1.pdf) e [notebook 02, contrato](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/02_exploracao_assinantes.ipynb).
 
@@ -98,4 +98,4 @@ O slide 6 operacionaliza os gatilhos do [resumo da fase 5](https://github.com/le
 
 A conferência usou resultados gravados nos notebooks e relatórios. Os notebooks 02, 04 e 05 foram executados de novo em 16/12, e os números do deck não mudaram. A reprodução integral depende dos dados privados e da execução sequencial dos notebooks 01 a 06. Os dados individuais ficam fora do repositório público.
 
-O anexo do deck traz três clientes reais da fila de 30/09 (notebook 05, § 7.6), identificados pela posição na fila e sem identificador, com score, segmento, corte e ação. Traz também a mensagem que o app gerou para o segmento de um deles e o briefing que entrou no prompt. Ainda falta registrar a frase de 24/11 e o corte defendido antes de 26/11 (slide 4 e Anexo A, item 4).
+O anexo do deck traz três clientes reais da fila de 30/09 (notebook 05, § 7.6), identificados pela posição na fila e sem identificador, com score, segmento, corte e ação. Traz também a mensagem que a IA gerou para o segmento de um deles e o briefing que entrou no prompt. Ainda falta registrar a frase de 24/11 e o corte defendido antes de 26/11 (slide 4 e Anexo A, item 4).
