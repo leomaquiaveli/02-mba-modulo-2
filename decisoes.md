@@ -95,3 +95,11 @@ Revisão pedida na correção do A1 (itens 2.1 e 3.1). As linhas desta seção s
 - Medir tokens com API local e separar pilotos, tentativas e custo de infraestrutura. Os exemplos brutos são evidências de geração, sem autorização de disparo. Ver [método e limitações](relatorios/fase6_genai_comunicacao.md).
 - Estratégia A (pausa), complemento da issue #4. Simular o evento com o grupo A do corte de setembro e testar a divisão 1:1 por canal. Por prudência, manter as exclusões de segmento e carência da Frente 2. Dos 702, restam 195 para o ensaio, sem interseção com B. A previsão de alcance da fase 5 permanece separada e requer validação dos critérios pelo grupo.
 - Separar o custo da pausa do desafio e descartar a primeira rodada de pausa na revisão editorial por sugerir economia sem evidência. Nenhum disparo ou alteração nas premissas financeiras.
+
+## Revisão pré-entrega (16/12/2026)
+
+| Data | Arquivo | Problema | Decisão | Critério | Linhas afetadas | Quem |
+|------|---------|----------|---------|----------|-----------------|------|
+| 16/12/2026 | assinaturas.csv | O objetivo 2 (por que o churn subiu em 2026) não tinha análise própria | Reconstruir o churn mensal (jan/2025 a set/2026) por `inicio` e `data_fim` e decompor a variação 2025 → 2026 em taxa e composição, por plano, canal e tempo de casa (notebook 02, § 8). Plano e canal são os do retrato de 01/10 (limitação) | sem contas de teste e sem cortesias; confere 8.540 (jan/2025) e 1.154/14.237 (abr/2026) do enunciado | 32.643 → 32.583 assinaturas | Fernando (com Claude) |
+| 16/12/2026 | — | A comparação de modelos não tinha árvore de decisão nem bagging, pedidos no enunciado | Incluir árvore (profundidade 3 e 5) e random forest (500 árvores, profundidade 6 e 10) no teste de 31/05 (notebook 04, célula 12) e desenhar a árvore de profundidade 3 para ler as regras. A escolha da logística se mantém | AUC, PR-AUC e captura no teste interno | — | Fernando (com Claude) |
+| 16/12/2026 | saidas/fila_retencao_20260930.parquet | O deck pede três clientes reais com score e decisão; o repositório é público | Escolher pela mediana de risco de três trilhas (CS, desafio fora do topo entre recém-chegados, "não acordar" entre os que se afastam) e identificar pela posição na fila, sem `user_id` | mediana do score dentro de cada trilha | 3 linhas | Fernando (com Claude) |

@@ -6,7 +6,7 @@ Grupo 04 · MBA Inteli · Módulo 2 · Corte em 30/09/2026
 
 Recomendamos testar um desafio sem desconto enquanto a renovação está ligada. Oferecer pausa no cancelamento em um experimento separado. A autorização solicitada cobre R$ 7,1 mil em 60 dias. O cenário central estima ganho líquido de R$ 46,8 mil em seis meses. Se apenas o desafio funcionar como previsto, restam R$ 32,7 mil após todos os custos. As duas estimativas dependem da repetição do efeito de uma única campanha.
 
-[Apresentação ao Conselho](board.html) · [A1 executivo](a1.html) · [Planilha com fórmulas](fase5_roi.xlsx)
+[Apresentação ao Conselho](board.html) · [Planilha com fórmulas](fase5_roi.xlsx) · [Anexo A, diário de decisões](anexo_A_diario_decisoes.md) · [Anexo B, uso de IA](anexo_B_uso_de_ia.md)
 
 ## 1. Diagnóstico e unidade de análise
 
@@ -14,7 +14,18 @@ O churn mensal divide perdas no mês por ativos no início. A média subiu de 5,
 
 Fontes disponíveis no projeto: [premissas, seções 1 e 3](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/documentos/enunciado_e_guias/premissas.md), [guia V1](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/documentos/enunciado_e_guias/Passo_a_passo_Board_Deck_Vitaliza_Artefato_2_v1.pdf) e [notebook 02, contrato](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/02_exploracao_assinantes.ipynb).
 
-A [fase 1](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase1_preparacao_resumo.md) registra a correção dos itens 2.1 e 3.1 do A1. O agregado mensal omitia treinos de relógio. O [notebook 01](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/01_preparacao_uso_e_base.ipynb) recompôs atividades de julho a setembro, ajustou horários para Brasília e preservou os pagantes sem treino. A situação histórica vem de eventos de assinatura. O retrato exportado em outubro não reconstrói o passado. Os critérios estão em [decisões](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/decisoes.md).
+A [fase 1](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase1_preparacao_resumo.md) mede o treino com todas as origens, porque o agregado mensal (`uso_mensal.csv`) conta só o aplicativo e omite os treinos de relógio. O [notebook 01](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/01_preparacao_uso_e_base.ipynb) recompôs atividades de julho a setembro, ajustou horários para Brasília e preservou os pagantes sem treino. A situação histórica vem de eventos de assinatura. O retrato exportado em outubro não reconstrói o passado. Os critérios estão em [decisões](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/decisoes.md).
+
+**Por que o churn subiu em 2026.** O [notebook 02](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/develop/notebooks/02_exploracao_assinantes.ipynb), § 8, reconstrói o churn mês a mês com `inicio` e `data_fim` e bate com o enunciado: 8.540 ativos em janeiro de 2025 e 1.154 perdas sobre 14.237 ativos em abril de 2026. Quatro hipóteses foram testadas com decomposição entre taxa e composição.
+
+| Hipótese | Resultado | Leitura |
+|---|---|---|
+| Composição da base | efeito de −0,20 p.p. por plano e −0,05 por tempo de casa | descartada: a alta vem da taxa de cada grupo |
+| Canal de pagamento | loja +1,0 p.p.; site +1,1 p.p. | descartada como explicação |
+| Plano e reajuste de 01/03 | mensal +1,9 p.p.; anual +0,6 p.p.; pico de 14,8% em abril em quem pagava R$ 34,90 | compatível, mas o mensal já subira em janeiro (11,0%) e quem entrou depois do reajuste também sai muito |
+| Tempo de casa | menos de 3 meses +2,1 p.p.; 3 a 12 meses +1,8 p.p.; 12 meses ou mais −0,6 p.p. | sustentada: a perda de hábito está nos assinantes recentes |
+
+Cruzamento aponta suspeitos, não prova causa. Sem um grupo que não tenha tido reajuste, não é possível separar o efeito do preço do efeito da safra.
 
 ## 2. Quem cancela e quanto representa
 
@@ -31,11 +42,22 @@ O [notebook 03](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/no
 
 Estimativa própria de valor por assinante com os preços do enunciado e a fração mensal m da célula 19. Calculamos m × 39,90 + (1 − m) × 299,90 / 12. A média usa percentuais arredondados e ignora cupons, taxas e custos. A planilha de retorno usa margens específicas. As 1.469 saídas pertencem à coorte de 31/07 acompanhada até 29/09. Multiplicar o churn pela base de setembro misturaria coortes.
 
-A [tabela de transição do A1](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase3_segmentos_resumo.md) mostra que 59% dos 5.391 Entusiastas Oscilantes eram regulares do relógio. Com 10,3 treinos mensais e 11 sessões em 90 dias, esses usuários ilustram por que abrir pouco o app é insuficiente para diagnosticar abandono.
+Os regulares do relógio registram 10,3 treinos mensais e só 11 sessões no app em 90 dias. Abrir pouco o app não basta para diagnosticar abandono: o sinal certo é treino registrado por qualquer origem.
 
 ## 3. Risco, corte e capacidade
 
 O [notebook 04](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/04_modelo_churn.ipynb) treinou a regressão logística com retratos de março a maio, validou em 31/07 e pontuou em 30/09 para prever até 29/11. A janela de validação inclui a campanha de agosto. A [tabela de validação](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase4_modelo_resumo.md) separa A, com renovação desligada e vencimento próximo, B, com renovação ligada e vencimento na janela, e C, com vencimento posterior. As regras contratuais explicam parte da AUC de 0,93 na base total. Em B, a AUC é 0,68 e o décimo superior captura 26% das saídas.
+
+O modelo do grupo B foi escolhido seguindo a ordem do enunciado: regressão logística como referência, árvore de decisão, bagging (random forest) e boosting (XGBoost). Todos foram treinados em 31/03 e 30/04 e testados em 31/05 ([notebook 04](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/develop/notebooks/04_modelo_churn.ipynb), célula 12).
+
+| Modelo | AUC | PR-AUC | Captura no top 10% |
+|---|---:|---:|---:|
+| Logística, C = 0,1 (escolhido) | 0,674 | 0,327 | 22,8% |
+| Árvore de decisão, profundidade 5 | 0,622 | 0,230 | 18,7% |
+| Random forest, 500 árvores, profundidade 10 | 0,669 | 0,302 | 22,8% |
+| XGBoost, 400 árvores, profundidade 4 | 0,674 | 0,302 | 22,7% |
+
+Combinar centenas de árvores não supera a logística, que também se explica melhor ao Conselho. A árvore de profundidade 3 serve para ler as regras: com mais de 14 dias sem treinar e frequência em queda, 63% saíram em 60 dias (107 pessoas). Com até 7 dias sem treinar, mais de 6 meses de casa e frequência estável, 11% (5.463 pessoas).
 
 Após as exclusões de campanha, vale a tabela do [notebook 05](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/05_campanha_e_roi.ipynb), § 7.4, célula 29. As métricas são de validação e os volumes são de setembro.
 
@@ -68,10 +90,12 @@ O ROI divide ganho líquido pelo custo. A projeção central soma R$ 39.751,60 d
 
 A [fase 6](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase6_genai_comunicacao.md) documenta o [notebook 06](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/notebooks/06_genai_briefing_retencao.ipynb). O Qwen local consumiu 3.409 tokens no desafio e 620 na pausa, sem tarifa de API. A reserva de produção considera geração por contato. O teste reutiliza peças e ainda exige medir processamento, energia e revisão. A [saída original](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/exemplos_genai/mensagens_geradas.json) inclui “Participe do Desafio Vitaliza!”. Revisar promessas de funcionalidades e comunidade antes de enviar.
 
+**Limite declarado: texto e imagem como variáveis (objetivo 5 do enunciado).** Usamos IA generativa para **escrever** as mensagens, mas não para **extrair** variáveis de texto e imagem. A motivação declarada no onboarding entrou no modelo por uma regra de palavras-chave (notebook 02, § 2), com 30,1% sem resposta útil. Não fizemos a extração por IA conferida contra uma amostra rotulada à mão, a leitura dos mapas de calor nem a comparação do modelo com e sem essas variáveis. Por isso, não sabemos se texto e imagem pagariam o custo de processá-los. Ficam como próximo passo, antes de qualquer gasto com extração em produção.
+
 O slide 6 operacionaliza os gatilhos do [resumo da fase 5](https://github.com/leomaquiaveli/02-mba-modulo-2/blob/8422053/relatorios/fase5_roi_resumo.md), §§ 3 e 6. Na semana 2, suspender contatos prejudiciais e medir IA. Na 6, encerrar pausa sem aumento da reversão. Na 8, revisar o desafio abaixo de 2 pontos de redução e comparar atendimento com controle. Na 10, conferir prazo de retorno e impedir expansão do atendimento abaixo de 11 pontos de redução, seu equilíbrio estimado.
 
 ## 6. Evidências para a revisão do grupo
 
-A conferência usou resultados gravados nos notebooks e relatórios da revisão 8422053. A reprodução integral depende dos dados privados e da execução sequencial dos notebooks 01 a 06. Manter dados individuais fora do repositório público.
+A conferência usou resultados gravados nos notebooks e relatórios. Os notebooks 02, 04 e 05 foram executados de novo em 16/12, e os números do deck não mudaram. A reprodução integral depende dos dados privados e da execução sequencial dos notebooks 01 a 06. Os dados individuais ficam fora do repositório público.
 
-Para concluir os anexos do guia V1, conferir a devolutiva original, recuperar a frase de 24/11 e o corte defendido antes de 26/11. Em ambiente privado, selecionar três linhas verificáveis da fila gerada no § 7.6, registrar posição, segmento, risco, decisão e ação, e capturar a mensagem do aplicativo para um desses casos. O texto agregado acima não comprova esses registros.
+O anexo do deck traz três clientes reais da fila de 30/09 (notebook 05, § 7.6), identificados pela posição na fila e sem identificador, com score, segmento, corte e ação. Traz também a mensagem que o app gerou para o segmento de um deles e o briefing que entrou no prompt. Ainda falta registrar a frase de 24/11 e o corte defendido antes de 26/11 (slide 4 e Anexo A, item 4).
