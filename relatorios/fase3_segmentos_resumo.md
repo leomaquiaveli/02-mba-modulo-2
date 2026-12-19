@@ -10,7 +10,7 @@ Tabelas: `dados/processados/segmentos_20260930.parquet` e `segmentos_20260731.pa
 - **Variáveis:** só comportamento. São 8: treinos por mês, duração média, regularidade entre os meses, tendência, dias desde o último treino, % ao ar livre, % com relógio e sessões no app. Contrato, canal, motivação e demografia **não entram**; servem para descrever os grupos depois.
 - **Tratamento:** corte em p1/p99, log nas variáveis assimétricas, z-score.
 - **Escolha de k = 5:**
-  - A silhueta é baixa em todos os k (0,22–0,24). Os assinantes formam um contínuo, não ilhas, e o grupo diz isso no deck.
+  - A silhueta é baixa de k = 3 a 10 (0,216 a 0,238), e k = 5 tem o menor valor (0,216). Os assinantes formam um contínuo, não ilhas, e o grupo diz isso no deck.
   - Com k = 4, os regulares do app ficam juntos. O k = 5 apenas os separa em indoor e ar livre, dois públicos que pedem conteúdo diferente.
   - Os grupos são estáveis: ARI ≥ 0,99 entre sementes e entre subamostras.
 - **Churn:** fica de fora da segmentação e só é usado depois, para ler o risco de cada grupo (item 3.2 da correção).
@@ -55,12 +55,12 @@ Tabelas: `dados/processados/segmentos_20260930.parquet` e `segmentos_20260731.pa
 - **Contrato:** 87% estão no plano anual.
 - **Risco:** **66,8% já desligaram a renovação ou cancelaram no site** em 30/09, e o churn real é de 20,6%, o dobro da base.
 - **Leitura:** o anual "segura" a saída até o aniversário do plano; a decisão de sair já foi tomada, só não apareceu no `data_fim`.
-- **Implicação:** é o **alvo principal da campanha de retenção**. Ainda há tempo até o vencimento do anual.
+- **Implicação:** a Fase 3 sugeria este grupo como alvo da campanha. **A Fase 5 mudou essa leitura:** o efeito da mensagem em agosto foi incerto, e o grupo fica **sem contato proativo**, por precaução.
 
 **Sem treino na janela (5,0%)**
 - **Perfil:** 99,6% anuais, com 15,7 meses de casa. Pagam sem usar.
 - **Risco:** 34,5% com sinal de saída e churn real de 19,0%.
-- **Implicação:** uma reativação custa pouco, mas a chance de volta é menor. Precisa de um teste de campanha separado, não da mesma mensagem dos "Afastando-se".
+- **Implicação:** a Fase 3 pedia um teste separado. **A Fase 5 mostrou** que a mensagem veio junto de mais sinais de saída (9% no controle, 32% a 36% com mensagem), e o grupo fica **sem contato**.
 
 ## 3. Risco por segmento (lido depois da segmentação)
 
@@ -93,5 +93,5 @@ Tabelas: `dados/processados/segmentos_20260930.parquet` e `segmentos_20260731.pa
 ## 5. Pontos para a próxima fase
 
 - **Modelo de churn:** o segmento entra como variável, mas o modelo precisa de mais do que isso. O sinal de renovação desligada é muito forte e talvez seja quase o próprio alvo; decidir se ele entra como variável ou como filtro.
-- **Campanha:** o público natural é Afastando-se (2.246), com Sem treino como teste à parte. A verba de R$ 40 mil/mês e o uplift entram na fase de ROI.
+- **Campanha:** definida na Fase 5, com o efeito medido no sorteio de agosto. O público são os recém-chegados e os regulares que ainda renovam; Afastando-se e Sem treino ficam fora.
 - **Limite:** a silhueta baixa indica fronteiras difusas entre os grupos. No deck, os segmentos são apresentados como perfis típicos, não como caixas fechadas.

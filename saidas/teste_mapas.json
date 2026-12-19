@@ -1,0 +1,30 @@
+{
+  "pessoas": 6003,
+  "saidas": 644,
+  "mapas_lidos": 12426,
+  "modelos": {
+    "logística": {
+      "auc_sem": 0.6868,
+      "auc_com": 0.6855,
+      "pr_auc_sem": 0.2655,
+      "pr_auc_com": 0.2653,
+      "ganho_auc": -0.0013,
+      "ganho_auc_ic95": [
+        -0.0066,
+        0.0041
+      ]
+    },
+    "boosting": {
+      "auc_sem": 0.6667,
+      "auc_com": 0.6791,
+      "pr_auc_sem": 0.2199,
+      "pr_auc_com": 0.2386,
+      "ganho_auc": 0.0122,
+      "ganho_auc_ic95": [
+        0.002,
+        0.0227
+      ]
+    }
+  },
+  "auc_so_mapas": 0.5289
+}

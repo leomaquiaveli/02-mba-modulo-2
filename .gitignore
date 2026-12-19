@@ -36,3 +36,6 @@ saidas/inventario.md
 documentos/enunciado_e_guias/Corre*o G04*Case Vitaliza.md
 saidas/*.joblib
 arquivo_versao_anterior/
+
+# cópias executadas por src/preparar_dados.py
+saidas/notebooks_executados/
