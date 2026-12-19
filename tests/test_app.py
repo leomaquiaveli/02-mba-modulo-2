@@ -1,7 +1,9 @@
 """Testes do app: modelo igual ao do notebook 04, regra de contato e prompt por cliente."""
+import io
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -42,6 +44,40 @@ class Regras(unittest.TestCase):
         r = am.gerar(am.briefing(CLIENTE, 0.2, am.decidir(CLIENTE, FILA)), "desafio", {}, falsa)
         self.assertIsNone(r["mensagens"])
         self.assertEqual(len(r["recusas"]), am.TENTATIVAS)
+
+
+class Claude(unittest.TestCase):
+    def test_pedido_e_resposta_da_messages_api(self):
+        resposta = {"content": [{"type": "thinking", "thinking": ""}, {"type": "text", "text": '{"site": "x"}'}],
+                    "usage": {"input_tokens": 10, "output_tokens": 5}}
+        p = am.provedor({"ANTHROPIC_API_KEY": "chave-de-teste"})
+        with mock.patch.object(am, "urlopen", return_value=io.BytesIO(json.dumps(resposta).encode())) as u:
+            r = am.chamar(p, "oi", 1)
+        pedido = u.call_args[0][0]
+        corpo = json.loads(pedido.data)
+        self.assertEqual(pedido.get_header("X-api-key"), "chave-de-teste")
+        self.assertEqual(corpo["model"], "claude-sonnet-5-5")
+        for proibido in ("temperature", "seed"):
+            self.assertNotIn(proibido, corpo)
+        self.assertEqual(r["choices"][0]["message"]["content"], '{"site": "x"}')
+        self.assertEqual(r["usage"]["completion_tokens"], 5)
+
+
+class Gravadas(unittest.TestCase):
+    def test_todas_passam_nos_filtros_e_nao_tem_identificador(self):
+        doc = json.loads(am.GRAVADAS.read_text(encoding="utf-8"))
+        for m in doc["mensagens"].values():
+            meio = next(iter(m))
+            if len(m) == 1:
+                am.validar_pausa(m, meio)
+            else:
+                am.validar(m, "Regulares do relógio" if "relógio" in m["assunto"] else "")
+        self.assertNotIn("u_", am.GRAVADAS.read_text(encoding="utf-8"))
+
+    def test_chave_nao_muda_com_o_score(self):
+        b = am.briefing(CLIENTE, 0.2, am.decidir(CLIENTE, FILA))
+        outro = dict(b, risco_de_saida_60_dias_pct=99.0)
+        self.assertEqual(am.chave_gravada(b, "desafio"), am.chave_gravada(outro, "desafio"))
 
 
 @unittest.skipUnless((RAIZ / "saidas/scores_20260930.parquet").exists(), "sem os dados locais")

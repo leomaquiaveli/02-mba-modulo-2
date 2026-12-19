@@ -3,6 +3,7 @@
 A decisão segue a política da fase 5. O texto só é mostrado como aprovado se passar nos
 mesmos filtros da fase 6 (genai_mensagens_retencao.py). Nada é disparado ao cliente.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,9 @@ from urllib.request import Request, urlopen
 from genai_mensagens_retencao import EXCLUIR, HIPOTESES, validar, validar_pausa
 
 RAIZ = Path(__file__).resolve().parents[1]
+MODELO_CLAUDE = "claude-sonnet-5-5"
+URL_CLAUDE = "https://api.anthropic.com/v1/messages"
+GRAVADAS = RAIZ / "app/mensagens_gravadas.json"
 MODELO_CLOUDFLARE = "@cf/meta/llama-3.1-8b-instruct"
 TENTATIVAS = 3
 
@@ -87,16 +91,19 @@ def ler_env(arquivo=RAIZ / ".env"):
             if "=" in linha and not linha.lstrip().startswith("#"):
                 k, v = linha.split("=", 1)
                 valores[k.strip()] = v.strip().strip('"').strip("'")
-    valores.update({k: v for k, v in os.environ.items() if k.startswith(("GENAI_", "CLOUDFLARE_"))})
+    valores.update({k: v for k, v in os.environ.items() if k.startswith(("ANTHROPIC_", "GENAI_", "CLOUDFLARE_"))})
     return valores
 
 
 def provedor(env=None):
-    """Qualquer API compatível com OpenAI (GENAI_URL) ou o Workers AI da Cloudflare."""
+    """API compatível com OpenAI (GENAI_URL), Claude (ANTHROPIC_API_KEY) ou Workers AI da Cloudflare."""
     env = ler_env() if env is None else env
     if env.get("GENAI_URL"):
         return {"nome": "API configurada", "url": env["GENAI_URL"], "chave": env.get("GENAI_API_KEY", ""),
                 "modelo": env.get("GENAI_MODEL", "local")}
+    if env.get("ANTHROPIC_API_KEY"):
+        return {"nome": "Claude API", "url": URL_CLAUDE, "chave": env["ANTHROPIC_API_KEY"],
+                "modelo": env.get("GENAI_MODEL", MODELO_CLAUDE)}
     if env.get("CLOUDFLARE_API_TOKEN") and env.get("CLOUDFLARE_ACCOUNT_ID"):
         return {"nome": "Cloudflare Workers AI",
                 "url": "https://api.cloudflare.com/client/v4/accounts/"
@@ -106,7 +113,24 @@ def provedor(env=None):
     return None
 
 
+def chamar_claude(p, texto):
+    """Messages API. A resposta volta no mesmo formato das APIs compatíveis com OpenAI."""
+    corpo = {"model": p["modelo"], "max_tokens": 1024, "messages": [{"role": "user", "content": texto}]}
+    if p["modelo"] == MODELO_CLAUDE:
+        # Texto curto: raciocínio no mínimo. O modelo não aceita temperature nem seed.
+        corpo.update(thinking={"type": "between_tools"}, output_config={"effort": "low"})
+    cabecalho = {"Content-Type": "application/json", "x-api-key": p["chave"], "anthropic-version": "2023-06-01"}
+    with urlopen(Request(p["url"], json.dumps(corpo).encode(), cabecalho), timeout=60) as r:
+        resposta = json.load(r)
+    saida = "".join(b.get("text", "") for b in resposta["content"] if b["type"] == "text")
+    uso = resposta.get("usage") or {}
+    return {"choices": [{"message": {"content": saida}}],
+            "usage": {"prompt_tokens": uso.get("input_tokens", 0), "completion_tokens": uso.get("output_tokens", 0)}}
+
+
 def chamar(p, texto, semente):
+    if p["url"] == URL_CLAUDE:
+        return chamar_claude(p, texto)
     corpo = {"model": p["modelo"], "messages": [{"role": "user", "content": texto}],
              "temperature": 0.4, "max_tokens": 300, "seed": semente}
     cabecalho = {"Content-Type": "application/json"}
@@ -150,3 +174,24 @@ def gerar(b, mensagem, p, chamada=chamar):
             recusas.append(f"Tentativa {tentativa}: {e}")
     return {"mensagens": None, "recusas": recusas, "tokens": tokens,
             "erro": "Nenhum texto passou nos filtros. Não enviar."}
+
+
+def chave_gravada(b, mensagem):
+    """Identifica o pedido pelo conteúdo, sem user_id. O score fica fora: varia na última casa entre máquinas."""
+    base = prompt({k: v for k, v in b.items() if k != "risco_de_saida_60_dias_pct"}, mensagem)
+    return hashlib.sha256(base.encode("utf-8")).hexdigest()[:16]
+
+
+def gravada(b, mensagem, arquivo=GRAVADAS):
+    """Mensagem já escrita para este mesmo pedido, ou None. Usada quando não há chave de API."""
+    if not arquivo.exists():
+        return None
+    return json.loads(arquivo.read_text(encoding="utf-8"))["mensagens"].get(chave_gravada(b, mensagem))
+
+
+def primeiro_com_mensagem(lista, fila):
+    """Posição (a partir de 1) do primeiro cliente da lista que recebe mensagem; 1 se nenhum recebe."""
+    for i, (_, c) in enumerate(lista.iterrows(), 1):
+        if decidir(c, fila.loc[c.user_id] if c.user_id in fila.index else None)["mensagem"]:
+            return i
+    return 1

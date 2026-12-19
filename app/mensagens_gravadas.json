@@ -1,0 +1,37 @@
+{
+  "origem": "Escritas pelo Claude Sonnet 5.5 em sessão do Claude Code em 18/12/2026, a partir dos mesmos prompts do app e aprovadas pelos mesmos filtros. Não vieram de chamada à API.",
+  "mensagens": {
+    "2f2d1154ba3d1071": {
+      "push": "Quer pausar sua assinatura por um tempo, em vez de encerrar, e voltar quando fizer sentido para você?"
+    },
+    "12c1ba57c4ddfe12": {
+      "site": "Antes de ir, você prefere pausar sua assinatura e retomar no seu tempo?"
+    },
+    "e698c25b0a5f6e12": {
+      "site": "Que tal pausar sua assinatura por um tempo e retomar seus treinos quando quiser?"
+    },
+    "312eac21355cc70a": {
+      "site": "Prefere pausar sua assinatura por um tempo, em vez de encerrar de vez?"
+    },
+    "a852451054bde5e4": {
+      "push": "Um desafio leve para voltar: que tal conhecer um caminho novo numa caminhada?",
+      "assunto": "Um desafio para redescobrir o ar livre",
+      "email": "Preparamos um desafio para você experimentar uma nova rota de caminhada. Vá no seu ritmo, um passo de cada vez."
+    },
+    "58845c4962b71f3c": {
+      "push": "Seu começo está animado! Entre no desafio e transforme esse embalo em rotina.",
+      "assunto": "Desafio para firmar sua rotina",
+      "email": "Você começou com energia, e o desafio ajuda a manter essa constância. Escolha um treino que caiba no seu dia e siga em frente."
+    },
+    "ef98207cb58cfb59": {
+      "push": "Que tal retomar com calma? O desafio traz um treino em casa para variar.",
+      "assunto": "Um desafio para variar o treino em casa",
+      "email": "O desafio convida você a experimentar um treino diferente em casa. Sem pressa: um passo simples já vale para recomeçar."
+    },
+    "b2399ad90e2608b0": {
+      "push": "Coloque o relógio e venha para o desafio, no seu ritmo, quando quiser.",
+      "assunto": "Um desafio para você e seu relógio",
+      "email": "O desafio está no app para você treinar com seu relógio e acompanhar cada passo. Comece com um treino leve, do seu jeito."
+    }
+  }
+}

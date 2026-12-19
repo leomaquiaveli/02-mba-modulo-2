@@ -56,12 +56,11 @@ def _(clientes, mo, situacao):
 
 
 @app.cell
-def _(am, clientes, mo, segmento, situacao):
+def _(am, clientes, fila_b, mo, segmento, situacao):
     lista = clientes[clientes.grupo == situacao.value]
     if segmento.value != "Todos":
         lista = lista[lista.segmento == segmento.value]
-    contatavel = ((lista.carencia_90d == 0) & ~lista.segmento.isin(am.EXCLUIR)).to_numpy()
-    inicial = int(contatavel.argmax()) + 1 if contatavel.any() else 1
+    inicial = am.primeiro_com_mensagem(lista, fila_b)
     posicao = mo.ui.number(start=1, stop=len(lista), step=1, value=inicial,
                            label=f"Cliente (1 = maior risco, de {len(lista)})")
     return lista, posicao
@@ -102,18 +101,28 @@ def _(am, c, clientes, cliente, decisao, gerar_botao, md, mo, modelo, posicao, s
     else:
         dados_prompt = am.briefing(c, c.risco, decisao)
         ver = mo.accordion({"O que é enviado à IA": mo.ui.text_area(value=am.prompt(dados_prompt, decisao["mensagem"]), disabled=True, full_width=True, rows=12)})
+        def quadro(mensagens, nota):
+            corpo = "\n\n".join(f"**{k.capitalize()}:** {v}" for k, v in mensagens.items())
+            return mo.callout(mo.md(f"{corpo}\n\n*{nota} Rascunho: precisa de revisão humana antes do envio.*"), kind="info")
+
+        salva = am.gravada(dados_prompt, decisao["mensagem"])
+        gravado = [mo.md("**Mensagem gravada para este pedido** (não foi gerada agora)."),
+                   quadro(salva, "Escrita pelo Claude Sonnet 5.5 em 18/12/2026, fora da API.")] if salva else []
         if provedor is None:
-            resultado = mo.callout(mo.md("Nenhuma API de IA configurada. Preencha o `.env` (veja o README do app)."), kind="warn")
+            aviso = mo.callout(mo.md("Sem chave de IA no `.env`: não dá para gerar na hora (veja o README do app)."
+                                     + ("" if salva else " Não há mensagem gravada para este cliente; "
+                                        "o cliente que abre em cada segmento tem uma.")), kind="warn")
+            resultado = mo.vstack([aviso, *gravado])
         elif not gerar_botao.value:
             resultado = mo.md(f"Modelo de linguagem: `{provedor['modelo']}` ({provedor['nome']}).")
         else:
             with mo.status.spinner("Escrevendo…"):
                 r = am.gerar(dados_prompt, decisao["mensagem"], provedor)
             if r["mensagens"]:
-                corpo = "\n\n".join(f"**{k.capitalize()}:** {v}" for k, v in r["mensagens"].items())
-                resultado = mo.callout(mo.md(corpo + "\n\n*Rascunho: precisa de revisão humana antes do envio.*"), kind="info")
+                resultado = quadro(r["mensagens"], "Gerada agora.")
             else:
-                resultado = mo.callout(mo.md(r["erro"] + "\n\n" + "\n".join(f"- {x}" for x in r["recusas"])), kind="danger")
+                falha = mo.callout(mo.md(r["erro"] + "\n\n" + "\n".join(f"- {x}" for x in r["recusas"])), kind="danger")
+                resultado = mo.vstack([falha, *gravado])
         texto = mo.vstack([mo.md("### Mensagem de retenção"), gerar_botao, resultado, ver])
     aba_cliente = mo.vstack([mo.hstack([situacao, segmento, posicao], justify="start", wrap=True),
                              cartoes, acao, porque, texto])
