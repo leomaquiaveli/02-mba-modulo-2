@@ -1,0 +1,12 @@
+{
+  "origem": "App de retenção, cliente nº 2.634 da fila de 30/09, chamada real à Claude API em 18/12/2026. Texto original, antes da revisão.",
+  "modelo": "claude-sonnet-5-5",
+  "tokens_entrada": 425,
+  "tokens_saida": 179,
+  "custo_usd": 0.00264,
+  "mensagens": {
+    "push": "Você já pegou o ritmo e treinou há pouco! Que tal dar o primeiro passo no desafio do Vitaliza e transformar isso em rotina? 💪",
+    "assunto": "Seu primeiro passo no desafio do Vitaliza está te esperando",
+    "email": "Você começou muito bem e está pegando o ritmo, e isso merece ser celebrado! Entre no desafio do Vitaliza e dê o primeiro passo para transformar esse embalo em uma rotina que continua com você."
+  }
+}

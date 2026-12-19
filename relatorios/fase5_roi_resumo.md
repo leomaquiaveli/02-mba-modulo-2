@@ -74,7 +74,13 @@
 | Semana 8 | saída do grupo B contra o controle; efeito do CS | revisar se o desafio render menos de 2 p.p. |
 | Semana 10 | payback e decisão de manter, ajustar ou parar | — |
 
-## 7. Limites
+## 7. Relação com as fases anteriores
+
+- A Fase 3 sugeriu "Afastando-se" como alvo principal da campanha, antes de haver resultado do sorteio. Na campanha de agosto, o efeito da mensagem nesse grupo foi negativo no total e inconclusivo dentro do grupo B (536 pessoas, intervalos que cruzam zero); por prudência, ele **fica fora da mensagem** e deve ser testado à parte. Vale o resultado da Fase 5.
+- "Sem treino na janela": a Fase 3 pedia um teste separado. A campanha mostrou que a mensagem aumentou a saída ou o desligamento da renovação (9% para 32% a 36%), então ele também fica fora.
+- Os números da Fase 4 (6.928 no grupo B, 1.618 saídas previstas) são os usados aqui, sem alteração.
+
+## 8. Limites
 
 - Efeito medido em 51 dias, em push e e-mail; não se observou a renovação do anual.
 - As pontuações são de 30/09; é preciso pontuar de novo antes de enviar.
