@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102e35;color:#14323a;font:1.78cqw/1.32 Arial}main{width:min(100vw,177.77vh);margin:auto;container-type:inline-size}section{background:#faf9f3;height:56.25cqw;padding:3.4cqw 5cqw;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:center}html{scroll-snap-type:y mandatory}header,footer{display:flex;justify-content:space-between;font:bold 1.15cqw Arial;letter-spacing:.09em}footer{font:1.14cqw Arial;letter-spacing:0}h1{font: bold 3.45cqw/1.05 Arial;letter-spacing:-.045em;margin:0;max-width:89cqw}p{margin:0}b,header,th,strong{color:#006b60}strong{display:block;font-size:6.6cqw;letter-spacing:-.05em}table{width:100%;border-collapse:collapse;font-size:1.62cqw}td,th{border-bottom:1px solid #9cb6b1;text-align:left;padding:.74cqw .7cqw .74cqw 0;vertical-align:top}td:first-child{font-weight:bold;min-width:15cqw}th{font-size:1.34cqw}aside{font-size:1.52cqw}section:first-child,section:nth-of-type(6){background:#10343d;color:white}section:is(:first-child,:nth-of-type(6)) :is(header,strong,b,th){color:#82e4bd}a{color:inherit;text-decoration:none}footer a{padding:1cqw}
 .s{font-size:1.3cqw;line-height:1.22}.s td,.s th{padding:.45cqw .6cqw .45cqw 0}.s td:first-child{min-width:12cqw}.xs{font-size:1.16cqw;line-height:1.2}.xs td,.xs th{padding:.35cqw .5cqw .35cqw 0}.xs td:first-child{min-width:10cqw}
-.g2{display:grid;grid-template-columns:1.35fr 1fr;gap:2.2cqw;align-items:start}.g2 p{margin-bottom:.8cqw}.k{font-size:1.36cqw}.tag{font-size:1.1cqw;font-weight:bold;letter-spacing:.06em;color:#006b60}.dim{opacity:.75}.msg{border-left:.35cqw solid #006b60;padding:.4cqw 1cqw;background:#eef4f1;font-size:1.3cqw}
+.g2{display:grid;grid-template-columns:1.35fr 1fr;gap:2.2cqw;align-items:start}.g2 p{margin-bottom:.8cqw}.k{font-size:1.36cqw}.tag{font-size:1.1cqw;font-weight:bold;letter-spacing:.06em;color:#006b60}.dim{opacity:.75}.fig{grid-template-columns:1.25fr 1fr}.fig img{width:100%;display:block;margin-bottom:.6cqw}.app{display:block;height:17.6cqw;border:1px solid #9cb6b1}.msg{border-left:.35cqw solid #006b60;padding:.4cqw 1cqw;background:#eef4f1;font-size:1.3cqw}
 @page{size:16in 9in;margin:0}@media print{*{print-color-adjust:exact}section{break-after:page}footer a{display:none}main{width:100%}}</style><main>
 
 <section id="p1">
@@ -10,9 +10,9 @@
 <h1>A Vitaliza precisa agir antes do cancelamento</h1>
 <p><strong>924</strong>assinaturas perdidas por mês em média, com churn médio de 6,6% entre janeiro e setembro de 2026. Em 2025, a média foi de 5,6%.</p>
 <p>Adquirir um assinante custa R$ 118. Repor esse volume exigiria cerca de <b>R$ 109 mil por mês</b> ao custo médio atual.</p>
-<p>A alta é de hábito, não de canal: subiu entre quem assina há menos de 12 meses (+2 p.p.) e no plano mensal (+1,9 p.p., contra +0,6 no anual). Loja e site subiram igual (+1 p.p.). Quem assina há mais de um ano saiu menos em 2026.</p>
+<p>A alta se concentra em quem assina há menos de 12 meses (+2 p.p.) e no plano mensal (+1,9 p.p., contra +0,6 no anual). Loja e site subiram igual (+1 p.p.). É associação, não causa provada: perda de hábito e reajuste de março são hipóteses.</p>
 <aside>As lojas processam 70,2% das assinaturas. Nelas, a Vitaliza não controla a tela de cancelamento e não sabe o motivo. Por isso a ação precisa vir antes da decisão.</aside>
-<footer>Enunciado, seções 1 e 3. Guia V1, passo 2. Notebook 02, § 8 (churn reconstruído mês a mês; cruzamento aponta suspeitos, não prova causa). Média mensal de perdas de jan. a set. de 2026 (ativos no início do mês que saíram nele). Reposição hipotética de 924 × R$ 118.<span><a href="#p1" aria-label="Anterior">←</a><a href="#p2" aria-label="Próximo">→</a></span></footer></section>
+<footer>Enunciado, seções 1 e 3. Guia V1, passo 2. Notebook 02, § 8 (churn reconstruído mês a mês). Média das perdas de jan. a set. de 2026, entre os ativos no início de cada mês; a conta do guia, 6,6% × 14.753, dá cerca de 970. Reposição hipotética de 924 × R$ 118.<span><a href="#p1" aria-label="Anterior">←</a><a href="#p2" aria-label="Próximo">→</a></span></footer></section>
 
 <section id="p2">
 <header>VITALIZA &nbsp; / &nbsp; GRUPO 04<span>SEGMENTOS &nbsp; 02 / 06</span></header>
@@ -23,8 +23,8 @@
 <tr><td>Sem treino na janela</td><td>737 (5,0%)</td><td>19,0%</td><td>R$ 25,05 · quase todos anuais</td><td>risco alto · valor menor</td><td>Desânimo ou pausa. Pista fraca.</td><td><b>Não acordar.</b> Com mensagem, o sinal de saída subiu de 9% para 32% a 36%.</td></tr>
 <tr><td>Recém-chegados em ritmo de subida</td><td>1.718 (11,6%)</td><td>9,7%</td><td>R$ 33,33 · 56% mensal</td><td>risco médio · valor maior</td><td>O hábito não sobrevive ao fim de um objetivo com data. Quem citou evento no cadastro saiu 29%, contra 19%.</td><td><b>Prioridade.</b> Maior resposta ao desafio em agosto. Primeira meta simples.</td></tr>
 <tr><td>Regulares (app ar livre, app indoor, relógio)</td><td>10.052 (68,1%)</td><td>7,5%</td><td>R$ 32,44 · 50% mensal</td><td>risco menor · valor maior</td><td>O objetivo com data acabou (prova, viagem). Quem citou evento saiu mais: +5 a +13 p.p.</td><td>Desafio por modalidade. Atendimento humano só no topo do score.</td></tr></table>
-<aside>Os dois grupos de maior churn concentraram 628 das 1.469 saídas (42,8%), mas contatá-los pode antecipar a saída (tipologia de Siegel). O risco alto, sozinho, não decide o contato.</aside>
-<footer>Notebook 03, células 19 e 27 (cinco grupos por K-Means e um sem treino; 31/07 a 29/09). Notebook 05, § 4 (efeito por segmento). ¹Preço de tabela ponderado pelo plano. ²Hipóteses a testar, não causas provadas: cadastro × saída em 60 dias, março a maio (grupo B); pistas fracas vêm da pesquisa de saída, que só ouve o site. relatorios/causas_por_segmento.md.<span><a href="#p1" aria-label="Anterior">←</a><a href="#p3" aria-label="Próximo">→</a></span></footer></section>
+<aside class="k">Os dois grupos de maior churn somam 628 das 1.469 saídas (42,8%), mas contatá-los pode antecipar a saída (Siegel).<br><b>O que mudou desde o Artefato 1:</b> a correção mostrou que faltavam os treinos de relógio. Recontados, 59% dos 5.391 “Entusiastas Oscilantes”, nossa antiga prioridade, são regulares do relógio. A prioridade passou aos recém-chegados.</aside>
+<footer>Notebook 03, células 19 e 27 (K-Means; churn de 31/07 a 29/09) e § 8 (A1). Notebook 05, § 4 (efeito por segmento). ¹Preço de tabela ponderado pelo plano. ²Hipóteses a testar, não causas provadas: cadastro × saída em 60 dias, março a maio (grupo B); pistas fracas vêm da pesquisa de saída, que só ouve o site.<span><a href="#p1" aria-label="Anterior">←</a><a href="#p3" aria-label="Próximo">→</a></span></footer></section>
 
 <section id="p3">
 <header>VITALIZA &nbsp; / &nbsp; GRUPO 04<span>ALTERNATIVAS &nbsp; 03 / 06</span></header>
@@ -95,20 +95,44 @@
 
 <section id="a1">
 <header>VITALIZA &nbsp; / &nbsp; GRUPO 04<span>ANEXO · TRÊS CLIENTES DA FILA</span></header>
-<h1>O mesmo score leva a decisões diferentes</h1>
+<h1>O score ordena a fila, mas não decide sozinho</h1>
 <table class="s">
 <tr><th>Posição na fila de 30/09 (de 6.928, por risco)</th><th>Segmento</th><th>Score 60 dias</th><th>Contrato</th><th>Corte de 21,8%</th><th>O que a Vitaliza faz</th></tr>
 <tr><td>Nº 452</td><td>Regulares do app · ar livre</td><td>26,4%</td><td>mensal · Google Play · 2 meses de casa</td><td>dentro</td><td>Desafio por push e e-mail. Sorteado para o atendimento do CS (R$ 18).</td></tr>
 <tr><td>Nº 2.634</td><td>Recém-chegados em ritmo de subida</td><td>13,7%</td><td>mensal · App Store · 12 dias de casa</td><td>fora</td><td>Desafio por push e e-mail, com primeira meta simples (mensagem abaixo).</td></tr>
 <tr><td>Nº 795</td><td>Afastando-se</td><td>22,5%</td><td>mensal · Pix · 3 meses de casa</td><td>acima, mas excluído</td><td>Nenhum contato ("não acordar"). Fica de fora por decisão, não por erro do modelo.</td></tr></table>
 <div class="g2"><div>
-<p class="tag">MENSAGEM GERADA PELO APP PARA O CLIENTE Nº 2.634</p>
-<p class="msg"><b>Push:</b> Você já pegou o ritmo<s> e treinou há pouco</s>! Que tal dar o primeiro passo no desafio do Vitaliza e transformar isso em rotina? 💪<br><b>Assunto:</b> Seu primeiro passo no desafio do Vitaliza está te esperando<br><b>E-mail:</b> Você começou muito bem e está pegando o ritmo, e isso merece ser celebrado! Entre no desafio do Vitaliza e dê o primeiro passo para transformar esse embalo em uma rotina que continua com você.</p>
-<p class="xs">Revisão humana: o trecho riscado sai antes do envio. Ele mostra que a Vitaliza observa os treinos da pessoa.</p>
+<p class="tag">TELA DO APP · MENSAGEM GERADA PARA O CLIENTE Nº 2.634 EM 19/12</p>
+<img class="app" src="../../relatorios/figuras/app_mensagem_2634.png" alt="Tela do app com o push, o assunto e o e-mail gerados para o cliente 2.634">
 </div><div>
 <p class="tag">O QUE ENTROU NO PROMPT (BRIEFING)</p>
-<p class="xs"><b>Segmento:</b> Recém-chegados em ritmo de subida. <b>Score:</b> 13,7% em 60 dias. <b>Hábitos:</b> 2,7 treinos/mês, 2 dias desde o último, 25% ao ar livre, 50% com relógio. <b>Objetivo declarado:</b> sem resposta útil. <b>Foco:</b> dar o primeiro passo para criar uma rotina no desafio. <b>Tom:</b> animado, valorizar a continuidade. <b>Nunca dizer:</b> dados da pessoa, números, prêmios, descontos, promessas ou datas. Modelo Claude Sonnet 5.5: 425 tokens de entrada e 179 de saída, US$ 0,003 por mensagem.</p>
+<p class="xs"><b>Segmento:</b> Recém-chegados em ritmo de subida. <b>Score:</b> 13,7% em 60 dias. <b>Hábitos:</b> 2,7 treinos/mês, 2 dias desde o último, 25% ao ar livre, 50% com relógio. <b>Objetivo declarado:</b> sem resposta útil. <b>Foco:</b> dar o primeiro passo para criar uma rotina no desafio. <b>Tom:</b> animado, valorizar a continuidade. <b>Nunca dizer:</b> dados da pessoa, números, prêmios, descontos, promessas ou datas. Modelo Claude Sonnet 5.5: 425 tokens de entrada e 179 de saída, US$ 0,003 por mensagem (medido em 18/12, mesmo pedido).</p>
+<p class="xs"><b>Revisão humana:</b> na geração de 18/12, o texto dizia “treinou há pouco”. A revisão cortou o trecho, que mostra que a Vitaliza observa os treinos. Nada é enviado sem revisão.</p>
 </div></div>
-<footer>Fila: saidas/fila_retencao_20260930.parquet (notebook 05, § 7.6), sem identificador no deck porque o repositório é público. Mensagem: app/ e relatorios/exemplos_genai/mensagem_app_2634.json (18/12). O teste por segmento do notebook 06 usou o Qwen local. Anexo A, diário de decisões · Anexo B, uso de IA · planilha fase5_roi.xlsx.<span><a href="#p6" aria-label="Anterior">←</a><a href="#a1" aria-label="Próximo">→</a></span></footer></section>
+<footer>Fila: saidas/fila_retencao_20260930.parquet (notebook 05, § 7.6), sem identificador no deck porque o repositório é público. Mensagem: app/ e relatorios/exemplos_genai/mensagem_app_2634.json. O teste por segmento do notebook 06 usou o Qwen local. Anexo A, diário de decisões · Anexo B, uso de IA · planilha fase5_roi.xlsx.<span><a href="#p6" aria-label="Anterior">←</a><a href="#a2" aria-label="Próximo">→</a></span></footer></section>
+
+<section id="a2">
+<header>VITALIZA &nbsp; / &nbsp; GRUPO 04<span>ANEXO · QUEM SÃO OS SEGMENTOS</span></header>
+<h1>Seis jeitos de treinar, seis conversas diferentes</h1>
+<table class="xs">
+<tr><th>Segmento</th><th>Como treina</th><th>Plano e tempo de casa</th><th>Por onde chegou</th><th>Objetivo mais citado¹</th><th>O que muda para produto e comunicação</th></tr>
+<tr><td>Regulares do relógio</td><td>10,3 treinos/mês, 78% pelo relógio; abre pouco o app (11 sessões em 90 dias)</td><td>51% mensal · 10 meses</td><td>orgânico 32% · influenciador 16%</td><td>saúde (17%)</td><td>Valor no registro automático: resumo e conquista sem exigir o app</td></tr>
+<tr><td>Regulares do app · ar livre</td><td>10,7 treinos/mês, 80% corrida, caminhada ou pedal; 41 sessões</td><td>48% mensal · 10 meses</td><td>orgânico 32% · influenciador 16%</td><td>desempenho (18%)</td><td>Planilha, meta de prova e nova rota</td></tr>
+<tr><td>Regulares do app · indoor</td><td>9,7 treinos/mês, 85% força, funcional, yoga ou HIIT; 38 sessões</td><td>51% mensal · 10 meses</td><td>orgânico 31% · influenciador 16%</td><td>bem-estar (22%)</td><td>Treino guiado e variedade</td></tr>
+<tr><td>Afastando-se</td><td>1,0 treino/mês; último há 23 dias</td><td>87% anual · 9 meses</td><td>orgânico 32% · influenciador 16%</td><td>desempenho (21%)</td><td>Melhorar o produto sem lembrar da cobrança</td></tr>
+<tr><td>Recém-chegados em ritmo de subida</td><td>4,0 treinos/mês, em alta; último há 1 dia</td><td>56% mensal · 0,9 mês</td><td>orgânico 29% · influenciador 25%</td><td>peso e estética (16%)</td><td>Primeiras semanas: uma meta simples antes da 1ª renovação</td></tr>
+<tr><td>Sem treino na janela</td><td>nenhum treino em jul–set</td><td>99,6% anual · 15,7 meses</td><td>orgânico 30% · influenciador 16%</td><td>desempenho (17%)</td><td>Entender a pausa antes de qualquer campanha</td></tr></table>
+<aside>Canal de pagamento não diferencia os grupos: de 69% a 71% pagam pela loja em todos. O que separa é como treinam, o plano e o tempo de casa.</aside>
+<footer>Notebook 03, § 7, células 19 e 20. 14.753 pagantes em 30/09/2026, uso de julho a setembro com todas as origens. Tempo de casa e último treino em mediana. ¹Classificação do texto do cadastro por palavras-chave; de 28% a 32% de cada grupo não deu resposta útil.<span><a href="#a1" aria-label="Anterior">←</a><a href="#a3" aria-label="Próximo">→</a></span></footer></section>
+
+<section id="a3">
+<header>VITALIZA &nbsp; / &nbsp; GRUPO 04<span>ANEXO · COMO CHEGAMOS AOS GRUPOS</span></header>
+<h1>Cinco grupos, escolhidos pela utilidade</h1>
+<div class="g2 fig"><div><img src="../../relatorios/figuras/fase3_cotovelo_silhueta.png" alt="Inércia e silhueta por número de grupos, de 2 a 10"><img src="../../relatorios/figuras/fase3_perfil_centroides.png" alt="Perfil padronizado dos cinco grupos nas oito variáveis"></div><div>
+<p class="k"><b>Sem cotovelo claro.</b> A inércia cai aos poucos. Com k = 5, a silhueta é 0,216, menor que a de k = 4 (0,238). Os assinantes formam um contínuo, com fronteiras difusas.</p>
+<p class="k"><b>Por que 5, então?</b> Com k = 4, quem treina indoor e quem treina ao ar livre ficam juntos, e os dois pedem desafios diferentes.</p>
+<p class="k"><b>É estável?</b> Sim: ARI de 0,989 ou mais em amostras de 80% da base.</p>
+<p class="k"><b>O que entrou:</b> oito variáveis de comportamento, com extremos cortados e padronização. O churn ficou de fora e só leu os grupos depois.</p></div></div>
+<footer>Notebook 03, §§ 3 a 6, células 9 a 16. 14.016 pagantes com treino na janela; os 737 sem treino formam um grupo por regra.<span><a href="#a2" aria-label="Anterior">←</a><a href="#a3" aria-label="Próximo">→</a></span></footer></section>
 </main>
 <script>onkeydown=e=>{let d=({ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1})[e.key];if(d){e.preventDefault();let s=[...document.querySelectorAll('section')],i=s.reduce((a,b)=>Math.abs(a.getBoundingClientRect().top)<Math.abs(b.getBoundingClientRect().top)?a:b);s[s.indexOf(i)+d]?.scrollIntoView()}}</script></html>
